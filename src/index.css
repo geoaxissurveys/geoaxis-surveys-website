@@ -1,0 +1,81 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Poppins:wght@400;500;600;700;800;900&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Poppins", sans-serif;
+  /* Re-routing monospace to sans-serif to completely clean up any lingering terminal feel */
+  --font-mono: "Inter", sans-serif;
+}
+
+/* Custom smooth scrolling and premium corporate styles */
+html {
+  scroll-behavior: smooth;
+  background-color: #111111;
+  color: #f3f4f6;
+}
+
+body {
+  font-family: var(--font-sans);
+  overflow-x: hidden;
+  background-color: #111111;
+  color: #f3f4f6;
+}
+
+/* Elegant dark scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+}
+::-webkit-scrollbar-track {
+  background: #111111;
+}
+::-webkit-scrollbar-thumb {
+  background: #374151;
+  border-radius: 9999px;
+  border: 2px solid #111111;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #E53935;
+}
+
+/* Premium dark corporate glassmorphism and subtle elevation shadows */
+.dark-glass-card {
+  background: rgba(17, 17, 17, 0.45);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  box-shadow: 0 4px 30px rgba(0, 0, 0, 0.5);
+}
+
+.dark-glass-card-hover {
+  transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.dark-glass-card-hover:hover {
+  background: rgba(17, 17, 17, 0.7);
+  border-color: rgba(229, 57, 53, 0.4);
+  box-shadow: 0 20px 40px -15px rgba(229, 57, 53, 0.25);
+  transform: translateY(-4px);
+}
+
+/* Subtle graphic guidelines */
+.fine-grid {
+  background-size: 60px 60px;
+  background-image: 
+    linear-gradient(to right, rgba(255, 255, 255, 0.01) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.01) 1px, transparent 1px);
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-fade-in {
+  animation: fadeIn 0.8s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}

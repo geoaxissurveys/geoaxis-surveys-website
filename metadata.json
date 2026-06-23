@@ -1,0 +1,6 @@
+{
+  "name": "GeoAxis Surveys",
+  "description": "Professional Total Station & Land Survey Solutions by GeoAxis Surveys. Precision in Every Point.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

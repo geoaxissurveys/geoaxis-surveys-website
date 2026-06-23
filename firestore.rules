@@ -1,0 +1,67 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Helper function to check if the user is authenticated
+    function isAuthenticated() {
+      return request.auth != null;
+    }
+
+    // Checking if authenticated user is in allowed list or is root
+    function isAuthorizedUser() {
+      return isAuthenticated() && (
+        exists(/databases/$(database)/documents/authorized_users/$(request.auth.uid)) ||
+        request.auth.token.email == 'surveysgeoaxis@gmail.com'
+      );
+    }
+
+    // Helper to get user's role
+    function getUserRole() {
+      return get(/databases/$(database)/documents/authorized_users/$(request.auth.uid)).data.role;
+    }
+
+    function isSuperAdmin() {
+      return isAuthenticated() && (
+        request.auth.token.email == 'surveysgeoaxis@gmail.com' ||
+        (exists(/databases/$(database)/documents/authorized_users/$(request.auth.uid)) && getUserRole() == 'Super Admin')
+      );
+    }
+
+    // Rules for authorized_users
+    match /authorized_users/{userId} {
+      // Anyone authenticated can read/write their own document or if they are super admin
+      allow read: if isAuthenticated();
+      allow create, update: if isAuthenticated() && (userId == request.auth.uid || isSuperAdmin());
+      allow delete: if isSuperAdmin();
+    }
+
+    // Rules for projects
+    match /projects/{projectId} {
+      allow read: if true; 
+      allow write: if isAuthorizedUser();
+    }
+
+    // Rules for benchmarks
+    match /benchmarks/{benchmarkId} {
+      allow read: if true;
+      allow write: if isAuthorizedUser();
+    }
+
+    // Rules for documents
+    match /documents/{docId} {
+      allow read: if isAuthorizedUser();
+      allow write: if isAuthorizedUser();
+    }
+
+    // Rules for activity_logs
+    match /activity_logs/{logId} {
+      allow read: if isAuthorizedUser();
+      allow create: if isAuthenticated();
+      allow update, delete: if isSuperAdmin();
+    }
+
+    // Rules for OTP status and code verification (custom login helper)
+    match /otps/{otpId} {
+      allow read, write: if true;
+    }
+  }
+}
