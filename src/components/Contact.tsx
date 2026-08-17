@@ -1,5 +1,5 @@
 import React, { useState } from "react";
-import { Phone, Mail, MapPin, CheckCircle2, Send, MessageSquare } from "lucide-react";
+import { Phone, Mail, MapPin, CheckCircle2, Send, MessageSquare, Loader2 } from "lucide-react";
 
 export default function Contact() {
   const [clientName, setClientName] = useState("");
@@ -9,25 +9,72 @@ export default function Contact() {
   const [clientMessage, setClientMessage] = useState("");
   const [validationError, setValidationError] = useState("");
   const [formSubmitted, setFormSubmitted] = useState(false);
+  const [isSubmitting, setIsSubmitting] = useState(false);
+  const [submissionError, setSubmissionError] = useState("");
 
-  const handleSubmitConsultation = (e: React.FormEvent) => {
+  const handleSubmitConsultation = async (e: React.FormEvent) => {
     e.preventDefault();
-    if (!clientName || !clientPhone || !clientEmail) {
-      setValidationError("Please fill out your Name, Mobile Number, and Email.");
+    setValidationError("");
+    setSubmissionError("");
+
+    if (!clientName.trim() || !clientPhone.trim() || !serviceRequired || !clientMessage.trim()) {
+      setValidationError("Please fill out Name, Mobile Number, Service, and Site Requirements.");
       return;
     }
-    setValidationError("");
-    setFormSubmitted(true);
+
+    // Indian mobile number validation: optional +91 or 91, followed by 10 digits starting with 6-9
+    const phoneRegex = /^(?:\+?91[\-\s]?)?[6789]\d{9}$/;
+    if (!phoneRegex.test(clientPhone.trim().replace(/\s+/g, ''))) {
+      setValidationError("Please enter a valid Indian mobile number.");
+      return;
+    }
+
+    // Valid email format if provided
+    if (clientEmail.trim()) {
+      const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+      if (!emailRegex.test(clientEmail.trim())) {
+        setValidationError("Please enter a valid email address format.");
+        return;
+      }
+    }
+
+    setIsSubmitting(true);
+
+    try {
+      const response = await fetch("/api/contact", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          name: clientName.trim(),
+          phone: clientPhone.trim(),
+          email: clientEmail.trim(),
+          service: serviceRequired,
+          message: clientMessage.trim()
+        })
+      });
+
+      if (!response.ok) {
+        throw new Error("Failed to send request");
+      }
+
+      setFormSubmitted(true);
+      // Clear the form fields after successful submission as requested
+      setClientName("");
+      setClientPhone("");
+      setClientEmail("");
+      setServiceRequired("total-station");
+      setClientMessage("");
+    } catch (err) {
+      setSubmissionError("Unable to send your request. Please try again or contact us directly.");
+    } finally {
+      setIsSubmitting(false);
+    }
   };
 
   const handleResetForm = () => {
-    setClientName("");
-    setClientPhone("");
-    setClientEmail("");
-    setServiceRequired("total-station");
-    setClientMessage("");
     setFormSubmitted(false);
     setValidationError("");
+    setSubmissionError("");
   };
 
   return (
@@ -180,6 +227,11 @@ export default function Contact() {
                     {validationError}
                   </div>
                 )}
+                {submissionError && (
+                  <div className="p-3.5 bg-red-900/20 border border-red-500/40 text-red-200 rounded-xl font-sans text-xs font-bold shadow-inner animate-shake">
+                    {submissionError}
+                  </div>
+                )}
 
                 <div className="grid sm:grid-cols-2 gap-6">
                   {/* Client Name Input */}
@@ -194,7 +246,8 @@ export default function Contact() {
                       value={clientName}
                       onChange={(e) => setClientName(e.target.value)}
                       placeholder="e.g. Architect Suresh Kumar"
-                      className="bg-black/40 border border-white/10 text-white font-sans text-xs px-4 py-3.5 rounded-xl focus:border-[#E53935] focus:outline-none focus:ring-1 focus:ring-[#E53935] transition-all shadow-inner"
+                      className="bg-black/40 border border-white/10 text-white font-sans text-xs px-4 py-3.5 rounded-xl focus:border-[#E53935] focus:outline-none focus:ring-1 focus:ring-[#E53935] transition-all shadow-inner disabled:opacity-50"
+                      disabled={isSubmitting}
                     />
                   </div>
 
@@ -210,7 +263,8 @@ export default function Contact() {
                       value={clientPhone}
                       onChange={(e) => setClientPhone(e.target.value)}
                       placeholder="e.g. +91 81050 25743"
-                      className="bg-black/40 border border-white/10 text-white font-sans text-xs px-4 py-3.5 rounded-xl focus:border-[#E53935] focus:outline-none focus:ring-1 focus:ring-[#E53935] transition-all shadow-inner"
+                      className="bg-black/40 border border-white/10 text-white font-sans text-xs px-4 py-3.5 rounded-xl focus:border-[#E53935] focus:outline-none focus:ring-1 focus:ring-[#E53935] transition-all shadow-inner disabled:opacity-50"
+                      disabled={isSubmitting}
                     />
                   </div>
                 </div>
@@ -222,13 +276,13 @@ export default function Contact() {
                       Corporate Email Address
                     </label>
                     <input
-                      required
                       type="email"
                       id="client-email"
                       value={clientEmail}
                       onChange={(e) => setClientEmail(e.target.value)}
                       placeholder="e.g. projects@clientfirm.com"
-                      className="bg-black/40 border border-white/10 text-white font-sans text-xs px-4 py-3.5 rounded-xl focus:border-[#E53935] focus:outline-none focus:ring-1 focus:ring-[#E53935] transition-all shadow-inner"
+                      className="bg-black/40 border border-white/10 text-white font-sans text-xs px-4 py-3.5 rounded-xl focus:border-[#E53935] focus:outline-none focus:ring-1 focus:ring-[#E53935] transition-all shadow-inner disabled:opacity-50"
+                      disabled={isSubmitting}
                     />
                   </div>
 
@@ -241,7 +295,8 @@ export default function Contact() {
                       id="service-required"
                       value={serviceRequired}
                       onChange={(e) => setServiceRequired(e.target.value)}
-                      className="bg-black/40 border border-white/10 text-white font-sans text-xs px-4 py-3.5 rounded-xl focus:border-[#E53935] focus:outline-none focus:ring-1 focus:ring-[#E53935] transition-all shadow-sm cursor-pointer"
+                      className="bg-black/40 border border-white/10 text-white font-sans text-xs px-4 py-3.5 rounded-xl focus:border-[#E53935] focus:outline-none focus:ring-1 focus:ring-[#E53935] transition-all shadow-sm cursor-pointer disabled:opacity-50"
+                      disabled={isSubmitting}
                     >
                       <option value="total-station" className="bg-[#111111]">Total Station Coordinate Survey</option>
                       <option value="layout-marking" className="bg-[#111111]">On-Site Column Layout Marking</option>
@@ -268,17 +323,28 @@ export default function Contact() {
                     value={clientMessage}
                     onChange={(e) => setClientMessage(e.target.value)}
                     placeholder="e.g. We require precise column marking and center point offset staking for an upcoming multi-story residential building layout..."
-                    className="bg-black/40 border border-white/10 text-white font-sans text-xs px-4 py-3.5 rounded-xl focus:border-[#E53935] focus:outline-none focus:ring-1 focus:ring-[#E53935] transition-all shadow-inner resize-y min-h-[100px]"
+                    className="bg-black/40 border border-white/10 text-white font-sans text-xs px-4 py-3.5 rounded-xl focus:border-[#E53935] focus:outline-none focus:ring-1 focus:ring-[#E53935] transition-all shadow-inner resize-y min-h-[100px] disabled:opacity-50"
+                    disabled={isSubmitting}
                   />
                 </div>
 
                 {/* Submit button only */}
                 <button
                   type="submit"
-                  className="w-full text-center py-4.5 text-xs font-sans tracking-widest text-[#FFFFFF] bg-[#E53935] hover:bg-[#c62828] transition-all font-bold uppercase rounded-xl shadow-lg mt-2 flex items-center justify-center gap-2 cursor-pointer"
+                  disabled={isSubmitting}
+                  className="w-full text-center py-4.5 text-xs font-sans tracking-widest text-[#FFFFFF] bg-[#E53935] hover:bg-[#c62828] transition-all font-bold uppercase rounded-xl shadow-lg mt-2 flex items-center justify-center gap-2 cursor-pointer disabled:opacity-70 disabled:cursor-not-allowed"
                 >
-                  <Send className="w-4 h-4" />
-                  Request Consultation &amp; Dispatch Field Engineer
+                  {isSubmitting ? (
+                    <>
+                      <Loader2 className="w-4 h-4 animate-spin" />
+                      Sending Request...
+                    </>
+                  ) : (
+                    <>
+                      <Send className="w-4 h-4" />
+                      Request Consultation &amp; Dispatch Field Engineer
+                    </>
+                  )}
                 </button>
               </form>
             ) : (
@@ -289,36 +355,18 @@ export default function Contact() {
                 </div>
                 <div>
                   <h3 className="font-sans font-extrabold text-2xl text-white">
-                    Consultation Request Compiled
+                    Request received successfully.
                   </h3>
-                  <p className="text-zinc-400 text-sm mt-1 max-w-md mx-auto font-normal">
-                    Thank you, <strong className="text-white">{clientName}</strong>. Your surveying coordinates and layout requirements have been successfully dispatched to our geodetic operations center.
+                  <p className="text-zinc-400 text-sm mt-2 max-w-md mx-auto font-normal">
+                    Our survey team will contact you shortly.
                   </p>
-                </div>
-
-                <div className="p-5 bg-black/40 border border-white/10 rounded-xl w-full max-w-md text-left font-sans text-xs flex flex-col gap-2.5 shadow-inner">
-                  <span className="text-[10px] text-[#E53935] uppercase font-black tracking-wider border-b border-white/5 pb-1.5 block">
-                    PROJECT INQUIRY CLASSIFIED
-                  </span>
-                  <div className="flex justify-between">
-                    <span className="font-bold text-zinc-300">Primary Contact:</span>
-                    <span className="text-zinc-400">{clientPhone}</span>
-                  </div>
-                  <div className="flex justify-between">
-                    <span className="font-bold text-zinc-300">Assigned Routing:</span>
-                    <span className="text-zinc-400">Karnataka Regional Coordinator</span>
-                  </div>
-                  <div className="flex justify-between">
-                    <span className="font-bold text-zinc-300">Selected Type:</span>
-                    <span className="capitalize text-zinc-400">{serviceRequired.replace("-", " ")}</span>
-                  </div>
                 </div>
 
                 <button
                   onClick={handleResetForm}
-                  className="px-6 py-3 text-xs font-sans tracking-widest text-[#FFFFFF] border border-white/10 bg-white/5 hover:bg-white/10 transition-colors uppercase font-bold rounded-xl"
+                  className="px-6 py-3 text-xs font-sans tracking-widest text-[#FFFFFF] border border-white/10 bg-white/5 hover:bg-white/10 transition-colors uppercase font-bold rounded-xl mt-4 cursor-pointer"
                 >
-                  Submit Another Consultation Request
+                  Submit Another Request
                 </button>
               </div>
             )}

@@ -1,4 +1,5 @@
 import { ArrowRight, Compass, ShieldCheck, Zap } from "lucide-react";
+import { Link } from "./Link";
 
 export default function Hero() {
   return (
@@ -82,16 +83,26 @@ export default function Hero() {
             </div>
 
             {/* Call to Actions */}
-            <div className="flex flex-col sm:flex-row items-center gap-4 w-full sm:w-auto pt-4">
+            <div className="flex flex-col sm:flex-row items-center gap-4 w-full sm:w-auto pt-4 relative z-20 pointer-events-auto">
               <a
-                href="#contact"
+                href="/contact"
+                onClick={(e) => {
+                  e.preventDefault();
+                  window.history.pushState({}, "", "/contact");
+                  window.scrollTo({ top: 0, behavior: "smooth" });
+                }}
                 className="w-full sm:w-auto px-8 py-4 text-xs font-sans tracking-widest text-white bg-[#E53935] hover:bg-[#c62828] hover:shadow-2xl hover:shadow-[#E53935]/30 transition-all rounded font-bold text-center uppercase flex items-center justify-center gap-2 group cursor-pointer"
               >
                 Request a Survey
                 <ArrowRight className="w-4 h-4 transition-transform group-hover:translate-x-1" />
               </a>
               <a
-                href="#projects"
+                href="/projects"
+                onClick={(e) => {
+                  e.preventDefault();
+                  window.history.pushState({}, "", "/projects");
+                  window.scrollTo({ top: 0, behavior: "smooth" });
+                }}
                 className="w-full sm:w-auto px-8 py-4 text-xs font-sans tracking-widest text-white bg-white/5 border border-white/15 hover:bg-white/10 hover:border-white/20 transition-all rounded font-bold text-center uppercase shadow-sm cursor-pointer"
               >
                 View Projects

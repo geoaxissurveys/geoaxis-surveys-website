@@ -1,6 +1,6 @@
 import { useState, useEffect } from "react";
 import { Menu, X, Phone, Mail } from "lucide-react";
-import Logo from "./Logo";
+import Logo, { GASymbol, Wordmark } from "./Logo";
 import { Link } from "./Link";
 
 export default function Header() {
@@ -35,8 +35,13 @@ export default function Header() {
     >
       <div className="max-w-7xl mx-auto px-6 flex items-center justify-between">
         {/* Logo block */}
-        <Link href="/" className="flex items-center gap-3 group" aria-label="GeoAxis Surveys Home">
-          <Logo className="h-10 sm:h-12 text-white" />
+        <Link href="/" className="flex items-center gap-3 group shrink-0" aria-label="GeoAxis Surveys Home">
+          <GASymbol className={`transition-all duration-500 ${
+            isScrolled ? "h-14 sm:h-16" : "h-20 sm:h-24"
+          }`} />
+          <Wordmark className={`transition-all duration-500 text-white ${
+            isScrolled ? "h-14 sm:h-16" : "h-20 sm:h-24"
+          }`} />
         </Link>
 
         {/* Desktop navigation */}
