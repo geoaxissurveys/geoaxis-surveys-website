@@ -1,308 +1,143 @@
-import React, { useState, useEffect } from "react";
-import { Compass, MapPin, Cpu, Eye, X, CheckSquare, Sparkles } from "lucide-react";
-import { ProjectType, dbProjectType } from "../types";
-import { collection, onSnapshot } from "firebase/firestore";
-import { db } from "../lib/firebase";
+import React, { useState } from "react";
+import { ArrowRight, Check, Info } from "lucide-react";
+import { PROJECT_SCOPES } from "../data/siteData";
+import { ButtonLink, MotionReveal } from "../components/ui/Primitives";
+import { ProjectBlueprintSchematic } from "../components/SurveyIllustrations";
 
-const STATIC_PROJECTS: ProjectType[] = [
-  {
-    id: "tungabhadra-river",
-    title: "Tungabhadra River Level Survey",
-    location: "Ballari District, Karnataka",
-    description: "Performed high-precision, horizontal and vertical level surveys along the riverbeds for regional flood elevation checks, spillway contours, and crucial municipal engineering planning.",
-    imageUrl: "https://images.unsplash.com/photo-1469474968028-56623f02e42e?auto=format&fit=crop&q=80&w=1200&h=800",
-    equipmentUsed: ["High-Precision Digital Auto-Level", "Heavy-Duty Carbon Tripods", "Sokia Prism Systems"]
-  },
-  {
-    id: "ontrack-construction",
-    title: "Ontrack Construction Survey Works",
-    location: "Harohalli, Kanakapura, Karnataka",
-    description: "Executed comprehensive electronic Total Station grid layouts, coordinate marking, and construction alignment surveying for core structural alignments, pile points tracking, and footing setups.",
-    imageUrl: "https://images.unsplash.com/photo-1541888946425-d81bb19240f5?auto=format&fit=crop&q=80&w=1200&h=800",
-    equipmentUsed: ["Leica TS07 manual Total Station", "Dual-Axis Electronic Compensator", "Structural Offset Pins"]
-  },
-  {
-    id: "siri-nature-roost",
-    title: "Siri Nature Roost As-Built Survey",
-    location: "Chikkamagaluru, Karnataka",
-    description: "Completed full topographic as-built documentation of luxury resort cabins and structures nested in dense foliage to outline precise coordinates, structural boundaries, and environmental preservation maps.",
-    imageUrl: "https://images.unsplash.com/photo-1582719508461-905c673771fd?auto=format&fit=crop&q=80&w=1200&h=800",
-    equipmentUsed: ["Robotic Reflectorless Total Station", "AutoCAD Civil 3D Map Suite", "Vertical Laser Plumb"]
-  },
-  {
-    id: "bengaluru-surveys",
-    title: "Multiple Survey Projects Across Bengaluru",
-    location: "Bengaluru, Karnataka",
-    description: "Successfully carried out commercial layout marking, continuous construction support, boundary mapping, and structural verification for prestigious residential high-rises and commercial complexes under development.",
-    imageUrl: "https://images.unsplash.com/photo-1545324418-cc1a3fa10c00?auto=format&fit=crop&q=80&w=1200&h=800",
-    equipmentUsed: ["Leica FlexLine Series TS Suite", "Dumpy Level elevation rigs", "AutoCAD Layout Markups"]
-  }
+const FILTER_CATEGORIES = [
+  "All Scopes",
+  "Topographical Survey",
+  "Total Station Survey",
+  "Boundary Survey",
+  "Contour Survey",
+  "Layout & Building Marking",
+  "As-Built Survey",
 ];
 
 export default function ProjectsPage() {
-  const [selectedProject, setSelectedProject] = useState<ProjectType | null>(null);
-  const [dbProjects, setDbProjects] = useState<ProjectType[]>([]);
-  const [filter, setFilter] = useState<"All" | "Static" | "Realtime">("All");
+  const [selectedCategory, setSelectedCategory] = useState("All Scopes");
 
-  useEffect(() => {
-    // Stream real-time projects from firestore & map them to ProjectType (sanitized for public security)
-    const unsubscribe = onSnapshot(collection(db, "projects"), (snapshot) => {
-      const items: ProjectType[] = [];
-      snapshot.forEach((docSnap) => {
-        const item = docSnap.data() as dbProjectType;
-        
-        // Show only completed projects as Landmark Projects on the public website
-        if (item.status === "Completed") {
-          // Strict boundary sanitization according to guidelines
-          items.push({
-            id: item.id || docSnap.id,
-            title: item.name,
-            location: item.location || "Karnataka, India",
-            description: item.description || "High-accuracy land outline validation and engineering verification.",
-            imageUrl: item.coverImage || STATIC_PROJECTS[0].imageUrl,
-            equipmentUsed: item.equipmentUsed ? [item.equipmentUsed] : ["Leica FlexLine Series TS"]
-          });
-        }
-      });
-      setDbProjects(items);
-    }, (error) => {
-      console.warn("Firestore public project fetch constrained or offline:", error);
-    });
-
-    return () => unsubscribe();
-  }, []);
-
-  // Combine static and DB projects uniquely
-  const allProjects = [...dbProjects];
-  // Append static ones if their ID is not present
-  STATIC_PROJECTS.forEach((p) => {
-    if (!allProjects.some((dbP) => dbP.id === p.id)) {
-      allProjects.push(p);
-    }
-  });
-
-  const getFilteredProjects = () => {
-    if (filter === "Static") {
-      return allProjects.filter((p) => STATIC_PROJECTS.some((sp) => sp.id === p.id));
-    }
-    if (filter === "Realtime") {
-      return allProjects.filter((p) => dbProjects.some((dbp) => dbp.id === p.id));
-    }
-    return allProjects;
-  };
-
-  const filteredProjects = getFilteredProjects();
+  const filteredScopes =
+    selectedCategory === "All Scopes"
+      ? PROJECT_SCOPES
+      : PROJECT_SCOPES.filter((item) => item.category === selectedCategory);
 
   return (
-    <div className="py-24 sm:py-32 bg-[#111111] text-zinc-300 min-h-screen relative overflow-hidden">
-      
-      {/* Background radial overlays */}
-      <div className="absolute inset-0 z-0 pointer-events-none opacity-20">
-        <div className="absolute top-20 right-10 w-96 h-96 bg-[#E53935]/10 rounded-full blur-[120px]" />
-        <div className="absolute top-1/2 left-20 w-[450px] h-[450px] bg-zinc-800/[0.05] rounded-full blur-[150px]" />
-        <div className="absolute inset-0 fine-grid opacity-10" />
-      </div>
-
-      <div className="max-w-7xl mx-auto px-6 relative z-10 w-full animate-fade-in">
-        
-        {/* Page Header */}
-        <div className="text-left mb-16 max-w-3xl">
-          <div className="flex items-center gap-2 mb-3">
-            <Compass className="w-4 h-4 text-[#E53935]" />
-            <span className="font-sans text-xs text-[#E53935] tracking-widest uppercase font-bold">
-              Engineering Field Portfolios
-            </span>
+    <div>
+      {/* Page Hero */}
+      <section className="bg-[var(--primary)] text-[var(--bg)] py-[64px] lg:py-[80px] survey-grid-navy">
+        <div className="max-w-[1200px] mx-auto px-[20px] lg:px-[32px]">
+          <div className="max-w-[760px]">
+            <p className="text-[13px] font-semibold text-[var(--color-6)] mb-[10px]">
+              Project Scope Gallery
+            </p>
+            <h1 className="font-editorial text-[36px] sm:text-[44px] font-bold text-[var(--bg)] leading-[1.15] m-0">
+              Surveying Applications &amp; Engineering Blueprint Scopes
+            </h1>
+            <p className="text-[16px] text-[var(--bg-alt)]/85 leading-[1.65] mt-[16px] mb-0">
+              Review how GeoAxis Surveys structures field control, data capture, and CAD deliverables across different land and building surveying engagements.
+            </p>
           </div>
-          <h1 className="font-sans text-3xl sm:text-5xl lg:text-6xl font-black text-white leading-tight">
-            Approved <br />
-            <span className="text-[#E53935]">Landmark Projects</span>
-          </h1>
-          <p className="font-sans text-sm sm:text-lg text-zinc-400 mt-6 leading-relaxed max-w-2xl">
-            A secure, localized catalogue of high-accuracy surveying portfolios delivered throughout Karnataka. Coordinates, personnel names, and inner drawings are kept strictly private for landowner security.
-          </p>
-          <div className="h-[2px] w-24 bg-[#E53935] mt-8" />
         </div>
+      </section>
 
-        {/* Dynamic Filtering Sub-Menu */}
-        <div className="flex flex-wrap gap-3 mb-12">
-          <button
-            onClick={() => setFilter("All")}
-            className={`px-5 py-2.5 rounded-xl font-sans text-xs tracking-wider uppercase font-bold transition-all ${
-              filter === "All"
-                ? "bg-[#E53935] text-white shadow-lg shadow-[#E53935]/25"
-                : "bg-white/5 text-zinc-400 hover:bg-white/10 hover:text-white"
-            }`}
-          >
-            All Portfolios ({allProjects.length})
-          </button>
-          <button
-            onClick={() => setFilter("Static")}
-            className={`px-5 py-2.5 rounded-xl font-sans text-xs tracking-wider uppercase font-bold transition-all ${
-              filter === "Static"
-                ? "bg-[#E53935] text-white shadow-lg shadow-[#E53935]/25"
-                : "bg-white/5 text-zinc-400 hover:bg-white/10 hover:text-white"
-            }`}
-          >
-            Sovereign Static Surveys ({STATIC_PROJECTS.length})
-          </button>
-          {dbProjects.length > 0 && (
-            <button
-              onClick={() => setFilter("Realtime")}
-              className={`px-5 py-2.5 rounded-xl font-sans text-xs tracking-wider uppercase font-bold transition-all ${
-                filter === "Realtime"
-                  ? "bg-[#E53935] text-white shadow-lg shadow-[#E53935]/25"
-                  : "bg-white/5 text-zinc-400 hover:bg-white/10 hover:text-white"
-              }`}
-            >
-              Live Synced Handouts ({dbProjects.length})
-            </button>
-          )}
-        </div>
+      {/* Transparency Notice + Category Filters + Grid */}
+      <section className="py-[64px] lg:py-[80px] bg-[var(--bg)]">
+        <div className="max-w-[1200px] mx-auto px-[20px] lg:px-[32px]">
+          {/* Transparent Photo Documentation Note */}
+          <div className="mb-[32px] p-[20px] rounded-[var(--radius-md)] bg-[var(--bg-alt)] border border-[var(--border)] flex items-start gap-[12px]">
+            <Info className="w-[18px] h-[18px] text-[var(--primary-light)] shrink-0 mt-[2px]" aria-hidden="true" />
+            <p className="text-[13px] text-[var(--text-muted)] leading-[1.6] m-0">
+              <strong className="text-[var(--primary)]">Authentic documentation policy:</strong>{" "}
+              Each entry below uses precision technical CAD schematics to represent GeoAxis Surveys&apos; real surveying workflows. Actual site photographs and client-specific case records are published exclusively upon written client permission.
+            </p>
+          </div>
 
-        {/* Projects Cards Layout Grid */}
-        <div className="grid md:grid-cols-2 gap-8">
-          {filteredProjects.map((project) => (
-            <div
-              key={project.id}
-              className="bg-white/[0.02] border border-white/5 hover:border-white/10 rounded-2xl overflow-hidden group hover:shadow-2xl transition-all duration-500 flex flex-col h-full relative"
-            >
-              {/* Cover view with location */}
-              <div className="h-64 sm:h-72 overflow-hidden relative border-b border-white/5">
-                <img
-                  src={project.imageUrl}
-                  alt={project.title}
-                  className="w-full h-full object-cover object-center group-hover:scale-[1.03] transition-transform duration-700 filter brightness-75"
-                  referrerPolicy="no-referrer"
-                />
-                <div className="absolute inset-0 bg-gradient-to-t from-black via-black/25 to-transparent" />
-                
-                {/* Location overlay */}
-                <div className="absolute bottom-4 left-4 bg-[#111111]/85 backdrop-blur-md px-3 py-1.5 rounded-full border border-white/10 text-[10px] font-sans font-bold text-[#E53935] flex items-center gap-1.5">
-                  <MapPin className="w-3 h-3" />
-                  {project.location}
-                </div>
-              </div>
-
-              {/* Description card details */}
-              <div className="p-6 sm:p-8 flex flex-col justify-between grow">
-                <div>
-                  <h3 className="font-sans text-white text-xl sm:text-2xl font-bold tracking-tight mb-3 group-hover:text-[#E53935] transition-colors leading-snug">
-                    {project.title}
-                  </h3>
-                  <p className="text-zinc-400 font-sans text-xs sm:text-sm leading-relaxed mb-6 font-normal">
-                    {project.description}
-                  </p>
-                </div>
-
-                <div className="pt-5 border-t border-white/5 flex flex-wrap gap-2 items-center">
-                  <span className="font-sans text-[10px] font-bold text-zinc-500 uppercase tracking-widest shrink-0">
-                    Approved Gear:
-                  </span>
-                  {project.equipmentUsed.map((eq, i) => (
-                    <span
-                      key={i}
-                      className="font-sans text-[9px] font-semibold text-zinc-300 border border-white/5 px-2.5 py-1 rounded-md bg-[#111111]"
-                    >
-                      {eq}
-                    </span>
-                  ))}
-                  <div className="ml-auto">
-                    <button
-                      onClick={() => setSelectedProject(project)}
-                      className="bg-white/[0.03] border border-white/10 text-white hover:bg-[#E53935] hover:border-transparent p-2.5 rounded-xl cursor-pointer transition-colors"
-                      title="Inspect coordinates and logistics details"
-                    >
-                      <Eye className="w-4 h-4" />
-                    </button>
-                  </div>
-                </div>
-              </div>
-            </div>
-          ))}
-        </div>
-
-        {/* Minimalist interactive detail inspection modal */}
-        {selectedProject && (
+          {/* Interactive Filter Controls */}
           <div
-            className="fixed inset-0 z-50 flex items-center justify-center bg-black/80 backdrop-blur-md p-4 animate-in fade-in duration-300"
-            onClick={() => setSelectedProject(null)}
+            role="group"
+            aria-label="Filter project scopes by survey type"
+            className="flex flex-wrap items-center gap-[8px] mb-[32px]"
           >
-            <div
-              className="relative w-full max-w-xl bg-[#111111] border border-white/10 rounded-2xl overflow-hidden p-6 sm:p-8 text-white flex flex-col gap-6 shadow-2xl animate-in zoom-in-95 duration-300"
-              onClick={(e) => e.stopPropagation()}
-            >
-              
-              {/* Header */}
-              <div className="flex items-center justify-between border-b border-white/5 pb-4">
-                <div className="flex items-center gap-2">
-                  <Compass className="w-5 h-5 text-[#E53935]" />
-                  <span className="font-sans text-xs font-bold uppercase tracking-wider text-zinc-400">
-                    Security-Shielded Portfolio
-                  </span>
-                </div>
+            {FILTER_CATEGORIES.map((category) => {
+              const active = selectedCategory === category;
+              return (
                 <button
-                  onClick={() => setSelectedProject(null)}
-                  className="p-1.5 rounded-full hover:bg-white/5 text-zinc-400 hover:text-white transition-colors"
+                  key={category}
+                  type="button"
+                  onClick={() => setSelectedCategory(category)}
+                  aria-pressed={active}
+                  className={`px-[16px] py-[10px] rounded-[var(--radius-sm)] text-[13px] font-semibold whitespace-nowrap shrink-0 min-h-[40px] cursor-pointer transition-colors duration-200 ${
+                    active
+                      ? "bg-[var(--primary)] text-[var(--bg)] border border-[var(--primary)]"
+                      : "bg-[var(--bg)] text-[var(--text-muted)] border border-[var(--border)] hover:border-[var(--primary)] hover:text-[var(--primary)]"
+                  }`}
                 >
-                  <X className="w-5 h-5" />
+                  {category}
                 </button>
-              </div>
-
-              {/* Photo */}
-              <div className="h-48 rounded-xl overflow-hidden relative">
-                <img
-                  src={selectedProject.imageUrl}
-                  alt={selectedProject.title}
-                  className="w-full h-full object-cover object-center filter brightness-90 saturate-105"
-                  referrerPolicy="no-referrer"
-                />
-                <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent" />
-                <div className="absolute bottom-3 left-3 bg-black/85 backdrop-blur-sm border border-white/10 px-2.5 py-1 rounded-full text-[9px] font-sans font-bold text-[#E53935] flex items-center gap-1.5 shadow">
-                  <CheckSquare className="w-3 h-3 text-emerald-400" />
-                  India Standard Verification Checked
-                </div>
-              </div>
-
-              {/* Title & Details */}
-              <div>
-                <span className="text-[10px] font-sans font-bold text-zinc-500 uppercase tracking-widest block mb-1">
-                  {selectedProject.location}
-                </span>
-                <h3 className="font-sans text-lg sm:text-xl font-extrabold text-white leading-snug">
-                  {selectedProject.title}
-                </h3>
-                <p className="text-zinc-400 text-xs sm:text-sm mt-3 leading-relaxed font-normal">
-                  {selectedProject.description}
-                </p>
-              </div>
-
-              {/* Equipment list box */}
-              <div className="bg-white/[0.01] border border-white/5 p-4 rounded-xl">
-                <span className="font-sans text-[10px] font-bold text-[#E53935] uppercase tracking-widest block mb-2">
-                  Calibrated Hardware Used
-                </span>
-                <div className="flex flex-wrap gap-2">
-                  {selectedProject.equipmentUsed.map((eq, idx) => (
-                    <span
-                      key={idx}
-                      className="text-xs font-sans font-medium text-white bg-white/5 hover:bg-white/10 px-2.5 py-1 rounded-md border border-white/5"
-                    >
-                      {eq}
-                    </span>
-                  ))}
-                </div>
-              </div>
-
-              {/* Lower legal boundary warning stating sanitized info */}
-              <div className="text-[10px] font-sans text-zinc-500 leading-normal border-t border-white/5 pt-4">
-                Disclaimer: Detailed physical UTM grid coordinate lines, local boundary land numbers, and landowner identity specifications are filtered out under GeoAxis public data protection guidelines.
-              </div>
-
-            </div>
+              );
+            })}
           </div>
-        )}
 
-      </div>
+          {/* Gallery Cards */}
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-[24px]">
+            {filteredScopes.map((item, idx) => (
+              <MotionReveal key={item.id} delay={idx * 0.04}>
+                <article className="h-full bg-[var(--bg)] rounded-[var(--radius-md)] border border-[var(--border)] overflow-hidden flex flex-col justify-between hover:shadow-[var(--shadow-sm)] transition-shadow duration-200">
+                  <div>
+                    <ProjectBlueprintSchematic type={item.schematicType} title={item.title} />
+                    <div className="p-[24px] flex flex-col gap-[12px]">
+                      <p className="text-[12px] text-[var(--text-muted)] m-0">
+                        <span>{item.category}</span>
+                        <span aria-hidden="true"> · </span>
+                        <span>{item.siteType}</span>
+                      </p>
+                      <h2 className="font-editorial text-[20px] font-semibold text-[var(--primary)] m-0">
+                        {item.title}
+                      </h2>
+                      <p className="text-[14px] text-[var(--text-muted)] leading-[1.6] m-0">
+                        {item.scopeSummary}
+                      </p>
+                      <ul className="flex flex-col gap-[6px] list-none p-0 pt-[6px] m-0">
+                        {item.workflowNotes.map((note) => (
+                          <li
+                            key={note}
+                            className="flex items-start gap-[8px] text-[13px] text-[var(--primary)]"
+                          >
+                            <Check
+                              className="w-[15px] h-[15px] text-[var(--accent)] shrink-0 mt-[3px]"
+                              aria-hidden="true"
+                            />
+                            <span>{note}</span>
+                          </li>
+                        ))}
+                      </ul>
+                    </div>
+                  </div>
+
+                  <div className="px-[24px] py-[16px] border-t border-[var(--border)] bg-[var(--bg-alt)]/50 flex flex-col gap-[12px]">
+                    <p className="text-[12px] text-[var(--text-muted)] m-0">
+                      Deliverables:{" "}
+                      <span className="text-[var(--primary)] font-medium">
+                        {item.deliverableFormat}
+                      </span>
+                    </p>
+                    <ButtonLink
+                      to={`/contact?service=${item.serviceId}`}
+                      variant="outline"
+                      size="sm"
+                      className="w-full"
+                    >
+                      Enquire About Similar Scope
+                      <ArrowRight className="w-[14px] h-[14px]" aria-hidden="true" />
+                    </ButtonLink>
+                  </div>
+                </article>
+              </MotionReveal>
+            ))}
+          </div>
+        </div>
+      </section>
     </div>
   );
 }

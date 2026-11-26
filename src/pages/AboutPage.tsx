@@ -1,246 +1,215 @@
 import React from "react";
-import { Compass, Target, ShieldCheck, Cpu, HardHat, Award, Eye, FileLineChart } from "lucide-react";
+import { ArrowRight, Check } from "lucide-react";
+import { BRAND_INFO, WHY_GEOAXIS_ITEMS, DELIVERABLES } from "../data/siteData";
+import { ButtonLink, SectionHeading, MotionReveal } from "../components/ui/Primitives";
+
+const QUALITY_WORKFLOW_STEPS = [
+  {
+    step: "01",
+    title: "Scope & Drawing Review",
+    detail:
+      "Review site location, client sketches or architectural CAD drawings, access requirements, and required vertical datum before field mobilization.",
+  },
+  {
+    step: "02",
+    title: "Benchmark & Control Establishment",
+    detail:
+      "Set up primary instrument stations and Temporary Benchmarks (TBM) placed safely clear of active construction or traffic disturbance.",
+  },
+  {
+    step: "03",
+    title: "Field Data Capture & Check Shots",
+    detail:
+      "Execute structured observations using Leica TS03 R500 hardware with backsight verification and independent check points.",
+  },
+  {
+    step: "04",
+    title: "CAD Drafting & Quality Handover",
+    detail:
+      "Process coordinates into clean layered AutoCAD drawings, scaled PDFs, and CSV/Excel RL tables reviewed prior to release.",
+  },
+];
 
 export default function AboutPage() {
-  const values = [
-    {
-      title: "Scientific Exactness",
-      description: "Our surveys don't rely on generic approximations. We conduct precise geodetic calculations, establishing closed-loop control traverses supporting on-site benchmarks with millimeter accuracy limits.",
-      icon: Target
-    },
-    {
-      title: "Regulatory Compliance",
-      description: "Full compliance with standard Karnataka land division statutes, state revenue layout standards, and direct architectural CAD requirements for unified development submissions.",
-      icon: ShieldCheck
-    },
-    {
-      title: "Real-time Site Synergy",
-      description: "We fit smoothly into active construction teams, delivering fast stakeout cycles, laser alignments checks, and elevation logs on active concrete structures.",
-      icon: HardHat
-    }
-  ];
-
-  const technologies = [
-    {
-      name: "Robotic & Manual Total Stations",
-      brand: "Leica FlexLine Series & Sokia TS",
-      desc: "Dual-axis liquid compensators offering sub-second angular sensitivity and high-frequency EDM for precise coordinate sweeps.",
-      image: "https://images.unsplash.com/photo-1541888946425-d81bb19240f5?auto=format&fit=crop&q=80&w=800"
-    },
-    {
-      name: "High-Precision Leveling Rigs",
-      brand: "Digital Dumpies & Auto-Levels",
-      desc: "Precision optical magnification standards connected to nearby Survey Department mean sea level benchmarks for perfect drainage and sewage alignments.",
-      image: "https://images.unsplash.com/photo-1504307651254-35680f356dfd?auto=format&fit=crop&q=80&w=800"
-    },
-    {
-      name: "Vector Layout Ingestion Boards",
-      brand: "AutoCAD Civil 3D & MicroStation",
-      desc: "Fast digital conversion of architects' design DWG files into coordinate arrays for seamless Total Station uploading and millimeter peg markings.",
-      image: "https://images.unsplash.com/photo-1531403009284-440f080d1e12?auto=format&fit=crop&q=80&w=800"
-    }
-  ];
-
   return (
-    <div className="py-24 sm:py-32 relative bg-[#111111] overflow-hidden min-h-screen text-zinc-300">
-      
-      {/* Background visual asset overlay */}
-      <div className="absolute inset-0 z-0 opacity-10 pointer-events-none">
-        <div className="absolute top-20 left-10 w-96 h-96 bg-[#E53935]/15 rounded-full blur-[120px]" />
-        <div className="absolute bottom-10 right-10 w-96 h-96 bg-zinc-800/20 rounded-full blur-[150px]" />
-        <div className="absolute inset-0 fine-grid opacity-10" />
-      </div>
-
-      <div className="max-w-7xl mx-auto px-6 relative z-10 w-full">
-        
-        {/* Editorial Heading Panel */}
-        <div className="text-left mb-16 max-w-3xl">
-          <div className="flex items-center gap-2 mb-3">
-            <Compass className="w-4 h-4 text-[#E53935]" />
-            <span className="font-sans text-xs text-[#E53935] tracking-widest uppercase font-bold">
-              Company Overview & Sovereignty
-            </span>
-          </div>
-          <h1 className="font-sans text-3xl sm:text-5xl lg:text-6xl font-black text-white leading-tight">
-            Engineering Standards <br />
-            <span className="text-[#E53935]">Applied At Sub-Millimeter Levels</span>
-          </h1>
-          <p className="font-sans text-sm sm:text-lg text-zinc-400 mt-6 leading-relaxed max-w-2xl">
-            Established with a deep commitment to mapping physical structures and boundary networks exactly, GeoAxis Surveys acts as a precision engineering advisor to civil groups, landowners, and developers throughout Karnataka.
-          </p>
-          <div className="h-[2px] w-24 bg-[#E53935] mt-8" />
-        </div>
-
-        {/* 1. Deep Core Narrative */}
-        <div className="grid lg:grid-cols-12 gap-12 mt-12 items-start">
-          <div className="lg:col-span-7 flex flex-col gap-6 text-sm sm:text-base leading-relaxed text-zinc-400">
-            <p className="text-white font-medium text-lg leading-relaxed">
-              Why accuracy matters: In high-value sectors, a minor margin of coordinate layout skew can delay concrete schedules, misplace columns, or cause boundary property overlaps.
+    <div>
+      {/* Page Hero */}
+      <section className="bg-[var(--primary)] text-[var(--bg)] py-[64px] lg:py-[80px] survey-grid-navy">
+        <div className="max-w-[1200px] mx-auto px-[20px] lg:px-[32px]">
+          <div className="max-w-[760px]">
+            <p className="text-[13px] font-semibold text-[var(--color-6)] mb-[10px]">
+              About {BRAND_INFO.name}
             </p>
-            <p>
-              At GeoAxis, we remove guesswork by establishing absolute reference networks. Our process begins with thorough record checking of layout boundaries, and connects securely with state geodetic benchmarks. Every field session integrates double-check controls to bypass magnetic interference, equipment settling margins, or coordinate reading skewing.
-            </p>
-            <p>
-              By translating complex architectural plans into physical layout pegs, and supplying AutoCAD drawings, we ensure projects proceed without structural deviation. Our team delivers direct compliance checks throughout foundation, earthwork, structure, and final built completion across South India.
-            </p>
-
-            {/* Quick Metrics display */}
-            <div className="grid grid-cols-3 gap-4 pt-4 mt-4">
-              <div className="border border-white/5 bg-white/[0.01] p-4 rounded-xl text-center">
-                <span className="block text-2xl font-bold text-white">±1mm</span>
-                <span className="text-[9px] font-bold text-zinc-500 uppercase tracking-wider block mt-1">
-                  Point Consistency Limit
-                </span>
-              </div>
-              <div className="border border-white/5 bg-white/[0.01] p-4 rounded-xl text-center">
-                <span className="block text-2xl font-bold text-[#E53935]">1.5K+</span>
-                <span className="text-[9px] font-bold text-zinc-500 uppercase tracking-wider block mt-1">
-                  Layouts Marked
-                </span>
-              </div>
-              <div className="border border-white/5 bg-white/[0.01] p-4 rounded-xl text-center">
-                <span className="block text-2xl font-bold text-white">0%</span>
-                <span className="text-[9px] font-bold text-zinc-500 uppercase tracking-wider block mt-1">
-                  Boundary Exclusions
-                </span>
-              </div>
-            </div>
-          </div>
-
-          <div className="lg:col-span-5 bg-white/[0.02] border border-white/10 rounded-2xl p-6 sm:p-8 shadow-2xl relative overflow-hidden flex flex-col gap-6">
-            <div className="absolute -top-12 -left-12 w-32 h-32 bg-[#E53935]/5 rounded-full blur-[60px]" />
-            <h3 className="text-white font-sans text-lg font-bold tracking-tight border-b border-white/5 pb-3">
-              Commitment to On-Site Engineering Standards
-            </h3>
-            <ul className="flex flex-col gap-4 text-xs sm:text-sm text-zinc-400">
-              <li className="flex gap-2.5">
-                <Award className="w-5 h-5 text-[#E53935] shrink-0" />
-                <span>Dual check control circles verified before any stake marking.</span>
-              </li>
-              <li className="flex gap-2.5">
-                <Cpu className="w-5 h-5 text-[#E53935] shrink-0" />
-                <span>Leica and Sokia digital distance measuring modules kept fully certified.</span>
-              </li>
-              <li className="flex gap-2.5">
-                <HardHat className="w-5 h-5 text-[#E53935] shrink-0" />
-                <span>Our survey crews are fully PPE-compliant on-site, adhering to corporate rules.</span>
-              </li>
-              <li className="flex gap-2.5">
-                <FileLineChart className="w-5 h-5 text-[#E53935] shrink-0" />
-                <span>Transparent DWG layers aligned perfectly to your drawing units.</span>
-              </li>
-            </ul>
-          </div>
-        </div>
-
-        {/* 2. Mission & Vision */}
-        <div className="grid md:grid-cols-2 gap-8 my-24">
-          <div className="bg-white/[0.01] border border-white/5 hover:border-[#E53935]/20 p-8 rounded-2xl flex flex-col gap-4 shadow-xl transition-all duration-300">
-            <div className="w-10 h-10 rounded-lg bg-[#E53935]/10 flex items-center justify-center border border-[#E53935]/20">
-              <Compass className="w-5 h-5 text-[#E53935]" />
-            </div>
-            <h3 className="font-sans text-xl font-bold text-white">Our Mission</h3>
-            <p className="text-zinc-400 text-xs sm:text-sm leading-relaxed font-normal">
-              To supply sub-millimeter accurate surveying layouts and geodetic reference models that completely protect physical properties from disputes. We aim to support development groups, preventing layout errors on every building site we service.
-            </p>
-          </div>
-          <div className="bg-white/[0.01] border border-white/5 hover:border-[#E53935]/20 p-8 rounded-2xl flex flex-col gap-4 shadow-xl transition-all duration-300">
-            <div className="w-10 h-10 rounded-lg bg-[#E53935]/10 flex items-center justify-center border border-[#E53935]/20">
-              <Eye className="w-5 h-5 text-[#E53935]" />
-            </div>
-            <h3 className="font-sans text-xl font-bold text-white">Our Vision</h3>
-            <p className="text-zinc-400 text-xs sm:text-sm leading-relaxed font-normal">
-              To remain South India's premier choice for challenging land and construction surveys. By combining advanced digital tools, robust verification procedures, and rapid CAD asset delivery, we establish a reliable standard for developers.
+            <h1 className="font-editorial text-[36px] sm:text-[44px] font-bold text-[var(--bg)] leading-[1.15] m-0">
+              Precision Land Surveying Built on Engineering Transparency
+            </h1>
+            <p className="text-[16px] text-[var(--bg-alt)]/85 leading-[1.65] mt-[16px] mb-0">
+              {BRAND_INFO.name} is a {BRAND_INFO.industry.toLowerCase()} practice focused on dependable site measurements, disciplined field checking, and clean CAD deliverables for construction and land development teams.
             </p>
           </div>
         </div>
+      </section>
 
-        {/* 3. Surveying Expertise */}
-        <div className="mb-24">
-          <div className="text-center max-w-2xl mx-auto mb-16">
-            <span className="font-sans text-xs text-[#E53935] tracking-widest uppercase font-extrabold block mb-3">
-              Proven Technical Fields
-            </span>
-            <h2 className="font-sans text-3xl sm:text-4xl font-extrabold text-white tracking-tight">
-              Survey Disciplines We Corely Manage
-            </h2>
+      {/* Practice Overview */}
+      <section className="py-[64px] lg:py-[80px] bg-[var(--bg)] border-b border-[var(--border)]">
+        <div className="max-w-[1200px] mx-auto px-[20px] lg:px-[32px]">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-[32px] lg:gap-[48px] items-start">
+            <div className="lg:col-span-7 flex flex-col gap-[16px]">
+              <SectionHeading
+                eyebrow="Who We Serve"
+                title="Supporting Architects, Civil Engineers, Builders, and Landowners"
+              />
+              <p className="text-[14px] text-[var(--text-muted)] leading-[1.7] m-0">
+                Design errors and construction rework often begin with incomplete ground information. {BRAND_INFO.name} bridges the gap between raw site terrain and engineering documentation by collecting accurate horizontal coordinates and vertical Reduced Levels (RL) that project stakeholders can rely on from concept through handover.
+              </p>
+              <p className="text-[14px] text-[var(--text-muted)] leading-[1.7] m-0">
+                Whether demarcating a residential or industrial plot boundary, generating elevation contours for grading, or staking out multi-storey building column centerlines, we apply consistent quality controls at every station setup.
+              </p>
+
+              <ul className="grid grid-cols-1 sm:grid-cols-2 gap-[12px] list-none p-0 mt-[8px] mb-0">
+                {[
+                  "Architects & Master Planners",
+                  "Structural & Civil Consultants",
+                  "Real Estate Developers",
+                  "Industrial & Warehouse Builders",
+                  "Infrastructure Contractors",
+                  "Private & Institutional Landowners",
+                ].map((clientType) => (
+                  <li
+                    key={clientType}
+                    className="flex items-center gap-[8px] text-[14px] font-medium text-[var(--primary)]"
+                  >
+                    <Check className="w-[16px] h-[16px] text-[var(--accent)] shrink-0" aria-hidden="true" />
+                    <span>{clientType}</span>
+                  </li>
+                ))}
+              </ul>
+            </div>
+
+            <aside className="lg:col-span-5 bg-[var(--bg-alt)] rounded-[var(--radius-md)] border border-[var(--border)] p-[28px] flex flex-col gap-[16px]">
+              <h2 className="font-editorial text-[22px] font-semibold text-[var(--primary)] m-0">
+                Corporate Profile Details
+              </h2>
+              <dl className="flex flex-col gap-[12px] m-0 text-[13px]">
+                <div className="pb-[10px] border-b border-[var(--border)]">
+                  <dt className="text-[var(--text-muted)]">Organization</dt>
+                  <dd className="text-[var(--primary)] font-semibold m-0 mt-[2px]">{BRAND_INFO.name}</dd>
+                </div>
+                <div className="pb-[10px] border-b border-[var(--border)]">
+                  <dt className="text-[var(--text-muted)]">Website</dt>
+                  <dd className="text-[var(--primary)] font-semibold m-0 mt-[2px]">{BRAND_INFO.domain}</dd>
+                </div>
+                <div className="pb-[10px] border-b border-[var(--border)]">
+                  <dt className="text-[var(--text-muted)]">Primary Instrument</dt>
+                  <dd className="text-[var(--primary)] font-semibold m-0 mt-[2px]">Leica TS03 R500 Total Station</dd>
+                </div>
+                <div className="pb-[10px] border-b border-[var(--border)]">
+                  <dt className="text-[var(--text-muted)]">Office Location</dt>
+                  <dd className="text-[var(--text-muted)] m-0 mt-[2px]">{BRAND_INFO.officeAddressPlaceholder}</dd>
+                </div>
+                <div>
+                  <dt className="text-[var(--text-muted)]">Service Coverage</dt>
+                  <dd className="text-[var(--text-muted)] m-0 mt-[2px]">{BRAND_INFO.serviceRegionPlaceholder}</dd>
+                </div>
+              </dl>
+            </aside>
+          </div>
+        </div>
+      </section>
+
+      {/* Quality Workflow */}
+      <section className="py-[64px] lg:py-[80px] bg-[var(--bg-alt)] border-b border-[var(--border)]">
+        <div className="max-w-[1200px] mx-auto px-[20px] lg:px-[32px]">
+          <div className="mb-[48px]">
+            <SectionHeading
+              eyebrow="Field-to-CAD Process"
+              title="How Every Survey Engagement Is Executed"
+              description="A four-stage quality sequence designed to eliminate ambiguity between field measurements and final engineering drawings."
+            />
           </div>
 
-          <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
-            {[
-              {
-                title: "Geodetic Traversing",
-                desc: "Fixing core benchmarks across vast horizons using coordinate reference techniques and GPS baseline alignment loops."
-              },
-              {
-                title: "Vertical Alignment",
-                desc: "Calculating building height verticality (plumbness check), maintaining elevator shaft lines, and column placements."
-              },
-              {
-                title: "Volumetric Excavations",
-                desc: "Mapping earth level profiles before and after operations, calculating earthwork volume cut-and-fill metrics perfectly."
-              },
-              {
-                title: "Cadastral Realignment",
-                desc: "Securing complicated property perimeters, reviewing old partition stone plans, and legal property boundary demarcation."
-              }
-            ].map((exp, idx) => (
-              <div key={idx} className="bg-white/[0.02] border border-white/5 p-6 rounded-xl hover:bg-white/[0.04] transition-all">
-                <span className="text-xs font-bold text-[#E53935] block mb-2 font-mono">0{idx + 1}.</span>
-                <h4 className="text-white font-bold text-base mb-2">{exp.title}</h4>
-                <p className="text-zinc-500 text-xs leading-relaxed">{exp.desc}</p>
-              </div>
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-[20px]">
+            {QUALITY_WORKFLOW_STEPS.map((item, idx) => (
+              <MotionReveal key={item.step} delay={idx * 0.05}>
+                <div className="h-full bg-[var(--bg)] rounded-[var(--radius-md)] border border-[var(--border)] p-[24px] flex flex-col gap-[10px]">
+                  <span className="text-[13px] font-semibold text-[var(--accent-hover)] tabular-nums">
+                    Stage {item.step}
+                  </span>
+                  <h3 className="font-editorial text-[18px] font-semibold text-[var(--primary)] m-0">
+                    {item.title}
+                  </h3>
+                  <p className="text-[13px] text-[var(--text-muted)] leading-[1.65] m-0">
+                    {item.detail}
+                  </p>
+                </div>
+              </MotionReveal>
             ))}
           </div>
         </div>
+      </section>
 
-        {/* 4. Equipment & Technology Showcase */}
-        <div>
-          <div className="mb-16">
-            <span className="font-sans text-xs text-[#E53935] tracking-widest uppercase font-extrabold block mb-3">
-              Precision Instruments
-            </span>
-            <h2 className="font-sans text-3xl sm:text-4xl font-extrabold text-white tracking-tight">
-              High-Precision Hardware & System Tech
-            </h2>
-            <div className="h-[2px] w-12 bg-[#E53935] mt-5" />
-          </div>
-
-          <div className="grid md:grid-cols-3 gap-8">
-            {technologies.map((tech, idx) => (
-              <div
-                key={idx}
-                className="bg-white/[0.01] border border-white/5 rounded-2xl overflow-hidden group flex flex-col h-full hover:border-[#E53935]/25 hover:shadow-xl transition-all duration-300"
-              >
-                <div className="h-48 overflow-hidden relative border-b border-white/5">
-                  <img
-                    src={tech.image}
-                    alt={tech.name}
-                    className="w-full h-full object-cover object-center group-hover:scale-102 transition-transform duration-500 brightness-75"
-                    referrerPolicy="no-referrer"
-                  />
-                  <div className="absolute inset-x-0 bottom-0 h-16 bg-gradient-to-t from-black to-transparent" />
-                </div>
-                <div className="p-6 flex flex-col justify-between grow">
-                  <div>
-                    <span className="text-[10px] font-bold text-[#E53935] uppercase tracking-widest font-sans block mb-1">
-                      {tech.brand}
-                    </span>
-                    <h3 className="text-white text-base sm:text-lg font-bold mb-3 font-sans group-hover:text-[#E53935] transition-colors">
-                      {tech.name}
+      {/* Core Principles & Deliverables */}
+      <section className="py-[64px] lg:py-[80px] bg-[var(--bg)]">
+        <div className="max-w-[1200px] mx-auto px-[20px] lg:px-[32px]">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-[40px] items-start">
+            <div className="lg:col-span-6 flex flex-col gap-[20px]">
+              <SectionHeading
+                eyebrow="Engineering Values"
+                title="Why Project Teams Work With GeoAxis"
+              />
+              <div className="flex flex-col gap-[16px]">
+                {WHY_GEOAXIS_ITEMS.map((item) => (
+                  <div
+                    key={item.number}
+                    className="p-[20px] rounded-[var(--radius-sm)] bg-[var(--bg-alt)] border border-[var(--border)]"
+                  >
+                    <h3 className="font-editorial text-[18px] font-semibold text-[var(--primary)] m-0">
+                      {item.number}. {item.title}
                     </h3>
-                    <p className="text-zinc-400 text-xs sm:text-sm leading-relaxed font-normal">
-                      {tech.desc}
+                    <p className="text-[13px] text-[var(--text-muted)] leading-[1.6] mt-[6px] mb-0">
+                      {item.description}
                     </p>
                   </div>
-                </div>
+                ))}
               </div>
-            ))}
+            </div>
+
+            <div className="lg:col-span-6 flex flex-col gap-[20px]">
+              <SectionHeading
+                eyebrow="Standard Outputs"
+                title="Consistent Technical Deliverables"
+              />
+              <div className="flex flex-col gap-[16px]">
+                {DELIVERABLES.map((item) => (
+                  <div
+                    key={item.id}
+                    className="p-[20px] rounded-[var(--radius-sm)] bg-[var(--bg)] border border-[var(--border)]"
+                  >
+                    <div className="flex items-center justify-between gap-[12px]">
+                      <h3 className="font-editorial text-[18px] font-semibold text-[var(--primary)] m-0">
+                        {item.title}
+                      </h3>
+                      <span className="text-[12px] font-semibold text-[var(--accent-hover)]">
+                        {item.formatTag}
+                      </span>
+                    </div>
+                    <p className="text-[13px] text-[var(--text-muted)] leading-[1.6] mt-[6px] mb-0">
+                      {item.description}
+                    </p>
+                  </div>
+                ))}
+              </div>
+
+              <div className="pt-[12px]">
+                <ButtonLink to="/contact" variant="primary" size="lg">
+                  Schedule a Consultation
+                  <ArrowRight className="w-[16px] h-[16px]" aria-hidden="true" />
+                </ButtonLink>
+              </div>
+            </div>
           </div>
         </div>
-
-      </div>
-
+      </section>
     </div>
   );
 }

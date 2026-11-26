@@ -1,121 +1,137 @@
-import { Compass, ShieldCheck, Facebook, Twitter, Linkedin, Instagram } from "lucide-react";
-import Logo from "./Logo";
-import { Link } from "./Link";
+import React from "react";
+import { Link } from "react-router-dom";
+import { Mail, Phone, MapPin, Clock, MessageCircle } from "lucide-react";
+import { BRAND_INFO, SURVEY_SERVICES, buildWhatsAppUrl } from "../data/siteData";
+
+const COMPANY_LINKS = [
+  { label: "Home", to: "/" },
+  { label: "About GeoAxis", to: "/about" },
+  { label: "Surveying Services", to: "/services" },
+  { label: "Project Scopes", to: "/projects" },
+  { label: "Equipment", to: "/equipment" },
+  { label: "Contact & Quotation", to: "/contact" },
+];
 
 export default function Footer() {
-  const currentYear = 2026;
+  const year = new Date().getFullYear();
 
   return (
-    <footer className="bg-[#111111] border-t border-white/10 py-16 relative overflow-hidden">
-      <div className="max-w-7xl mx-auto px-6 relative z-10 text-zinc-300">
-        <div className="grid md:grid-cols-12 gap-10 items-start pb-12 border-b border-white/5">
-          
-          {/* Logo brand module */}
-          <div className="md:col-span-5 flex flex-col gap-4">
-            <Link href="/" className="flex items-center gap-3" aria-label="GeoAxis Surveys Home">
-              <Logo className="h-10 sm:h-12 text-white" />
+    <footer className="bg-[var(--primary)] text-[var(--bg)] border-t border-white/10">
+      <div className="max-w-[1200px] mx-auto px-[20px] lg:px-[32px] pt-[64px] pb-[32px]">
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-[32px] lg:gap-[48px] pb-[48px] border-b border-white/15">
+          {/* Brand Column */}
+          <div className="lg:col-span-4 flex flex-col gap-[16px]">
+            <Link
+              to="/"
+              className="font-editorial text-[22px] font-bold text-[var(--bg)] w-fit hover:text-[var(--color-6)] transition-colors duration-200"
+            >
+              {BRAND_INFO.name}
             </Link>
-            
-            <p className="text-xs text-zinc-400 max-w-sm leading-relaxed mt-2 font-normal">
-              High-accuracy engineering and land surveying services. Providing sub-millimeter level solutions across residential layouts, industrial coordinates, and topographic matrices in Karnataka.
+            <p className="text-[14px] text-[var(--bg-alt)]/80 leading-[1.65] max-w-[340px]">
+              {BRAND_INFO.industry}. Delivering structured land surveying, Total Station coordinate control, layout setting-out, and CAD-ready engineering deliverables.
             </p>
-
-            <span className="font-sans text-[11px] text-[#E53935] tracking-widest uppercase font-bold mt-2">
-              "Precision in Every Point."
-            </span>
+            <p className="text-[13px] text-[var(--color-6)] font-medium">
+              Website: {BRAND_INFO.domain}
+            </p>
           </div>
 
-          {/* Quick links block */}
-          <div className="md:col-span-3">
-            <h4 className="font-sans text-white text-xs font-bold tracking-widest uppercase mb-4">
-              Quick Links
-            </h4>
-            <ul className="flex flex-col gap-2.5 font-sans text-xs text-zinc-405 font-medium">
-              <li>
-                <Link href="/" className="hover:text-[#E53935] transition-colors">
-                  &middot; Home
-                </Link>
-              </li>
-              <li>
-                <Link href="/about" className="hover:text-[#E53935] transition-colors">
-                  &middot; About GeoAxis
-                </Link>
-              </li>
-              <li>
-                <Link href="/services" className="hover:text-[#E53935] transition-colors">
-                  &middot; Our Services
-                </Link>
-              </li>
-              <li>
-                <Link href="/projects" className="hover:text-[#E53935] transition-colors">
-                  &middot; Landmark Projects
-                </Link>
-              </li>
-              <li>
-                <Link href="/gallery" className="hover:text-[#E53935] transition-colors">
-                  &middot; Operations Gallery
-                </Link>
-              </li>
-              <li>
-                <Link href="/faq" className="hover:text-[#E53935] transition-colors">
-                  &middot; Guidelines FAQ
-                </Link>
-              </li>
-              <li>
-                <Link href="/contact" className="hover:text-[#E53935] transition-colors">
-                  &middot; Contact Us
-                </Link>
-              </li>
+          {/* Navigation Links */}
+          <div className="lg:col-span-2">
+            <h2 className="font-editorial text-[16px] font-semibold text-[var(--bg)] mb-[16px]">
+              Navigation
+            </h2>
+            <ul className="flex flex-col gap-[10px] list-none p-0 m-0">
+              {COMPANY_LINKS.map((item) => (
+                <li key={item.to}>
+                  <Link
+                    to={item.to}
+                    className="text-[14px] text-[var(--bg-alt)]/80 hover:text-[var(--color-6)] transition-colors duration-200"
+                  >
+                    {item.label}
+                  </Link>
+                </li>
+              ))}
             </ul>
           </div>
 
-          {/* Contact details & coverage */}
-          <div className="md:col-span-4 flex flex-col gap-4">
-            <h4 className="font-sans text-white text-xs font-bold tracking-widest uppercase">
-              Contact Details
-            </h4>
-            <div className="text-xs text-zinc-400 font-sans flex flex-col gap-2 font-normal">
-              <p>Email: surveysgeoaxis@gmail.com</p>
-              <p>Phone: +91 8105025743</p>
-              <p>Office: Hebbal, Bengaluru, Karnataka</p>
+          {/* Core Services */}
+          <div className="lg:col-span-3">
+            <h2 className="font-editorial text-[16px] font-semibold text-[var(--bg)] mb-[16px]">
+              Surveying Services
+            </h2>
+            <ul className="flex flex-col gap-[10px] list-none p-0 m-0">
+              {SURVEY_SERVICES.map((service) => (
+                <li key={service.id}>
+                  <Link
+                    to={`/services#${service.id}`}
+                    className="text-[14px] text-[var(--bg-alt)]/80 hover:text-[var(--color-6)] transition-colors duration-200"
+                  >
+                    {service.name}
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </div>
+
+          {/* Contact Details */}
+          <div className="lg:col-span-3 flex flex-col gap-[14px]">
+            <h2 className="font-editorial text-[16px] font-semibold text-[var(--bg)] mb-[2px]">
+              Contact Information
+            </h2>
+
+            <div className="flex items-start gap-[10px] text-[14px] text-[var(--bg-alt)]/85">
+              <Phone className="w-[16px] h-[16px] text-[var(--color-6)] shrink-0 mt-[3px]" aria-hidden="true" />
+              <a
+                href={BRAND_INFO.phoneHref}
+                className="hover:text-[var(--color-6)] transition-colors duration-200 tabular-nums"
+              >
+                {BRAND_INFO.phoneDisplay}
+              </a>
             </div>
 
-            {/* Social media icons */}
-            <div className="flex items-center gap-3 mt-2">
-              <a href="#" className="w-8 h-8 rounded-lg bg-white/5 border border-white/10 flex items-center justify-center text-zinc-400 hover:text-white hover:border-[#E53935] hover:bg-[#E53935]/10 transition-all" aria-label="Facebook">
-                <Facebook className="w-4 h-4" />
+            <div className="flex items-start gap-[10px] text-[14px] text-[var(--bg-alt)]/85">
+              <Mail className="w-[16px] h-[16px] text-[var(--color-6)] shrink-0 mt-[3px]" aria-hidden="true" />
+              <a
+                href={`mailto:${BRAND_INFO.email}`}
+                className="hover:text-[var(--color-6)] transition-colors duration-200 break-all"
+              >
+                {BRAND_INFO.email}
               </a>
-              <a href="#" className="w-8 h-8 rounded-lg bg-white/5 border border-white/10 flex items-center justify-center text-zinc-400 hover:text-white hover:border-[#E53935] hover:bg-[#E53935]/10 transition-all" aria-label="Twitter">
-                <Twitter className="w-4 h-4" />
-              </a>
-              <a href="#" className="w-8 h-8 rounded-lg bg-white/5 border border-white/10 flex items-center justify-center text-zinc-400 hover:text-white hover:border-[#E53935] hover:bg-[#E53935]/10 transition-all" aria-label="Linkedin">
-                <Linkedin className="w-4 h-4" />
-              </a>
-              <a href="#" className="w-8 h-8 rounded-lg bg-white/5 border border-white/10 flex items-center justify-center text-zinc-400 hover:text-white hover:border-[#E53935] hover:bg-[#E53935]/10 transition-all" aria-label="Instagram">
-                <Instagram className="w-4 h-4" />
+            </div>
+
+            <div className="flex items-start gap-[10px] text-[13px] text-[var(--bg-alt)]/75">
+              <MapPin className="w-[16px] h-[16px] text-[var(--color-6)] shrink-0 mt-[2px]" aria-hidden="true" />
+              <span>{BRAND_INFO.officeAddressPlaceholder}</span>
+            </div>
+
+            <div className="flex items-start gap-[10px] text-[13px] text-[var(--bg-alt)]/75">
+              <Clock className="w-[16px] h-[16px] text-[var(--color-6)] shrink-0 mt-[2px]" aria-hidden="true" />
+              <span>{BRAND_INFO.businessHoursPlaceholder}</span>
+            </div>
+
+            <div className="pt-[6px]">
+              <a
+                href={buildWhatsAppUrl()}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-[8px] px-[16px] py-[10px] rounded-[var(--radius-sm)] bg-[var(--color-7)] text-[var(--primary)] font-semibold text-[13px] hover:brightness-95 transition-all duration-200 whitespace-nowrap"
+              >
+                <MessageCircle className="w-[16px] h-[16px]" aria-hidden="true" />
+                WhatsApp Enquiry
               </a>
             </div>
           </div>
-
         </div>
 
-        {/* Footer bottom meta with license and specifications assurance */}
-        <div className="flex flex-col sm:flex-row items-center justify-between pt-10 gap-4 text-center sm:text-left">
-          <div className="flex flex-col gap-1">
-            <p className="text-xs text-zinc-500 font-sans flex items-center justify-center sm:justify-start gap-1">
-              &copy; {currentYear} GeoAxis Surveys. All Rights Reserved.
-            </p>
-            <p className="text-[10px] text-zinc-600 font-sans mt-0.5">
-              Engineered and maintained for premier surveying calibrations under ISO standards.
-            </p>
-          </div>
-
-          <div className="flex items-center gap-2 border border-emerald-500/20 bg-emerald-500/10 px-3.5 py-1.5 rounded-full font-sans text-[10px] font-bold text-emerald-400">
-            <ShieldCheck className="w-4 h-4 shrink-0" />
-            <span>CERTIFIED TO LEICA INSTRUMENT SPECS</span>
-          </div>
+        {/* Bottom Copyright Bar */}
+        <div className="pt-[24px] flex flex-col sm:flex-row items-start sm:items-center justify-between gap-[12px] text-[13px] text-[var(--bg-alt)]/70">
+          <p className="m-0">
+            &copy; {year} {BRAND_INFO.name}. All rights reserved.
+          </p>
+          <p className="m-0">
+            {BRAND_INFO.registrationPlaceholder}
+          </p>
         </div>
-
       </div>
     </footer>
   );

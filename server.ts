@@ -2,76 +2,105 @@ import express from "express";
 import path from "path";
 import { createServer as createViteServer } from "vite";
 
+const TARGET_EMAIL = "surveysgeoaxis@gmail.com";
+
+function isNonEmptyString(val: unknown, maxLen = 2000): val is string {
+  return typeof val === "string" && val.trim().length > 0 && val.trim().length <= maxLen;
+}
+
 async function startServer() {
   const app = express();
   const PORT = 3000;
 
-  app.use(express.json());
+  app.use(express.json({ limit: "64kb" }));
 
   // API Route for Contact Form Submission
   app.post("/api/contact", async (req, res) => {
     try {
-      const { name, phone, email, service, message } = req.body;
+      const { name, phone, email, service, message, location } = req.body ?? {};
 
-      console.log(`[Contact API] Received request with payload:`, { name, phone, email, service, message });
-
-      // Basic validation
-      if (!name || !phone || !service || !message) {
-        console.warn(`[Contact API] Validation failed. Missing fields.`);
-        return res.status(400).json({ error: "Missing required fields" });
+      if (
+        !isNonEmptyString(name, 120) ||
+        !isNonEmptyString(phone, 30) ||
+        !isNonEmptyString(service, 120) ||
+        !isNonEmptyString(message, 2000)
+      ) {
+        return res.status(400).json({ error: "Please complete all required fields." });
       }
 
-      // We use FormSubmit's AJAX API to securely forward the email
-      // This hides the email address and avoids CORS issues from the frontend
-      const TARGET_EMAIL = "surveysgeoaxis@gmail.com";
-      console.log(`[Contact API] Preparing to send to FormSubmit (${TARGET_EMAIL})...`);
-      
+      const cleanName = name.trim();
+      const cleanPhone = phone.trim();
+      const cleanEmail = typeof email === "string" ? email.trim() : "";
+      const cleanService = service.trim();
+      const cleanLocation = typeof location === "string" ? location.trim().slice(0, 200) : "";
+      const cleanMessage = message.trim();
+
+      const phoneRegex = /^(?:\+?91[-\s]?)?[6789]\d{9}$/;
+      if (!phoneRegex.test(cleanPhone.replace(/\s+/g, ""))) {
+        return res.status(400).json({ error: "Please enter a valid 10-digit Indian mobile number." });
+      }
+
+      if (cleanEmail) {
+        const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+        if (!emailRegex.test(cleanEmail) || cleanEmail.length > 200) {
+          return res.status(400).json({ error: "Please enter a valid email address." });
+        }
+      }
+
+      const originHeader = process.env.APP_URL || "https://geoaxissurveys.in";
+      const refererHeader = originHeader.endsWith("/") ? originHeader : `${originHeader}/`;
+
       const emailResponse = await fetch(`https://formsubmit.co/ajax/${TARGET_EMAIL}`, {
         method: "POST",
         headers: {
           "Content-Type": "application/json",
-          "Accept": "application/json",
-          "Origin": process.env.APP_URL || "https://geoaxissurveys.com",
-          "Referer": process.env.APP_URL || "https://geoaxissurveys.com/"
+          Accept: "application/json",
+          Origin: originHeader,
+          Referer: refererHeader,
         },
         body: JSON.stringify({
-          name: name,
-          phone: phone,
-          email: email || "No email provided",
-          service_requested: service,
-          message: message,
-          _subject: `New Survey Enquiry from ${name}`,
-        })
+          name: cleanName,
+          phone: cleanPhone,
+          email: cleanEmail || "Not provided",
+          service_requested: cleanService,
+          site_location: cleanLocation || "Not specified",
+          message: cleanMessage,
+          _subject: `New Survey Enquiry from ${cleanName} — GeoAxis Surveys`,
+        }),
       });
 
-      console.log(`[Contact API] FormSubmit responded with status: ${emailResponse.status} ${emailResponse.statusText}`);
-      
       const responseText = await emailResponse.text();
-      console.log(`[Contact API] FormSubmit response body:`, responseText);
 
       if (!emailResponse.ok) {
-        console.error(`[Contact API] FormSubmit returned error status: ${emailResponse.status}`);
-        throw new Error(`Failed to forward email: ${emailResponse.status} - ${responseText}`);
+        console.error(`[Contact API] Upstream error status: ${emailResponse.status}`);
+        return res.status(502).json({
+          error: "Unable to send your request. Please try again or contact us directly.",
+        });
       }
 
+      let parsed: { success?: boolean | string; message?: string } | null = null;
       try {
-        const responseData = JSON.parse(responseText);
-        if (responseData.success === "false" || responseData.success === false) {
-           console.warn("[Contact API] FormSubmit returned success: false. Message:", responseData.message);
-           // We throw an error if it's a real failure, but if it's an activation message, we log it and proceed.
-           if (!responseData.message.includes("Activation")) {
-             throw new Error(responseData.message || "FormSubmit rejected the request");
-           }
-        }
-      } catch (e) {
-        // If it's not JSON, ignore parsing errors
+        parsed = JSON.parse(responseText);
+      } catch {
+        parsed = null;
       }
 
-      console.log(`[Contact API] Request completed successfully.`);
-      return res.status(200).json({ success: true, formSubmitStatus: emailResponse.status });
+      if (parsed && (parsed.success === false || parsed.success === "false")) {
+        const msg = parsed.message || "";
+        if (!msg.toLowerCase().includes("activation")) {
+          console.error(`[Contact API] Upstream rejected payload: ${msg}`);
+          return res.status(502).json({
+            error: "Unable to send your request. Please try again or contact us directly.",
+          });
+        }
+      }
+
+      return res.status(200).json({ success: true });
     } catch (error) {
-      console.error("[Contact API] Email submission error:", error);
-      return res.status(500).json({ error: "Unable to send your request. Please try again or contact us directly." });
+      console.error("[Contact API] Submission failure:", error);
+      return res.status(500).json({
+        error: "Unable to send your request. Please try again or contact us directly.",
+      });
     }
   });
 
@@ -85,13 +114,13 @@ async function startServer() {
   } else {
     const distPath = path.join(process.cwd(), "dist");
     app.use(express.static(distPath));
-    app.get("*", (req, res) => {
+    app.get("*", (_req, res) => {
       res.sendFile(path.join(distPath, "index.html"));
     });
   }
 
   app.listen(PORT, "0.0.0.0", () => {
-    console.log(`Server running on http://localhost:${PORT}`);
+    console.log(`GeoAxis Surveys server running on http://localhost:${PORT}`);
   });
 }
 
