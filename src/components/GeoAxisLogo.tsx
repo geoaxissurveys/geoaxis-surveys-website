@@ -18,15 +18,15 @@ export default function GeoAxisLogo({
   const imageSizeClasses =
     variant === "footer"
       ? "h-[56px] sm:h-[64px] w-auto"
-      : "h-[46px] sm:h-[50px] md:h-[44px] lg:h-[56px] w-auto";
+      : "h-[42px] sm:h-[46px] md:h-[38px] lg:h-[48px] xl:h-[52px] w-auto";
 
   const wordmarkClasses =
     variant === "footer"
-      ? "font-editorial text-[21px] sm:text-[23px] font-bold tracking-[-0.01em] text-white group-hover:text-[#FF7A1A] transition-colors duration-200 whitespace-nowrap"
-      : "font-editorial text-[19px] sm:text-[21px] md:text-[18px] lg:text-[22px] font-bold tracking-[-0.01em] text-white group-hover:text-[#FF7A1A] transition-colors duration-200 whitespace-nowrap";
+      ? "font-heading text-[20px] sm:text-[22px] font-bold leading-none tracking-[-0.02em] text-white group-hover:text-[#FF7A1A] transition-colors duration-250 whitespace-nowrap"
+      : "font-heading text-[18px] sm:text-[19px] md:text-[16px] lg:text-[20px] xl:text-[21px] font-bold leading-none tracking-[-0.02em] text-white group-hover:text-[#FF7A1A] transition-colors duration-250 whitespace-nowrap";
 
   return (
-    <span className={`inline-flex items-center gap-[4px] shrink-0 ${className}`}>
+    <span className={`inline-flex items-center gap-[4px] lg:gap-[6px] shrink-0 ${className}`}>
       <img
         src={GEOAXIS_LOGO_SRC}
         alt="GeoAxis Surveys Logo"

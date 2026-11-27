@@ -1,5 +1,23 @@
 @import "tailwindcss";
 
+@font-face {
+  font-family: "Sora Fallback";
+  src: local("Arial"), local("Helvetica Neue"), local("Segoe UI");
+  size-adjust: 109%;
+  ascent-override: 93%;
+  descent-override: 25%;
+  line-gap-override: 0%;
+}
+
+@font-face {
+  font-family: "Inter Fallback";
+  src: local("Arial"), local("Helvetica Neue"), local("Segoe UI");
+  size-adjust: 107%;
+  ascent-override: 90%;
+  descent-override: 22%;
+  line-gap-override: 0%;
+}
+
 :root {
   /* Global Cinematic Dark Palette Tokens — GeoAxis Surveys */
   --bg-main: #061522;
@@ -31,9 +49,21 @@
   --color-6: #F4A261;
   --color-7: #25D366;
 
-  /* Typography */
-  --font-display: "Playfair Display", "Times New Roman", Georgia, serif;
-  --font-sans: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  /* Global Modern Sans-Serif Typography System (Sora + Inter) */
+  --font-heading: "Sora", "Sora Fallback", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-display: var(--font-heading);
+  --font-body: "Inter", "Inter Fallback", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-sans: var(--font-body);
+
+  /* Responsive Fluid Typography Scale (CSS clamp) */
+  --type-hero: clamp(2.5rem, 5vw + 0.9rem, 4.75rem);
+  --type-page-title: clamp(2rem, 3vw + 0.95rem, 3.25rem);
+  --type-section: clamp(1.75rem, 2.35vw + 0.85rem, 2.75rem);
+  --type-subsection: clamp(1.375rem, 1.3vw + 0.85rem, 1.75rem);
+  --type-card-title: clamp(1.125rem, 0.45vw + 0.96rem, 1.3125rem);
+  --type-footer-heading: clamp(0.9375rem, 0.25vw + 0.88rem, 1.0625rem);
+  --type-lead: clamp(0.9375rem, 0.4vw + 0.82rem, 1.125rem);
+  --type-body: clamp(0.875rem, 0.2vw + 0.82rem, 0.9375rem);
 
   /* Brand Radius Helper */
   --radius-full: 9999px;
@@ -45,8 +75,9 @@
 }
 
 @theme {
-  --font-display: "Playfair Display", "Times New Roman", Georgia, serif;
-  --font-sans: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-heading: "Sora", "Sora Fallback", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-display: "Sora", "Sora Fallback", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-sans: "Inter", "Inter Fallback", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
   --color-canvas: #061522;
   --color-surface: #0A1B2A;
   --color-card: #0D2235;
@@ -68,7 +99,7 @@
     color-scheme: dark;
     background-color: var(--bg-main);
     color: var(--text-primary);
-    font-family: var(--font-sans);
+    font-family: var(--font-body);
     font-size: 16px;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
@@ -81,9 +112,10 @@
     margin: 0;
     background-color: var(--bg-main);
     color: var(--text-primary);
-    font-family: var(--font-sans);
-    font-size: 14px;
-    line-height: 1.65;
+    font-family: var(--font-body);
+    font-size: var(--type-body);
+    font-weight: 400;
+    line-height: 1.68;
     overflow-x: clip;
   }
 
@@ -94,8 +126,9 @@
 
   h1,
   h2,
-  h3 {
-    font-family: var(--font-display);
+  h3,
+  h4 {
+    font-family: var(--font-heading);
     text-wrap: balance;
   }
 
@@ -113,9 +146,76 @@
 }
 
 @layer components {
-  .font-editorial {
-    font-family: var(--font-display);
+  .font-heading {
+    font-family: var(--font-heading);
     text-wrap: balance;
+  }
+
+  .type-hero {
+    font-family: var(--font-heading);
+    font-size: var(--type-hero);
+    font-weight: 700;
+    line-height: 1.08;
+    letter-spacing: -0.025em;
+    text-wrap: balance;
+  }
+
+  .type-page-title {
+    font-family: var(--font-heading);
+    font-size: var(--type-page-title);
+    font-weight: 700;
+    line-height: 1.14;
+    letter-spacing: -0.022em;
+    text-wrap: balance;
+  }
+
+  .type-section-title {
+    font-family: var(--font-heading);
+    font-size: var(--type-section);
+    font-weight: 700;
+    line-height: 1.16;
+    letter-spacing: -0.02em;
+    text-wrap: balance;
+  }
+
+  .type-subsection-title {
+    font-family: var(--font-heading);
+    font-size: var(--type-subsection);
+    font-weight: 600;
+    line-height: 1.24;
+    letter-spacing: -0.018em;
+    text-wrap: balance;
+  }
+
+  .type-card-title {
+    font-family: var(--font-heading);
+    font-size: var(--type-card-title);
+    font-weight: 600;
+    line-height: 1.3;
+    letter-spacing: -0.015em;
+    text-wrap: balance;
+  }
+
+  .type-footer-heading {
+    font-family: var(--font-heading);
+    font-size: var(--type-footer-heading);
+    font-weight: 600;
+    line-height: 1.35;
+    letter-spacing: -0.01em;
+  }
+
+  .type-lead {
+    font-family: var(--font-body);
+    font-size: var(--type-lead);
+    font-weight: 400;
+    line-height: 1.72;
+  }
+
+  .type-body {
+    font-family: var(--font-body);
+    font-size: var(--type-body);
+    font-weight: 400;
+    line-height: 1.68;
   }
 
   /* Skip to main content link */

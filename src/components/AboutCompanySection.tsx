@@ -46,7 +46,7 @@ export default function AboutCompanySection({ showCta = true }: AboutCompanySect
               whileInView={{ opacity: 1, x: 0 }}
               viewport={VIEWPORT_ONCE}
               transition={{ duration: 0.48, delay: 0.04, ease: EASE_SMOOTH }}
-              className="text-[12px] sm:text-[13px] font-bold tracking-[0.18em] uppercase text-[#E85D04] m-0"
+              className="text-[12px] sm:text-[13px] font-semibold tracking-[0.18em] uppercase text-[#E85D04] m-0"
             >
               ABOUT GEOAXIS SURVEYS
             </motion.p>
@@ -54,7 +54,7 @@ export default function AboutCompanySection({ showCta = true }: AboutCompanySect
             {/* 2. Line-by-Line Main Heading */}
             <h2
               id="about-company-heading"
-              className="font-editorial text-[32px] sm:text-[36px] md:text-[34px] lg:text-[42px] xl:text-[46px] font-bold text-white leading-[1.15] tracking-[-0.01em] m-0"
+              className="type-section-title text-white m-0"
             >
               <span className="block overflow-hidden">
                 <motion.span
@@ -87,7 +87,7 @@ export default function AboutCompanySection({ showCta = true }: AboutCompanySect
                 whileInView={{ opacity: 1, x: 0 }}
                 viewport={VIEWPORT_ONCE}
                 transition={{ duration: 0.52, delay: 0.28, ease: EASE_SMOOTH }}
-                className="text-[15px] sm:text-[16px] text-white/95 font-medium leading-[1.7] m-0"
+                className="type-lead text-white/95 font-normal m-0"
               >
                 GeoAxis Surveys is a professional land surveying service provider focused on delivering accurate, reliable and practical surveying solutions for land development, construction and civil engineering projects.
               </motion.p>
@@ -97,7 +97,7 @@ export default function AboutCompanySection({ showCta = true }: AboutCompanySect
                 whileInView={{ opacity: 1, x: 0 }}
                 viewport={VIEWPORT_ONCE}
                 transition={{ duration: 0.52, delay: 0.38, ease: EASE_SMOOTH }}
-                className="text-[14px] sm:text-[15px] text-[#C4D0DC] leading-[1.72] m-0"
+                className="type-body text-[#C4D0DC] m-0"
               >
                 With hands-on field experience and modern surveying technology, we provide topographical surveys, total station surveys, contour mapping, boundary surveys, layout and building marking, elevation surveys and as-built surveys.
               </motion.p>
@@ -129,10 +129,10 @@ export default function AboutCompanySection({ showCta = true }: AboutCompanySect
                       transition={{ duration: 0.42, delay: textDelay, ease: EASE_SMOOTH }}
                       className="flex flex-col gap-[2px]"
                     >
-                      <h3 className="font-sans text-[15px] font-semibold text-white m-0">
+                      <h3 className="font-heading text-[15px] font-semibold tracking-[-0.01em] text-white m-0">
                         {item.title}
                       </h3>
-                      <p className="text-[13px] sm:text-[14px] text-[#C4D0DC] leading-[1.58] m-0">
+                      <p className="text-[13.5px] sm:text-[14px] font-normal text-[#C4D0DC] leading-[1.6] m-0">
                         {item.description}
                       </p>
                     </motion.div>

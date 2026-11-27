@@ -4,7 +4,7 @@ import { BRAND_INFO, buildWhatsAppUrl } from "../data/siteData";
 
 export default function WhatsAppFloat() {
   return (
-    <div className="fixed bottom-[20px] right-[20px] z-30 flex flex-col items-center gap-[12px]">
+    <div className="fixed bottom-[calc(90px+env(safe-area-inset-bottom,0px))] right-[22px] z-30 flex flex-col items-center gap-[12px]">
       <a
         href={BRAND_INFO.phoneHref}
         aria-label={`Call GeoAxis Surveys at ${BRAND_INFO.phoneDisplay}`}

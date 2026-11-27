@@ -33,16 +33,13 @@ export default function WhyGeoAxisSection() {
           transition={{ duration: 0.54, ease: EASE_SMOOTH }}
           className="max-w-[780px] mb-[48px] lg:mb-[56px] flex flex-col gap-[12px]"
         >
-          <p className="text-[12px] sm:text-[13px] font-bold tracking-[0.18em] uppercase text-[#E85D04] m-0">
+          <p className="text-[12px] sm:text-[13px] font-semibold tracking-[0.18em] uppercase text-[#E85D04] m-0">
             WHY GEOAXIS SURVEYS
           </p>
-          <h2
-            id="why-heading"
-            className="font-editorial text-[30px] sm:text-[38px] lg:text-[44px] xl:text-[48px] font-bold text-white leading-[1.15] tracking-[-0.01em] uppercase m-0"
-          >
+          <h2 id="why-heading" className="type-section-title text-white uppercase m-0">
             BUILT ON VERIFICATION, CLARITY, AND ACCOUNTABILITY
           </h2>
-          <p className="text-[15px] sm:text-[16px] lg:text-[17px] text-[#C4D0DC] leading-[1.7] max-w-[660px] mt-[2px] mb-0">
+          <p className="type-lead text-[#C4D0DC] max-w-[660px] mt-[2px] mb-0">
             Practical surveying standards focused on giving project teams dependable coordinates and readable drawings.
           </p>
         </motion.div>
@@ -82,7 +79,7 @@ export default function WhyGeoAxisSection() {
                       }}
                       className="flex items-center gap-[12px]"
                     >
-                      <span className="font-sans text-[14px] sm:text-[15px] font-bold tracking-[0.16em] text-[#E85D04] group-hover:text-[#FF7A1A] transition-colors duration-200 tabular-nums">
+                      <span className="font-heading text-[14px] sm:text-[15px] font-semibold tracking-[0.14em] text-[#E85D04] group-hover:text-[#FF7A1A] transition-colors duration-200 tabular-nums">
                         {item.number}
                       </span>
                       <span
@@ -101,10 +98,10 @@ export default function WhyGeoAxisSection() {
 
                   {/* Card Content */}
                   <div className="flex flex-col gap-[10px]">
-                    <h3 className="font-editorial text-[22px] lg:text-[24px] font-semibold text-white leading-[1.28] m-0">
+                    <h3 className="type-card-title text-white m-0">
                       {item.title}
                     </h3>
-                    <p className="text-[14px] sm:text-[15px] text-[#C4D0DC] leading-[1.72] m-0">
+                    <p className="type-body text-[#C4D0DC] m-0">
                       {item.description}
                     </p>
                   </div>

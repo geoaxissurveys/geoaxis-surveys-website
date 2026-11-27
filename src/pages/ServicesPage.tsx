@@ -130,7 +130,7 @@ export default function ServicesPage() {
                       </div>
 
                       <div className="p-[24px] flex flex-col gap-[12px]">
-                        <h3 className="text-[12px] font-bold tracking-[0.14em] uppercase text-[#E85D04] m-0">
+                        <h3 className="font-sans text-[12px] font-semibold tracking-[0.14em] uppercase text-[#E85D04] m-0">
                           Ideal Applications
                         </h3>
                         <ul className="flex flex-col gap-[8px] list-none p-0 m-0">
@@ -152,13 +152,13 @@ export default function ServicesPage() {
 
                     <div className="lg:col-span-7 p-[24px] sm:p-[32px] flex flex-col justify-between gap-[24px]">
                       <div className="flex flex-col gap-[14px]">
-                        <span className="text-[12px] font-bold tracking-[0.14em] uppercase text-[#E85D04] tabular-nums">
+                        <span className="text-[12px] font-semibold tracking-[0.14em] uppercase text-[#E85D04] tabular-nums">
                           Discipline {service.code}
                         </span>
-                        <h2 className="font-editorial text-[26px] sm:text-[30px] font-semibold text-white leading-[1.2] m-0">
+                        <h2 className="type-subsection-title font-bold text-white m-0">
                           {service.name}
                         </h2>
-                        <p className="text-[14px] sm:text-[15px] text-[#C4D0DC] leading-[1.7] m-0">
+                        <p className="type-body text-[#C4D0DC] m-0">
                           {service.fullDescription}
                         </p>
 

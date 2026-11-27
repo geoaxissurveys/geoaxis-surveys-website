@@ -119,17 +119,14 @@ export function SectionHeading({
 
   return (
     <div className={alignClasses}>
-      <p className="text-[12px] sm:text-[13px] font-bold tracking-[0.16em] uppercase text-[#E85D04] mb-[10px] mt-0">
+      <p className="text-[12px] sm:text-[13px] font-semibold tracking-[0.16em] uppercase text-[#E85D04] mb-[10px] mt-0">
         {eyebrow}
       </p>
-      <h2
-        id={headingId}
-        className="font-editorial text-[30px] sm:text-[36px] md:text-[42px] font-bold text-white leading-[1.18] tracking-[-0.01em] m-0"
-      >
+      <h2 id={headingId} className="type-section-title text-white m-0">
         {title}
       </h2>
       {description && (
-        <p className="mt-[14px] mb-0 text-[15px] sm:text-[16px] text-[#C4D0DC] leading-[1.7] tracking-[0.005em]">
+        <p className="mt-[14px] mb-0 type-lead text-[#C4D0DC]">
           {description}
         </p>
       )}
@@ -220,7 +217,7 @@ export function CinematicPageHero({
             initial={prefersReducedMotion ? false : { opacity: 0, y: 12 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.48, ease: EASE_SMOOTH }}
-            className="text-[12px] sm:text-[13px] font-bold tracking-[0.18em] uppercase text-[#E85D04] m-0"
+            className="text-[12px] sm:text-[13px] font-semibold tracking-[0.18em] uppercase text-[#E85D04] m-0"
           >
             {eyebrow}
           </motion.p>
@@ -229,7 +226,7 @@ export function CinematicPageHero({
             initial={prefersReducedMotion ? false : { opacity: 0, y: 18 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.62, delay: 0.08, ease: EASE_SMOOTH }}
-            className="font-editorial text-[34px] sm:text-[44px] lg:text-[54px] xl:text-[58px] font-bold text-white leading-[1.12] tracking-[-0.012em] m-0"
+            className="type-page-title text-white m-0"
           >
             {title}
           </motion.h1>
@@ -238,7 +235,7 @@ export function CinematicPageHero({
             initial={prefersReducedMotion ? false : { opacity: 0, y: 14 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.54, delay: 0.18, ease: EASE_SMOOTH }}
-            className="text-[15px] sm:text-[17px] lg:text-[18px] text-[#C4D0DC] leading-[1.7] max-w-[700px] m-0"
+            className="type-lead text-[#C4D0DC] max-w-[700px] m-0"
           >
             {description}
           </motion.p>

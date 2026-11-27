@@ -116,7 +116,7 @@ export default function ProjectScopesSection() {
               whileInView={{ opacity: 1, y: 0 }}
               viewport={VIEWPORT_ONCE}
               transition={{ duration: 0.52, ease: EASE_SMOOTH }}
-              className="text-[12px] sm:text-[13px] font-bold tracking-[0.18em] uppercase text-[#E85D04] m-0"
+              className="text-[12px] sm:text-[13px] font-semibold tracking-[0.18em] uppercase text-[#E85D04] m-0"
             >
               PROJECT SCOPES &amp; FIELD CAPABILITIES
             </motion.p>
@@ -124,7 +124,7 @@ export default function ProjectScopesSection() {
             {/* Main Heading — Line-by-Line Masked Reveal */}
             <h2
               id="project-scopes-heading"
-              className="font-editorial text-[30px] sm:text-[40px] lg:text-[48px] xl:text-[52px] font-bold text-white leading-[1.13] tracking-[-0.01em] m-0"
+              className="type-section-title text-white m-0"
             >
               <span className="block overflow-hidden">
                 <motion.span
@@ -156,7 +156,7 @@ export default function ProjectScopesSection() {
               whileInView={{ opacity: 1, y: 0 }}
               viewport={VIEWPORT_ONCE}
               transition={{ duration: 0.56, delay: 0.3, ease: EASE_SMOOTH }}
-              className="text-[15px] sm:text-[17px] text-[#C4D0DC] leading-[1.7] tracking-[0.005em] max-w-[640px] m-0"
+              className="type-lead text-[#C4D0DC] max-w-[660px] m-0"
             >
               Explore our surveying capabilities across land development, construction, infrastructure and engineering projects.
             </motion.p>
@@ -244,13 +244,13 @@ export default function ProjectScopesSection() {
                         {card.category}
                       </p>
 
-                      {/* White Playfair Display Title */}
-                      <h3 className="font-editorial text-[21px] sm:text-[22px] font-semibold text-white leading-[1.28] tracking-[0.005em] m-0">
+                      {/* White Sora Card Title */}
+                      <h3 className="type-card-title text-white m-0">
                         {card.title}
                       </h3>
 
                       {/* Readable Light-Grey Description */}
-                      <p className="text-[14px] text-[#C4D0DC] leading-[1.68] m-0">
+                      <p className="text-[14px] font-normal text-[#C4D0DC] leading-[1.68] m-0">
                         {card.description}
                       </p>
                     </div>
@@ -259,7 +259,7 @@ export default function ProjectScopesSection() {
                     <div className="pt-[2px]">
                       <Link
                         to={card.href}
-                        className="inline-flex items-center gap-[6px] min-h-[36px] text-[12px] font-bold tracking-[0.12em] uppercase text-[#E85D04] hover:text-[#FF7A1A] transition-colors duration-200 no-underline rounded-[4px] focus-visible:outline-2 focus-visible:outline-[#FF7A1A] focus-visible:outline-offset-2"
+                        className="inline-flex items-center gap-[6px] min-h-[36px] text-[12px] font-semibold tracking-[0.12em] uppercase text-[#E85D04] hover:text-[#FF7A1A] transition-colors duration-200 no-underline rounded-[4px] focus-visible:outline-2 focus-visible:outline-[#FF7A1A] focus-visible:outline-offset-2"
                       >
                         <span>EXPLORE SCOPE</span>
                         <ArrowRight

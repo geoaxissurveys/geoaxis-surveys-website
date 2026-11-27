@@ -2,15 +2,18 @@ import React, { useState, useEffect } from "react";
 import { Send, Loader2, CheckCircle2, AlertCircle, Phone, Mail, MessageCircle, MapPin } from "lucide-react";
 import { BRAND_INFO, CORE_SERVICES_CATALOG, SURVEY_SERVICES, buildWhatsAppUrl } from "../data/siteData";
 import { Button, ButtonLink, SectionHeading, MotionReveal } from "./ui/Primitives";
+import SocialLinks from "./SocialLinks";
 
 interface ContactFormSectionProps {
   initialService?: string;
   compactHeader?: boolean;
+  showConnectWithUs?: boolean;
 }
 
 export default function ContactFormSection({
   initialService,
   compactHeader = false,
+  showConnectWithUs = false,
 }: ContactFormSectionProps) {
   const [name, setName] = useState("");
   const [phone, setPhone] = useState("");
@@ -160,7 +163,7 @@ export default function ContactFormSection({
                   <div className="w-[58px] h-[58px] rounded-[var(--radius-full)] bg-[#102B42] border border-[#E85D04]/45 flex items-center justify-center">
                     <CheckCircle2 className="w-[28px] h-[28px] text-[#E85D04]" aria-hidden="true" />
                   </div>
-                  <h3 className="font-editorial text-[24px] font-semibold text-white m-0">
+                  <h3 className="type-subsection-title text-white m-0">
                     Request received successfully.
                   </h3>
                   <p className="text-[14px] text-[#C4D0DC] max-w-[440px] leading-[1.68] m-0">
@@ -191,7 +194,7 @@ export default function ContactFormSection({
               ) : (
                 <form onSubmit={handleSubmit} noValidate className="flex flex-col gap-[20px]">
                   <div>
-                    <h3 className="font-editorial text-[24px] font-semibold text-white m-0">
+                    <h3 className="type-subsection-title text-white m-0">
                       Quotation Request Form
                     </h3>
                     <p className="text-[13px] text-[#8FA3B8] mt-[4px] mb-0">
@@ -386,10 +389,10 @@ export default function ContactFormSection({
             <aside className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-1 gap-[20px]">
               <div className="bg-[#102B42] text-white rounded-[14px] border border-white/14 p-[28px] shadow-[0_16px_40px_rgba(0,0,0,0.42)] flex flex-col gap-[20px]">
                 <div>
-                  <p className="text-[12px] font-bold tracking-[0.16em] uppercase text-[#E85D04] m-0">
+                  <p className="text-[12px] font-semibold tracking-[0.16em] uppercase text-[#E85D04] m-0">
                     Direct Survey Coordination
                   </p>
-                  <h3 className="font-editorial text-[24px] font-semibold text-white mt-[8px] mb-0">
+                  <h3 className="type-subsection-title text-white mt-[8px] mb-0">
                     Speak with GeoAxis Surveys
                   </h3>
                   <p className="text-[14px] text-[#C4D0DC] mt-[8px] mb-0 leading-[1.68]">
@@ -437,7 +440,7 @@ export default function ContactFormSection({
               </div>
 
               <div className="bg-[#0D2235] rounded-[14px] border border-white/12 p-[24px] flex flex-col gap-[10px]">
-                <h4 className="font-editorial text-[19px] font-semibold text-white m-0">
+                <h4 className="type-card-title text-white m-0">
                   Helpful Details to Include
                 </h4>
                 <ul className="text-[13px] text-[#C4D0DC] leading-[1.7] pl-[18px] m-0 flex flex-col gap-[6px]">
@@ -447,6 +450,18 @@ export default function ContactFormSection({
                   <li>Target mobilization date and site access conditions</li>
                 </ul>
               </div>
+
+              {showConnectWithUs && (
+                <div className="md:col-span-2 lg:col-span-1 bg-[#0D2235] rounded-[14px] border border-white/12 p-[24px] flex flex-col gap-[12px]">
+                  <h4 className="type-card-title text-white m-0">
+                    Connect With Us
+                  </h4>
+                  <p className="text-[13px] text-[#C4D0DC] leading-[1.6] m-0">
+                    Follow GeoAxis Surveys for field updates, project scopes, and surveying insights.
+                  </p>
+                  <SocialLinks variant="labeled" className="pt-[4px]" />
+                </div>
+              )}
             </aside>
           </MotionReveal>
         </div>

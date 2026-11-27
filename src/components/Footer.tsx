@@ -3,6 +3,7 @@ import { Link } from "react-router-dom";
 import { Mail, Phone, MapPin, MessageCircle } from "lucide-react";
 import { BRAND_INFO, SURVEY_SERVICES, buildWhatsAppUrl } from "../data/siteData";
 import GeoAxisLogo from "./GeoAxisLogo";
+import SocialLinks from "./SocialLinks";
 
 const QUICK_LINKS = [
   { label: "Home", to: "/" },
@@ -34,11 +35,17 @@ export default function Footer() {
             <p className="text-[13px] text-[#E85D04] font-semibold tracking-[0.02em] m-0">
               {BRAND_INFO.domain}
             </p>
+            <div className="pt-[10px] flex flex-col gap-[12px]">
+              <h2 className="font-heading text-[13px] font-semibold uppercase tracking-[0.12em] text-white m-0">
+                Follow GeoAxis Surveys
+              </h2>
+              <SocialLinks variant="icons" />
+            </div>
           </div>
 
           {/* Quick Navigation Links */}
           <div className="lg:col-span-2">
-            <h2 className="font-editorial text-[17px] font-semibold text-white mb-[16px] mt-0">
+            <h2 className="type-footer-heading text-white mb-[16px] mt-0">
               Navigation
             </h2>
             <ul className="flex flex-col gap-[10px] list-none p-0 m-0">
@@ -57,7 +64,7 @@ export default function Footer() {
 
           {/* Surveying Services */}
           <div className="lg:col-span-3">
-            <h2 className="font-editorial text-[17px] font-semibold text-white mb-[16px] mt-0">
+            <h2 className="type-footer-heading text-white mb-[16px] mt-0">
               Surveying Services
             </h2>
             <ul className="flex flex-col gap-[10px] list-none p-0 m-0">
@@ -76,7 +83,7 @@ export default function Footer() {
 
           {/* Configured Contact Information */}
           <div className="lg:col-span-3 flex flex-col gap-[14px]">
-            <h2 className="font-editorial text-[17px] font-semibold text-white mb-[2px] mt-0">
+            <h2 className="type-footer-heading text-white mb-[2px] mt-0">
               Contact Information
             </h2>
 

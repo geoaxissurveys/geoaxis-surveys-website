@@ -143,16 +143,16 @@ export default function SurveyingServicesSection() {
           transition={{ duration: 0.52, ease: EASE_SMOOTH }}
           className="text-center max-w-[780px] mx-auto mb-[54px] flex flex-col items-center gap-[10px]"
         >
-          <p className="text-[12px] sm:text-[13px] font-bold tracking-[0.18em] uppercase text-[#E85D04] m-0">
+          <p className="text-[12px] sm:text-[13px] font-semibold tracking-[0.18em] uppercase text-[#E85D04] m-0">
             WHAT WE DO
           </p>
           <h2
             id="our-surveying-services-heading"
-            className="font-editorial text-[32px] sm:text-[40px] lg:text-[46px] xl:text-[50px] font-bold text-white leading-[1.15] tracking-[-0.01em] m-0"
+            className="type-section-title text-white m-0"
           >
             OUR SURVEYING SERVICES
           </h2>
-          <p className="text-[15px] sm:text-[16px] lg:text-[17px] text-[#C4D0DC] leading-[1.7] mt-[4px] mb-0">
+          <p className="type-lead text-[#C4D0DC] mt-[4px] mb-0">
             Comprehensive land surveying and engineering solutions delivered with precision, modern technology and professional expertise.
           </p>
         </motion.div>
@@ -206,10 +206,10 @@ export default function SurveyingServicesSection() {
                 {/* Card Body */}
                 <div className="px-[20px] pt-[28px] pb-[20px] grow flex flex-col justify-between gap-[16px]">
                   <div className="flex flex-col gap-[8px]">
-                    <h3 className="font-editorial text-[19px] font-bold text-white leading-[1.3] m-0">
+                    <h3 className="font-heading text-[18px] font-semibold tracking-[-0.015em] text-white leading-[1.3] m-0">
                       {service.name}
                     </h3>
-                    <p className="text-[13px] text-[#C4D0DC] leading-[1.62] m-0">
+                    <p className="text-[13.5px] font-normal text-[#C4D0DC] leading-[1.64] m-0">
                       {service.description}
                     </p>
                   </div>
@@ -282,16 +282,16 @@ export default function SurveyingServicesSection() {
               {/* Modal Body */}
               <div className="p-[24px] sm:p-[32px] flex flex-col gap-[20px]">
                 <div>
-                  <p className="text-[12px] font-bold tracking-[0.14em] uppercase text-[#E85D04] m-0">
+                  <p className="text-[12px] font-semibold tracking-[0.14em] uppercase text-[#E85D04] m-0">
                     GEOAXIS SURVEYS · SERVICE {activeService.code}
                   </p>
                   <h3
                     id="service-modal-title"
-                    className="font-editorial text-[26px] sm:text-[30px] font-bold text-white leading-[1.2] mt-[6px] mb-0"
+                    className="type-subsection-title font-bold text-white mt-[6px] mb-0"
                   >
                     {activeService.name}
                   </h3>
-                  <p className="text-[14px] sm:text-[15px] text-[#C4D0DC] leading-[1.7] mt-[10px] mb-0">
+                  <p className="type-body text-[#C4D0DC] mt-[10px] mb-0">
                     {activeService.overview}
                   </p>
                 </div>

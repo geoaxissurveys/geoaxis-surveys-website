@@ -90,7 +90,7 @@ export default function AboutPage() {
 
             <MotionReveal delay={0.1} className="lg:col-span-5">
               <aside className="bg-[#0D2235] rounded-[14px] border border-white/12 shadow-[0_14px_34px_rgba(0,0,0,0.38)] p-[28px] flex flex-col gap-[16px]">
-                <h2 className="font-editorial text-[23px] font-semibold text-white m-0">
+                <h2 className="type-subsection-title text-white m-0">
                   Corporate Profile Details
                 </h2>
                 <dl className="flex flex-col gap-[12px] m-0 text-[13px]">
@@ -141,10 +141,10 @@ export default function AboutPage() {
             {QUALITY_WORKFLOW_STEPS.map((item, idx) => (
               <MotionReveal key={item.step} delay={idx * 0.06}>
                 <div className="h-full bg-[#0D2235] rounded-[14px] border border-white/12 shadow-[0_10px_28px_rgba(0,0,0,0.3)] p-[24px] flex flex-col gap-[10px] hover:-translate-y-[3px] hover:border-[#E85D04]/55 transition-[transform,border-color] duration-250">
-                  <span className="text-[12px] font-bold tracking-[0.14em] uppercase text-[#E85D04] tabular-nums">
+                  <span className="text-[12px] font-semibold tracking-[0.14em] uppercase text-[#E85D04] tabular-nums">
                     Stage {item.step}
                   </span>
-                  <h3 className="font-editorial text-[19px] font-semibold text-white m-0">
+                  <h3 className="font-heading text-[18px] font-semibold tracking-[-0.015em] leading-[1.3] text-white m-0">
                     {item.title}
                   </h3>
                   <p className="text-[13px] text-[#C4D0DC] leading-[1.68] m-0">
@@ -172,11 +172,11 @@ export default function AboutPage() {
                     key={item.number}
                     className="p-[22px] rounded-[12px] bg-[#0D2235] border border-white/12 hover:border-[#E85D04]/45 transition-colors duration-200"
                   >
-                    <h3 className="font-editorial text-[19px] font-semibold text-white m-0">
+                    <h3 className="font-heading text-[18px] font-semibold tracking-[-0.015em] leading-[1.3] text-white m-0">
                       <span className="text-[#E85D04] mr-[6px] tabular-nums">{item.number}.</span>
                       {item.title}
                     </h3>
-                    <p className="text-[13px] text-[#C4D0DC] leading-[1.65] mt-[8px] mb-0">
+                    <p className="text-[13.5px] font-normal text-[#C4D0DC] leading-[1.65] mt-[8px] mb-0">
                       {item.description}
                     </p>
                   </div>
@@ -196,10 +196,10 @@ export default function AboutPage() {
                     className="p-[22px] rounded-[12px] bg-[#0D2235] border border-white/12 hover:border-[#E85D04]/45 transition-colors duration-200"
                   >
                     <div className="flex items-center justify-between gap-[12px]">
-                      <h3 className="font-editorial text-[19px] font-semibold text-white m-0">
+                      <h3 className="font-heading text-[18px] font-semibold tracking-[-0.015em] leading-[1.3] text-white m-0">
                         {item.title}
                       </h3>
-                      <span className="text-[11px] font-bold tracking-[0.1em] uppercase text-[#E85D04] shrink-0">
+                      <span className="text-[11px] font-semibold tracking-[0.1em] uppercase text-[#E85D04] shrink-0">
                         {item.formatTag}
                       </span>
                     </div>

@@ -72,7 +72,7 @@ export default function HomePage() {
               transition={{ duration: 0.55, delay: 0.08, ease: EASE_SMOOTH }}
               className="flex flex-wrap items-center justify-center gap-x-[12px] gap-y-[4px] text-[#E85D04] m-0"
             >
-              <span className="text-[13px] sm:text-[14px] lg:text-[15px] font-bold tracking-[0.14em]">
+              <span className="text-[13px] sm:text-[14px] lg:text-[15px] font-semibold tracking-[0.14em]">
                 GEOAXIS SURVEYS
               </span>
               <span
@@ -85,10 +85,7 @@ export default function HomePage() {
             </motion.p>
 
             {/* Line-by-Line Masked Centered Heading Reveal */}
-            <h1
-              id="hero-heading"
-              className="font-editorial text-[42px] sm:text-[58px] md:text-[66px] lg:text-[76px] xl:text-[84px] font-bold text-white leading-[1.06] tracking-[-0.015em] m-0"
-            >
+            <h1 id="hero-heading" className="type-hero text-white m-0">
               <span className="block overflow-hidden">
                 <motion.span
                   className="block"
@@ -116,7 +113,7 @@ export default function HomePage() {
               initial={prefersReducedMotion ? false : { opacity: 0, y: 14 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.58, delay: 0.44, ease: EASE_SMOOTH }}
-              className="text-[15px] sm:text-[17px] lg:text-[19px] text-[#C4D0DC] leading-[1.72] max-w-[640px] lg:max-w-[740px] mx-auto m-0"
+              className="type-lead text-[#C4D0DC] max-w-[640px] lg:max-w-[740px] mx-auto m-0"
             >
               Delivering precise land surveying, topographical mapping, contour surveys, layout marking and engineering survey solutions with reliable technology and professional expertise.
             </motion.p>
@@ -205,10 +202,10 @@ export default function HomePage() {
                         <Icon className="w-[20px] h-[20px]" aria-hidden="true" />
                       </div>
                       <div>
-                        <p className="text-[11px] font-bold tracking-[0.12em] uppercase text-[#E85D04] m-0">
+                        <p className="text-[11px] font-semibold tracking-[0.12em] uppercase text-[#E85D04] m-0">
                           {item.formatTag}
                         </p>
-                        <h3 className="font-editorial text-[19px] font-semibold text-white mt-[6px] mb-0">
+                        <h3 className="font-heading text-[18px] font-semibold tracking-[-0.015em] leading-[1.3] text-white mt-[6px] mb-0">
                           {item.title}
                         </h3>
                       </div>
@@ -264,7 +261,7 @@ export default function HomePage() {
                       <ShieldCheck className="w-[16px] h-[16px] text-[#E85D04]" aria-hidden="true" />
                       <span>{slot.statusLabel}</span>
                     </div>
-                    <h3 className="font-editorial text-[19px] font-semibold text-white m-0">
+                    <h3 className="font-heading text-[18px] font-semibold tracking-[-0.015em] leading-[1.3] text-white m-0">
                       {slot.sector}
                     </h3>
                     <p className="text-[13px] text-[#C4D0DC] leading-[1.68] m-0">

@@ -153,10 +153,10 @@ export default function EquipmentPage() {
             {FIELD_PROTOCOL_CARDS.map((card, idx) => (
               <MotionReveal key={card.step} delay={idx * 0.05}>
                 <div className="h-full p-[24px] rounded-[14px] bg-[#0D2235] border border-white/12 shadow-[0_10px_28px_rgba(0,0,0,0.3)] flex flex-col gap-[10px] hover:-translate-y-[3px] hover:border-[#E85D04]/55 transition-[transform,border-color] duration-250">
-                  <span className="text-[12px] font-bold tracking-[0.14em] uppercase text-[#E85D04] tabular-nums">
+                  <span className="text-[12px] font-semibold tracking-[0.14em] uppercase text-[#E85D04] tabular-nums">
                     Step {card.step}
                   </span>
-                  <h3 className="font-editorial text-[19px] font-semibold text-white m-0">
+                  <h3 className="font-heading text-[18px] font-semibold tracking-[-0.015em] leading-[1.3] text-white m-0">
                     {card.title}
                   </h3>
                   <p className="text-[13px] text-[#C4D0DC] leading-[1.68] m-0">

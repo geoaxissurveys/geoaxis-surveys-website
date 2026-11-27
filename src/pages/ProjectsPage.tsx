@@ -157,10 +157,10 @@ export default function ProjectsPage() {
                         </span>
                         <span className="text-[#8FA3B8]">{item.siteType}</span>
                       </p>
-                      <h2 className="font-editorial text-[21px] font-semibold text-white leading-[1.28] m-0">
+                      <h2 className="type-card-title text-white m-0">
                         {item.title}
                       </h2>
-                      <p className="text-[14px] text-[#C4D0DC] leading-[1.66] m-0">
+                      <p className="text-[14px] font-normal text-[#C4D0DC] leading-[1.66] m-0">
                         {item.scopeSummary}
                       </p>
                       <ul className="flex flex-col gap-[7px] list-none p-0 pt-[6px] m-0">

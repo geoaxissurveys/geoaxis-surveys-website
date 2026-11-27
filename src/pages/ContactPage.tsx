@@ -20,7 +20,7 @@ export default function ContactPage() {
       />
 
       {/* Main Dark Quotation Form & Direct Contact Info */}
-      <ContactFormSection initialService={initialService} compactHeader />
+      <ContactFormSection initialService={initialService} compactHeader showConnectWithUs />
     </div>
   );
 }
