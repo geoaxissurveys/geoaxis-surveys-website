@@ -1,7 +1,14 @@
 import React from "react";
 import { ArrowRight, Check } from "lucide-react";
 import { BRAND_INFO, WHY_GEOAXIS_ITEMS, DELIVERABLES } from "../data/siteData";
-import { ButtonLink, SectionHeading, MotionReveal } from "../components/ui/Primitives";
+import {
+  ButtonLink,
+  CinematicPageHero,
+  MotionReveal,
+  SectionHeading,
+} from "../components/ui/Primitives";
+import AboutCompanySection from "../components/AboutCompanySection";
+import aboutHeroBg from "../assets/images/hero_total_station_survey_1795714258398.jpg";
 
 const QUALITY_WORKFLOW_STEPS = [
   {
@@ -32,37 +39,32 @@ const QUALITY_WORKFLOW_STEPS = [
 
 export default function AboutPage() {
   return (
-    <div>
-      {/* Page Hero */}
-      <section className="bg-[var(--primary)] text-[var(--bg)] py-[64px] lg:py-[80px] survey-grid-navy">
-        <div className="max-w-[1200px] mx-auto px-[20px] lg:px-[32px]">
-          <div className="max-w-[760px]">
-            <p className="text-[13px] font-semibold text-[var(--color-6)] mb-[10px]">
-              About {BRAND_INFO.name}
-            </p>
-            <h1 className="font-editorial text-[36px] sm:text-[44px] font-bold text-[var(--bg)] leading-[1.15] m-0">
-              Precision Land Surveying Built on Engineering Transparency
-            </h1>
-            <p className="text-[16px] text-[var(--bg-alt)]/85 leading-[1.65] mt-[16px] mb-0">
-              {BRAND_INFO.name} is a {BRAND_INFO.industry.toLowerCase()} practice focused on dependable site measurements, disciplined field checking, and clean CAD deliverables for construction and land development teams.
-            </p>
-          </div>
-        </div>
-      </section>
+    <div className="bg-[#061522] text-white">
+      {/* Cinematic Dark Page Hero */}
+      <CinematicPageHero
+        eyebrow={`ABOUT ${BRAND_INFO.name.toUpperCase()}`}
+        title="Precision Land Surveying Built on Engineering Transparency"
+        description={`${BRAND_INFO.name} is a ${BRAND_INFO.industry.toLowerCase()} practice focused on dependable site measurements, disciplined field checking, and clean CAD deliverables for construction and land development teams.`}
+        backgroundImage={aboutHeroBg}
+        backgroundAlt="Surveyor operating Total Station instrumentation on an open engineering survey site"
+      />
 
-      {/* Practice Overview */}
-      <section className="py-[64px] lg:py-[80px] bg-[var(--bg)] border-b border-[var(--border)]">
-        <div className="max-w-[1200px] mx-auto px-[20px] lg:px-[32px]">
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-[32px] lg:gap-[48px] items-start">
-            <div className="lg:col-span-7 flex flex-col gap-[16px]">
+      {/* Core About Two-Column Composition (Dark Navy + Overlapping Fieldwork Photographs) */}
+      <AboutCompanySection showCta={false} />
+
+      {/* Practice Overview & Corporate Profile Details */}
+      <section className="py-[72px] sm:py-[88px] lg:py-[100px] bg-[#061522] border-b border-white/12">
+        <div className="w-full max-w-[1400px] mx-auto px-[20px] sm:px-[28px] md:px-[32px] lg:px-[40px] xl:px-[48px]">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-[36px] lg:gap-[48px] xl:gap-[56px] items-start">
+            <MotionReveal className="lg:col-span-7 flex flex-col gap-[18px]">
               <SectionHeading
                 eyebrow="Who We Serve"
                 title="Supporting Architects, Civil Engineers, Builders, and Landowners"
               />
-              <p className="text-[14px] text-[var(--text-muted)] leading-[1.7] m-0">
+              <p className="text-[15px] text-[#C4D0DC] leading-[1.72] m-0">
                 Design errors and construction rework often begin with incomplete ground information. {BRAND_INFO.name} bridges the gap between raw site terrain and engineering documentation by collecting accurate horizontal coordinates and vertical Reduced Levels (RL) that project stakeholders can rely on from concept through handover.
               </p>
-              <p className="text-[14px] text-[var(--text-muted)] leading-[1.7] m-0">
+              <p className="text-[15px] text-[#C4D0DC] leading-[1.72] m-0">
                 Whether demarcating a residential or industrial plot boundary, generating elevation contours for grading, or staking out multi-storey building column centerlines, we apply consistent quality controls at every station setup.
               </p>
 
@@ -77,68 +79,75 @@ export default function AboutPage() {
                 ].map((clientType) => (
                   <li
                     key={clientType}
-                    className="flex items-center gap-[8px] text-[14px] font-medium text-[var(--primary)]"
+                    className="flex items-center gap-[10px] text-[14px] font-medium text-white"
                   >
-                    <Check className="w-[16px] h-[16px] text-[var(--accent)] shrink-0" aria-hidden="true" />
+                    <Check className="w-[16px] h-[16px] text-[#E85D04] shrink-0" aria-hidden="true" />
                     <span>{clientType}</span>
                   </li>
                 ))}
               </ul>
-            </div>
+            </MotionReveal>
 
-            <aside className="lg:col-span-5 bg-[var(--bg-alt)] rounded-[var(--radius-md)] border border-[var(--border)] p-[28px] flex flex-col gap-[16px]">
-              <h2 className="font-editorial text-[22px] font-semibold text-[var(--primary)] m-0">
-                Corporate Profile Details
-              </h2>
-              <dl className="flex flex-col gap-[12px] m-0 text-[13px]">
-                <div className="pb-[10px] border-b border-[var(--border)]">
-                  <dt className="text-[var(--text-muted)]">Organization</dt>
-                  <dd className="text-[var(--primary)] font-semibold m-0 mt-[2px]">{BRAND_INFO.name}</dd>
-                </div>
-                <div className="pb-[10px] border-b border-[var(--border)]">
-                  <dt className="text-[var(--text-muted)]">Website</dt>
-                  <dd className="text-[var(--primary)] font-semibold m-0 mt-[2px]">{BRAND_INFO.domain}</dd>
-                </div>
-                <div className="pb-[10px] border-b border-[var(--border)]">
-                  <dt className="text-[var(--text-muted)]">Primary Instrument</dt>
-                  <dd className="text-[var(--primary)] font-semibold m-0 mt-[2px]">Leica TS03 R500 Total Station</dd>
-                </div>
-                <div className="pb-[10px] border-b border-[var(--border)]">
-                  <dt className="text-[var(--text-muted)]">Office Location</dt>
-                  <dd className="text-[var(--text-muted)] m-0 mt-[2px]">{BRAND_INFO.officeAddressPlaceholder}</dd>
-                </div>
-                <div>
-                  <dt className="text-[var(--text-muted)]">Service Coverage</dt>
-                  <dd className="text-[var(--text-muted)] m-0 mt-[2px]">{BRAND_INFO.serviceRegionPlaceholder}</dd>
-                </div>
-              </dl>
-            </aside>
+            <MotionReveal delay={0.1} className="lg:col-span-5">
+              <aside className="bg-[#0D2235] rounded-[14px] border border-white/12 shadow-[0_14px_34px_rgba(0,0,0,0.38)] p-[28px] flex flex-col gap-[16px]">
+                <h2 className="font-editorial text-[23px] font-semibold text-white m-0">
+                  Corporate Profile Details
+                </h2>
+                <dl className="flex flex-col gap-[12px] m-0 text-[13px]">
+                  <div className="pb-[12px] border-b border-white/12">
+                    <dt className="text-[#8FA3B8]">Organization</dt>
+                    <dd className="text-white font-semibold m-0 mt-[2px]">{BRAND_INFO.name}</dd>
+                  </div>
+                  <div className="pb-[12px] border-b border-white/12">
+                    <dt className="text-[#8FA3B8]">Website</dt>
+                    <dd className="text-[#FF7A1A] font-semibold m-0 mt-[2px]">{BRAND_INFO.domain}</dd>
+                  </div>
+                  <div className="pb-[12px] border-b border-white/12">
+                    <dt className="text-[#8FA3B8]">Primary Instrument</dt>
+                    <dd className="text-white font-semibold m-0 mt-[2px]">Leica TS03 R500 Total Station</dd>
+                  </div>
+                  <div className="pb-[12px] border-b border-white/12">
+                    <dt className="text-[#8FA3B8]">Registered Office Address</dt>
+                    <dd className="text-white font-semibold m-0 mt-[2px]">{BRAND_INFO.officeAddress}</dd>
+                  </div>
+                  <div>
+                    <dt className="text-[#8FA3B8]">Service Coverage</dt>
+                    <dd className="text-[#C4D0DC] m-0 mt-[2px]">{BRAND_INFO.serviceRegionPlaceholder}</dd>
+                  </div>
+                </dl>
+              </aside>
+            </MotionReveal>
           </div>
         </div>
       </section>
 
       {/* Quality Workflow */}
-      <section className="py-[64px] lg:py-[80px] bg-[var(--bg-alt)] border-b border-[var(--border)]">
-        <div className="max-w-[1200px] mx-auto px-[20px] lg:px-[32px]">
-          <div className="mb-[48px]">
-            <SectionHeading
-              eyebrow="Field-to-CAD Process"
-              title="How Every Survey Engagement Is Executed"
-              description="A four-stage quality sequence designed to eliminate ambiguity between field measurements and final engineering drawings."
-            />
-          </div>
+      <section
+        id="methodology"
+        className="scroll-mt-[84px] py-[72px] sm:py-[88px] lg:py-[100px] bg-[#0A1B2A] border-b border-white/12"
+      >
+        <div className="w-full max-w-[1400px] mx-auto px-[20px] sm:px-[28px] md:px-[32px] lg:px-[40px] xl:px-[48px]">
+          <MotionReveal>
+            <div className="mb-[48px]">
+              <SectionHeading
+                eyebrow="Field-to-CAD Process"
+                title="How Every Survey Engagement Is Executed"
+                description="A four-stage quality sequence designed to eliminate ambiguity between field measurements and final engineering drawings."
+              />
+            </div>
+          </MotionReveal>
 
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-[20px]">
             {QUALITY_WORKFLOW_STEPS.map((item, idx) => (
-              <MotionReveal key={item.step} delay={idx * 0.05}>
-                <div className="h-full bg-[var(--bg)] rounded-[var(--radius-md)] border border-[var(--border)] p-[24px] flex flex-col gap-[10px]">
-                  <span className="text-[13px] font-semibold text-[var(--accent-hover)] tabular-nums">
+              <MotionReveal key={item.step} delay={idx * 0.06}>
+                <div className="h-full bg-[#0D2235] rounded-[14px] border border-white/12 shadow-[0_10px_28px_rgba(0,0,0,0.3)] p-[24px] flex flex-col gap-[10px] hover:-translate-y-[3px] hover:border-[#E85D04]/55 transition-[transform,border-color] duration-250">
+                  <span className="text-[12px] font-bold tracking-[0.14em] uppercase text-[#E85D04] tabular-nums">
                     Stage {item.step}
                   </span>
-                  <h3 className="font-editorial text-[18px] font-semibold text-[var(--primary)] m-0">
+                  <h3 className="font-editorial text-[19px] font-semibold text-white m-0">
                     {item.title}
                   </h3>
-                  <p className="text-[13px] text-[var(--text-muted)] leading-[1.65] m-0">
+                  <p className="text-[13px] text-[#C4D0DC] leading-[1.68] m-0">
                     {item.detail}
                   </p>
                 </div>
@@ -149,10 +158,10 @@ export default function AboutPage() {
       </section>
 
       {/* Core Principles & Deliverables */}
-      <section className="py-[64px] lg:py-[80px] bg-[var(--bg)]">
-        <div className="max-w-[1200px] mx-auto px-[20px] lg:px-[32px]">
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-[40px] items-start">
-            <div className="lg:col-span-6 flex flex-col gap-[20px]">
+      <section className="py-[72px] sm:py-[88px] lg:py-[100px] bg-[#061522]">
+        <div className="w-full max-w-[1400px] mx-auto px-[20px] sm:px-[28px] md:px-[32px] lg:px-[40px] xl:px-[48px]">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-[40px] lg:gap-[48px] items-start">
+            <MotionReveal className="lg:col-span-6 flex flex-col gap-[20px]">
               <SectionHeading
                 eyebrow="Engineering Values"
                 title="Why Project Teams Work With GeoAxis"
@@ -161,20 +170,21 @@ export default function AboutPage() {
                 {WHY_GEOAXIS_ITEMS.map((item) => (
                   <div
                     key={item.number}
-                    className="p-[20px] rounded-[var(--radius-sm)] bg-[var(--bg-alt)] border border-[var(--border)]"
+                    className="p-[22px] rounded-[12px] bg-[#0D2235] border border-white/12 hover:border-[#E85D04]/45 transition-colors duration-200"
                   >
-                    <h3 className="font-editorial text-[18px] font-semibold text-[var(--primary)] m-0">
-                      {item.number}. {item.title}
+                    <h3 className="font-editorial text-[19px] font-semibold text-white m-0">
+                      <span className="text-[#E85D04] mr-[6px] tabular-nums">{item.number}.</span>
+                      {item.title}
                     </h3>
-                    <p className="text-[13px] text-[var(--text-muted)] leading-[1.6] mt-[6px] mb-0">
+                    <p className="text-[13px] text-[#C4D0DC] leading-[1.65] mt-[8px] mb-0">
                       {item.description}
                     </p>
                   </div>
                 ))}
               </div>
-            </div>
+            </MotionReveal>
 
-            <div className="lg:col-span-6 flex flex-col gap-[20px]">
+            <MotionReveal delay={0.08} className="lg:col-span-6 flex flex-col gap-[20px]">
               <SectionHeading
                 eyebrow="Standard Outputs"
                 title="Consistent Technical Deliverables"
@@ -183,17 +193,17 @@ export default function AboutPage() {
                 {DELIVERABLES.map((item) => (
                   <div
                     key={item.id}
-                    className="p-[20px] rounded-[var(--radius-sm)] bg-[var(--bg)] border border-[var(--border)]"
+                    className="p-[22px] rounded-[12px] bg-[#0D2235] border border-white/12 hover:border-[#E85D04]/45 transition-colors duration-200"
                   >
                     <div className="flex items-center justify-between gap-[12px]">
-                      <h3 className="font-editorial text-[18px] font-semibold text-[var(--primary)] m-0">
+                      <h3 className="font-editorial text-[19px] font-semibold text-white m-0">
                         {item.title}
                       </h3>
-                      <span className="text-[12px] font-semibold text-[var(--accent-hover)]">
+                      <span className="text-[11px] font-bold tracking-[0.1em] uppercase text-[#E85D04] shrink-0">
                         {item.formatTag}
                       </span>
                     </div>
-                    <p className="text-[13px] text-[var(--text-muted)] leading-[1.6] mt-[6px] mb-0">
+                    <p className="text-[13px] text-[#C4D0DC] leading-[1.65] mt-[8px] mb-0">
                       {item.description}
                     </p>
                   </div>
@@ -206,7 +216,7 @@ export default function AboutPage() {
                   <ArrowRight className="w-[16px] h-[16px]" aria-hidden="true" />
                 </ButtonLink>
               </div>
-            </div>
+            </MotionReveal>
           </div>
         </div>
       </section>

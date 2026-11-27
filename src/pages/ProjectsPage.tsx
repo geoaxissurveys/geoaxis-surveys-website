@@ -1,8 +1,21 @@
 import React, { useState } from "react";
-import { ArrowRight, Check, Info } from "lucide-react";
-import { PROJECT_SCOPES } from "../data/siteData";
-import { ButtonLink, MotionReveal } from "../components/ui/Primitives";
-import { ProjectBlueprintSchematic } from "../components/SurveyIllustrations";
+import { motion, useReducedMotion } from "framer-motion";
+import { ArrowRight, Check, FileText, Info } from "lucide-react";
+import { PROJECT_SCOPES, type SchematicType } from "../data/siteData";
+import {
+  ButtonLink,
+  CinematicPageHero,
+  EASE_SMOOTH,
+  VIEWPORT_ONCE,
+} from "../components/ui/Primitives";
+
+import imgProjectsHero from "../assets/images/scope_cinematic_hilltop_backdrop_1795800746296.jpg";
+import imgTopoScope from "../assets/images/scope_topographical_fieldwork_1795799863317.jpg";
+import imgLayoutScope from "../assets/images/scope_column_grid_marking_1795799865918.jpg";
+import imgContourScope from "../assets/images/scope_contour_sloped_terrain_1795799881524.jpg";
+import imgBoundaryScope from "../assets/images/service_alienation_1795798056676.jpg";
+import imgTraverseScope from "../assets/images/service_alignment_surveys_1795798064864.jpg";
+import imgAsBuiltScope from "../assets/images/service_measured_drawings_1795798059949.jpg";
 
 const FILTER_CATEGORIES = [
   "All Scopes",
@@ -14,8 +27,36 @@ const FILTER_CATEGORIES = [
   "As-Built Survey",
 ];
 
+const GALLERY_IMAGE_MAP: Record<SchematicType, { src: string; alt: string }> = {
+  topographical: {
+    src: imgTopoScope,
+    alt: "Illustrative fieldwork photograph of a surveyor operating a Total Station on a commercial land development site",
+  },
+  layout: {
+    src: imgLayoutScope,
+    alt: "Illustrative construction-site photograph of surveyors marking structural column centerlines and foundation grids",
+  },
+  contour: {
+    src: imgContourScope,
+    alt: "Illustrative landscape photograph of sloped terrain and elevation grid contour surveying activity",
+  },
+  boundary: {
+    src: imgBoundaryScope,
+    alt: "Illustrative land parcel photograph with boundary demarcation markers along an access road",
+  },
+  "total-station": {
+    src: imgTraverseScope,
+    alt: "Illustrative civil corridor survey photograph with Total Station control setup along an alignment route",
+  },
+  "as-built": {
+    src: imgAsBuiltScope,
+    alt: "Illustrative technical documentation photograph showing measured architectural and as-built CAD plans",
+  },
+};
+
 export default function ProjectsPage() {
   const [selectedCategory, setSelectedCategory] = useState("All Scopes");
+  const prefersReducedMotion = Boolean(useReducedMotion());
 
   const filteredScopes =
     selectedCategory === "All Scopes"
@@ -23,41 +64,33 @@ export default function ProjectsPage() {
       : PROJECT_SCOPES.filter((item) => item.category === selectedCategory);
 
   return (
-    <div>
-      {/* Page Hero */}
-      <section className="bg-[var(--primary)] text-[var(--bg)] py-[64px] lg:py-[80px] survey-grid-navy">
-        <div className="max-w-[1200px] mx-auto px-[20px] lg:px-[32px]">
-          <div className="max-w-[760px]">
-            <p className="text-[13px] font-semibold text-[var(--color-6)] mb-[10px]">
-              Project Scope Gallery
-            </p>
-            <h1 className="font-editorial text-[36px] sm:text-[44px] font-bold text-[var(--bg)] leading-[1.15] m-0">
-              Surveying Applications &amp; Engineering Blueprint Scopes
-            </h1>
-            <p className="text-[16px] text-[var(--bg-alt)]/85 leading-[1.65] mt-[16px] mb-0">
-              Review how GeoAxis Surveys structures field control, data capture, and CAD deliverables across different land and building surveying engagements.
-            </p>
-          </div>
-        </div>
-      </section>
+    <div className="bg-[#061522] text-white">
+      {/* Cinematic Dark Page Hero */}
+      <CinematicPageHero
+        eyebrow="PROJECT SCOPE GALLERY"
+        title="Surveying Applications & Representative Field Scopes"
+        description="Explore how GeoAxis Surveys structures field control, coordinate capture, and engineering deliverables across land development, construction, and civil infrastructure engagements."
+        backgroundImage={imgProjectsHero}
+        backgroundAlt="Wide cinematic view of a land surveyor operating a Total Station overlooking a development valley at golden hour"
+      />
 
-      {/* Transparency Notice + Category Filters + Grid */}
-      <section className="py-[64px] lg:py-[80px] bg-[var(--bg)]">
-        <div className="max-w-[1200px] mx-auto px-[20px] lg:px-[32px]">
-          {/* Transparent Photo Documentation Note */}
-          <div className="mb-[32px] p-[20px] rounded-[var(--radius-md)] bg-[var(--bg-alt)] border border-[var(--border)] flex items-start gap-[12px]">
-            <Info className="w-[18px] h-[18px] text-[var(--primary-light)] shrink-0 mt-[2px]" aria-hidden="true" />
-            <p className="text-[13px] text-[var(--text-muted)] leading-[1.6] m-0">
-              <strong className="text-[var(--primary)]">Authentic documentation policy:</strong>{" "}
-              Each entry below uses precision technical CAD schematics to represent GeoAxis Surveys&apos; real surveying workflows. Actual site photographs and client-specific case records are published exclusively upon written client permission.
+      {/* Gallery Section */}
+      <section className="py-[72px] sm:py-[88px] lg:py-[104px] bg-[#061522]">
+        <div className="w-full max-w-[1400px] mx-auto px-[20px] sm:px-[28px] md:px-[32px] lg:px-[40px] xl:px-[48px]">
+          {/* Transparent Illustrative Photography Policy Notice */}
+          <div className="mb-[32px] p-[20px] rounded-[12px] bg-[#0D2235] border border-white/12 flex items-start gap-[12px]">
+            <Info className="w-[18px] h-[18px] text-[#E85D04] shrink-0 mt-[2px]" aria-hidden="true" />
+            <p className="text-[13px] text-[#C4D0DC] leading-[1.68] m-0">
+              <strong className="text-white">Representative scope photography:</strong>{" "}
+              The fieldwork photographs below serve as illustrative examples of each surveying workflow and deliverable format. Client-specific site records and completed project photographs are shared exclusively with written client authorization.
             </p>
           </div>
 
-          {/* Interactive Filter Controls */}
+          {/* Interactive Dark Category Filter Bar */}
           <div
             role="group"
             aria-label="Filter project scopes by survey type"
-            className="flex flex-wrap items-center gap-[8px] mb-[32px]"
+            className="flex flex-wrap items-center gap-[8px] mb-[40px]"
           >
             {FILTER_CATEGORIES.map((category) => {
               const active = selectedCategory === category;
@@ -67,10 +100,10 @@ export default function ProjectsPage() {
                   type="button"
                   onClick={() => setSelectedCategory(category)}
                   aria-pressed={active}
-                  className={`px-[16px] py-[10px] rounded-[var(--radius-sm)] text-[13px] font-semibold whitespace-nowrap shrink-0 min-h-[40px] cursor-pointer transition-colors duration-200 ${
+                  className={`px-[16px] py-[10px] rounded-[8px] text-[13px] font-semibold whitespace-nowrap shrink-0 min-h-[40px] cursor-pointer transition-colors duration-200 ${
                     active
-                      ? "bg-[var(--primary)] text-[var(--bg)] border border-[var(--primary)]"
-                      : "bg-[var(--bg)] text-[var(--text-muted)] border border-[var(--border)] hover:border-[var(--primary)] hover:text-[var(--primary)]"
+                      ? "bg-[#E85D04] text-white border border-[#E85D04] shadow-[0_6px_18px_rgba(232,93,4,0.28)]"
+                      : "bg-[#0D2235] text-[#C4D0DC] border border-white/12 hover:border-[#E85D04]/60 hover:text-white"
                   }`}
                 >
                   {category}
@@ -79,33 +112,65 @@ export default function ProjectsPage() {
             })}
           </div>
 
-          {/* Gallery Cards */}
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-[24px]">
-            {filteredScopes.map((item, idx) => (
-              <MotionReveal key={item.id} delay={idx * 0.04}>
-                <article className="h-full bg-[var(--bg)] rounded-[var(--radius-md)] border border-[var(--border)] overflow-hidden flex flex-col justify-between hover:shadow-[var(--shadow-sm)] transition-shadow duration-200">
-                  <div>
-                    <ProjectBlueprintSchematic type={item.schematicType} title={item.title} />
+          {/* Responsive Photographic Gallery Grid */}
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-[24px] lg:gap-[28px] xl:gap-[32px]">
+            {filteredScopes.map((item, idx) => {
+              const photo = GALLERY_IMAGE_MAP[item.schematicType];
+              const cardDelay = (idx % 3) * 0.08;
+
+              return (
+                <motion.article
+                  key={item.id}
+                  initial={prefersReducedMotion ? false : { opacity: 0, y: 22, scale: 0.98 }}
+                  whileInView={{ opacity: 1, y: 0, scale: 1 }}
+                  viewport={VIEWPORT_ONCE}
+                  transition={{ duration: 0.54, delay: cardDelay, ease: EASE_SMOOTH }}
+                  className="group h-full bg-[#0D2235] rounded-[14px] border border-white/12 shadow-[0_14px_34px_rgba(0,0,0,0.38)] overflow-hidden flex flex-col justify-between transition-[transform,border-color,box-shadow] duration-300 ease-out hover:-translate-y-[5px] hover:border-[#E85D04]/60 hover:shadow-[0_22px_48px_rgba(0,0,0,0.52),0_0_22px_rgba(232,93,4,0.14)]"
+                >
+                  <div className="flex flex-col flex-1">
+                    {/* 16:9 Landscape Photograph with Dark Overlay & Orange Seam */}
+                    <div className="relative w-full aspect-[16/9] bg-[#0A1B2A] overflow-hidden shrink-0">
+                      <img
+                        src={photo.src}
+                        alt={photo.alt}
+                        loading="lazy"
+                        decoding="async"
+                        referrerPolicy="no-referrer"
+                        className="w-full h-full object-cover object-center block transition-transform duration-500 ease-out group-hover:scale-[1.05] will-change-transform"
+                      />
+                      <div
+                        aria-hidden="true"
+                        className="pointer-events-none absolute inset-x-0 bottom-0 h-[64px] bg-gradient-to-t from-[#0D2235]/90 via-[#0D2235]/30 to-transparent"
+                      />
+                      <div
+                        aria-hidden="true"
+                        className="pointer-events-none absolute inset-x-0 bottom-0 h-[2px] bg-gradient-to-r from-[#E85D04] via-[#E85D04]/45 to-transparent opacity-80 group-hover:opacity-100 transition-opacity duration-300"
+                      />
+                    </div>
+
+                    {/* Card Details */}
                     <div className="p-[24px] flex flex-col gap-[12px]">
-                      <p className="text-[12px] text-[var(--text-muted)] m-0">
-                        <span>{item.category}</span>
-                        <span aria-hidden="true"> · </span>
-                        <span>{item.siteType}</span>
+                      <p className="text-[11px] font-semibold tracking-[0.1em] uppercase m-0 leading-[1.5]">
+                        <span className="text-[#E85D04]">{item.category}</span>
+                        <span aria-hidden="true" className="text-[#8FA3B8]">
+                          {" · "}
+                        </span>
+                        <span className="text-[#8FA3B8]">{item.siteType}</span>
                       </p>
-                      <h2 className="font-editorial text-[20px] font-semibold text-[var(--primary)] m-0">
+                      <h2 className="font-editorial text-[21px] font-semibold text-white leading-[1.28] m-0">
                         {item.title}
                       </h2>
-                      <p className="text-[14px] text-[var(--text-muted)] leading-[1.6] m-0">
+                      <p className="text-[14px] text-[#C4D0DC] leading-[1.66] m-0">
                         {item.scopeSummary}
                       </p>
-                      <ul className="flex flex-col gap-[6px] list-none p-0 pt-[6px] m-0">
+                      <ul className="flex flex-col gap-[7px] list-none p-0 pt-[6px] m-0">
                         {item.workflowNotes.map((note) => (
                           <li
                             key={note}
-                            className="flex items-start gap-[8px] text-[13px] text-[var(--primary)]"
+                            className="flex items-start gap-[8px] text-[13px] text-[#C4D0DC]"
                           >
                             <Check
-                              className="w-[15px] h-[15px] text-[var(--accent)] shrink-0 mt-[3px]"
+                              className="w-[15px] h-[15px] text-[#E85D04] shrink-0 mt-[3px]"
                               aria-hidden="true"
                             />
                             <span>{note}</span>
@@ -115,26 +180,31 @@ export default function ProjectsPage() {
                     </div>
                   </div>
 
-                  <div className="px-[24px] py-[16px] border-t border-[var(--border)] bg-[var(--bg-alt)]/50 flex flex-col gap-[12px]">
-                    <p className="text-[12px] text-[var(--text-muted)] m-0">
-                      Deliverables:{" "}
-                      <span className="text-[var(--primary)] font-medium">
-                        {item.deliverableFormat}
-                      </span>
-                    </p>
+                  {/* Deliverables & Action Footer */}
+                  <div className="px-[24px] py-[16px] border-t border-white/12 bg-[#0A1B2A]/90 flex flex-col gap-[12px]">
+                    <div className="flex items-center gap-[8px] text-[12px]">
+                      <FileText
+                        className="w-[14px] h-[14px] text-[#E85D04] shrink-0"
+                        aria-hidden="true"
+                      />
+                      <span className="text-white/92 font-medium">{item.deliverableFormat}</span>
+                    </div>
                     <ButtonLink
                       to={`/contact?service=${item.serviceId}`}
-                      variant="outline"
+                      variant="outline-accent"
                       size="sm"
                       className="w-full"
                     >
                       Enquire About Similar Scope
-                      <ArrowRight className="w-[14px] h-[14px]" aria-hidden="true" />
+                      <ArrowRight
+                        className="w-[14px] h-[14px] transition-transform duration-200 group-hover:translate-x-[3px]"
+                        aria-hidden="true"
+                      />
                     </ButtonLink>
                   </div>
-                </article>
-              </MotionReveal>
-            ))}
+                </motion.article>
+              );
+            })}
           </div>
         </div>
       </section>

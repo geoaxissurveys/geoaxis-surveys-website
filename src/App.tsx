@@ -31,14 +31,14 @@ export default function App() {
   return (
     <BrowserRouter>
       <ScrollManager />
-      <div className="min-h-screen flex flex-col bg-[var(--bg)] text-[var(--primary)]">
+      <div className="w-full min-h-screen flex flex-col bg-[#061522] text-white">
         <a href="#main-content" className="skip-link">
           Skip to main content
         </a>
 
         <Navbar />
 
-        <main id="main-content" className="grow">
+        <main id="main-content" className="w-full grow">
           <Routes>
             <Route path="/" element={<HomePage />} />
             <Route path="/about" element={<AboutPage />} />

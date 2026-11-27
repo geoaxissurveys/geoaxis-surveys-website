@@ -10,6 +10,228 @@ export interface SurveyService {
   schematicType: SchematicType;
 }
 
+export interface CoreServiceCard {
+  id: string;
+  code: string;
+  name: string;
+  description: string;
+  overview: string;
+  scopeHighlights: string[];
+  deliverables: string[];
+  iconKey:
+    | "hadbastu"
+    | "sketch-11e"
+    | "tatkal-podi"
+    | "alienation"
+    | "topographical"
+    | "marking"
+    | "measured"
+    | "geotechnical"
+    | "dgps"
+    | "cadastral"
+    | "lidar"
+    | "alignment"
+    | "quantity";
+}
+
+export const CORE_SERVICES_CATALOG: CoreServiceCard[] = [
+  {
+    id: "hadbastu",
+    code: "01",
+    name: "Hadbastu",
+    description: "Boundary fixation and land parcel demarcation survey services.",
+    overview:
+      "Field measurement and boundary demarcation support to verify physical parcel limits against client-provided land reference records.",
+    scopeHighlights: [
+      "Site perimeter survey and existing boundary feature capture",
+      "Corner point verification and on-site demarcation staking",
+      "Area reconciliation against supplied parcel sketches",
+    ],
+    deliverables: ["Dimensioned boundary drawing (DWG & PDF)", "Parcel area & corner coordinate schedule"],
+    iconKey: "hadbastu",
+  },
+  {
+    id: "11e-sketch",
+    code: "02",
+    name: "11E Sketch",
+    description: "Survey sketch preparation for land division and property documentation.",
+    overview:
+      "Structured field measurement and technical sketch drafting supporting land subdivision and property documentation workflows.",
+    scopeHighlights: [
+      "Accurate measurement of parent and subdivided parcel boundaries",
+      "Clear depiction of access pathways, adjoining limits, and area splits",
+      "Clean scaled drawing preparation for client documentation use",
+    ],
+    deliverables: ["Scaled survey sketch (PDF & DWG)", "Subdivision area calculation sheet"],
+    iconKey: "sketch-11e",
+  },
+  {
+    id: "tatkal-podi",
+    code: "03",
+    name: "Tatkal Podi",
+    description: "Field measurement and parcel subdivision survey assistance.",
+    overview:
+      "Dedicated parcel measurement and boundary marking support for landowners preparing agricultural or non-agricultural subdivision layouts.",
+    scopeHighlights: [
+      "Total Station field observation of existing land parcel extents",
+      "Physical marking of proposed internal division boundaries",
+      "Cross-checked perimeter and diagonal measurements",
+    ],
+    deliverables: ["Subdivision boundary plan (DWG & PDF)", "Marked field reference pegs"],
+    iconKey: "tatkal-podi",
+  },
+  {
+    id: "alienation",
+    code: "04",
+    name: "Alienation",
+    description: "Land survey and mapping support for land conversion workflows.",
+    overview:
+      "Accurate site boundary, access road, and land extent mapping prepared to assist clients during land-use conversion planning.",
+    scopeHighlights: [
+      "Measurement of total site extent and adjacent road frontage",
+      "Documentation of existing structures, utilities, and setbacks",
+      "Prepared drawings formatted for planning and consultant review",
+    ],
+    deliverables: ["Site extent & boundary map (DWG & PDF)", "Area statement in metric and local units"],
+    iconKey: "alienation",
+  },
+  {
+    id: "topographical-surveys",
+    code: "05",
+    name: "Topographical Surveys",
+    description: "Mapping of natural terrain, structures, utilities, and spot elevations.",
+    overview:
+      "Comprehensive digital capture of existing ground features, trees, roads, drainage lines, built structures, and spot Reduced Levels (RL).",
+    scopeHighlights: [
+      "Traverse control setup and benchmark verification",
+      "Detailed planimetric and elevation data capture across the site",
+      "Contour generation and clean layered CAD drafting",
+    ],
+    deliverables: ["Layered AutoCAD drawing (.DWG / .DXF)", "Scaled PDF sheets & CSV/Excel RL table"],
+    iconKey: "topographical",
+  },
+  {
+    id: "marking-staking-out-works",
+    code: "06",
+    name: "Marking / Staking Out Works",
+    description: "On-site setting out of plot corners, building grids, columns, and alignments.",
+    overview:
+      "Translating approved architectural and structural CAD coordinates directly onto the ground for accurate construction execution.",
+    scopeHighlights: [
+      "Control baseline setup clear of active excavation zones",
+      "Column centerlines, footing offsets, and plot corner stakeout",
+      "Independent check verification with site engineering staff",
+    ],
+    deliverables: ["Physical ground markings & reference offsets", "Setting-out coordinate reference sheet"],
+    iconKey: "marking",
+  },
+  {
+    id: "measured-drawings",
+    code: "07",
+    name: "Measured Drawings",
+    description: "Field-measured architectural and structural reference CAD drawings.",
+    overview:
+      "Systematic on-site measurement of existing buildings, interiors, facades, and site layouts to create accurate as-existing CAD documentation.",
+    scopeHighlights: [
+      "Precise dimension capture of built footprints, columns, and openings",
+      "Floor level and ceiling height verification",
+      "Clean architectural and structural CAD drafting",
+    ],
+    deliverables: ["As-existing floor plans & sections (DWG & PDF)", "Key dimension & level summary"],
+    iconKey: "measured",
+  },
+  {
+    id: "geotechnical-investigation",
+    code: "08",
+    name: "Geotechnical Investigation",
+    description: "Site survey coordination and ground data support for geotechnical engineering.",
+    overview:
+      "Borehole location staking, elevation referencing, and site coordination support for soil investigation programs prior to foundation design.",
+    scopeHighlights: [
+      "Accurate layout marking of proposed borehole and trial pit locations",
+      "Reduced Level (RL) recording at every test point",
+      "Integration of test locations onto the site topographical base map",
+    ],
+    deliverables: ["Georeferenced borehole location map (DWG & PDF)", "Test-point coordinate & RL register"],
+    iconKey: "geotechnical",
+  },
+  {
+    id: "dgps-surveys",
+    code: "09",
+    name: "DGPS Surveys",
+    description: "Differential GPS positioning for georeferenced control and wide-area mapping.",
+    overview:
+      "GNSS/DGPS field observation for establishing georeferenced primary control points and mapping extensive land parcels or corridors.",
+    scopeHighlights: [
+      "Georeferenced base-and-rover coordinate network setup",
+      "Large-area perimeter and feature data collection",
+      "Seamless tie-in for downstream Total Station and CAD work",
+    ],
+    deliverables: ["Georeferenced coordinate dataset (CSV/XLSX)", "CAD map & control station register"],
+    iconKey: "dgps",
+  },
+  {
+    id: "cadastral-mapping",
+    code: "10",
+    name: "Cadastral Mapping",
+    description: "Land parcel boundary mapping and structured property layout documentation.",
+    overview:
+      "Detailed mapping of parcel extents, subdivisions, access corridors, and spatial boundaries for estate, institutional, and land records.",
+    scopeHighlights: [
+      "Field survey of multi-parcel layouts and boundary monuments",
+      "Reconciliation of parcel dimensions and area schedules",
+      "Clean multi-layer CAD and print-ready parcel sheets",
+    ],
+    deliverables: ["Cadastral parcel map (DWG & PDF)", "Structured lot area & boundary schedule"],
+    iconKey: "cadastral",
+  },
+  {
+    id: "lidar-surveys",
+    code: "11",
+    name: "Lidar Surveys",
+    description: "High-density terrain and surface point-cloud surveying solutions.",
+    overview:
+      "Dense spatial surface capture supporting detailed terrain modeling, contour extraction, and large-scale engineering planning.",
+    scopeHighlights: [
+      "Ground control point coordination for spatial alignment",
+      "High-density elevation and surface terrain modeling",
+      "Contour and cross-section extraction for civil engineering",
+    ],
+    deliverables: ["Processed terrain contours & CAD surfaces", "Elevation grid & project documentation"],
+    iconKey: "lidar",
+  },
+  {
+    id: "alignment-surveys",
+    code: "12",
+    name: "Alignment Surveys",
+    description: "Route, road, and corridor centerline alignment and profile surveys.",
+    overview:
+      "Linear surveying for highways, access roads, pipelines, and utility corridors including chainage marking, L-sections, and cross-sections.",
+    scopeHighlights: [
+      "Centerline staking and chainage interval marking along the corridor",
+      "Longitudinal and cross-sectional ground level profiling",
+      "Corridor feature and crossing utility documentation",
+    ],
+    deliverables: ["Alignment plan, L-section & X-section CAD drawings", "Chainage coordinate & RL tables"],
+    iconKey: "alignment",
+  },
+  {
+    id: "quantity-surveying",
+    code: "13",
+    name: "Quantity Surveying",
+    description: "Earthwork volume, cut-and-fill, and site measurement calculations.",
+    overview:
+      "Survey-backed earthwork quantity computation comparing pre-excavation, intermediate, and post-grading ground surfaces.",
+    scopeHighlights: [
+      "Initial ground level (OGL) and finished/progress level surveys",
+      "Cut-and-fill volume computation from verified terrain grids",
+      "Clear cross-section sheets supporting billing and planning review",
+    ],
+    deliverables: ["Earthwork cut-and-fill volume report (PDF/XLSX)", "Cross-section comparison CAD drawings"],
+    iconKey: "quantity",
+  },
+];
+
 export type SchematicType =
   | "topographical"
   | "total-station"
@@ -54,11 +276,8 @@ export const BRAND_INFO = {
   phoneDisplay: "+91 81050 25743",
   phoneHref: "tel:+918105025743",
   whatsappNumber: "918105025743",
-  // Transparent placeholders for unprovided business details
-  officeAddressPlaceholder: "[Registered Office Address — City & PIN to be confirmed by GeoAxis Surveys]",
+  officeAddress: "Hebbal, Bengaluru, Karnataka, India",
   serviceRegionPlaceholder: "[Primary Service Regions — Available across local & outstation project sites upon scheduling]",
-  businessHoursPlaceholder: "[Operating Hours — Monday to Saturday, Business Hours to be confirmed]",
-  registrationPlaceholder: "[Business Registration / GSTIN Reference — To be updated]",
 };
 
 export function buildWhatsAppUrl(customMessage?: string): string {
@@ -329,9 +548,9 @@ export const WHY_GEOAXIS_ITEMS = [
   },
   {
     number: "02",
-    title: "Leica TS03 R500 Instrumentation",
+    title: "Precision in Every Measurement",
     description:
-      "Field measurements are executed using Leica TS03 R500 total station hardware suited for engineering traverses, topography, and layout marking.",
+      "Careful field observations, systematic coordinate checks, and consistent measurement practices support dependable survey results.",
   },
   {
     number: "03",
