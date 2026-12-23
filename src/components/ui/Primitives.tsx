@@ -10,17 +10,17 @@ type ButtonSize = "sm" | "md" | "lg";
 
 const VARIANT_CLASSES: Record<ButtonVariant, string> = {
   primary:
-    "bg-[#E85D04] text-white border border-[#E85D04] hover:bg-[#D9530A] hover:border-[#D9530A] hover:-translate-y-[2px] hover:shadow-[0_12px_28px_rgba(232,93,4,0.30)] active:translate-y-0 shadow-[0_4px_14px_rgba(232,93,4,0.22)]",
+    "bg-gradient-to-b from-[#FF7A1A] to-[#E85D04] text-white border border-[#FF8A3D]/70 hover:from-[#FF8A3D] hover:to-[#F06A12] hover:-translate-y-[2px] hover:shadow-[0_0_0_1px_rgba(255,138,61,0.45),0_14px_34px_rgba(232,93,4,0.55),0_0_40px_rgba(255,122,26,0.35)] active:translate-y-0 shadow-[0_0_0_1px_rgba(255,138,61,0.3),0_8px_24px_rgba(232,93,4,0.42),0_0_30px_rgba(255,122,26,0.22)]",
   navy:
-    "bg-[#14202B] text-white border border-[#14202B] hover:bg-[#22303D] hover:-translate-y-[2px] hover:shadow-[0_12px_28px_rgba(20,32,43,0.22)] active:translate-y-0 shadow-[0_4px_14px_rgba(20,32,43,0.14)]",
+    "bg-white/[0.08] backdrop-blur-xl text-white border border-white/15 hover:bg-white/[0.14] hover:-translate-y-[2px] hover:shadow-[0_12px_28px_rgba(0,0,0,0.6)] active:translate-y-0 shadow-[0_4px_14px_rgba(0,0,0,0.45)]",
   outline:
-    "bg-white text-[#14202B] border border-[#DDD8CF] hover:border-[#14202B] hover:-translate-y-[1px] active:translate-y-0 shadow-[0_1px_2px_rgba(20,32,43,0.05)]",
+    "bg-white/[0.05] backdrop-blur-xl text-[#F5EFE9] border border-white/15 hover:border-white/40 hover:-translate-y-[1px] active:translate-y-0 shadow-[0_1px_2px_rgba(0,0,0,0.16)]",
   "outline-accent":
-    "bg-white text-[#14202B] border border-[#E85D04]/60 hover:bg-[#E85D04] hover:text-white hover:border-[#E85D04] hover:-translate-y-[2px] hover:shadow-[0_10px_26px_rgba(232,93,4,0.24)] active:translate-y-0",
+    "bg-white/[0.05] backdrop-blur-xl text-[#F5EFE9] border border-[#E85D04]/60 hover:bg-[#E85D04] hover:text-white hover:border-[#E85D04] hover:-translate-y-[2px] hover:shadow-[0_10px_26px_rgba(232,93,4,0.24)] active:translate-y-0",
   whatsapp:
     "bg-[#25D366] text-[#0B2A17] border border-[#25D366] hover:brightness-105 hover:-translate-y-[2px] hover:shadow-[0_10px_26px_rgba(37,211,102,0.26)] active:translate-y-0 shadow-[0_4px_14px_rgba(37,211,102,0.18)]",
   "ghost-light":
-    "bg-white/80 backdrop-blur-[6px] text-[#14202B] border border-[#DDD8CF] hover:bg-white hover:border-[#14202B] hover:-translate-y-[2px] active:translate-y-0",
+    "bg-white/[0.06] backdrop-blur-[6px] text-[#F5EFE9] border border-white/15 hover:bg-white/[0.10] hover:border-white/40 hover:-translate-y-[2px] active:translate-y-0",
 };
 
 const SIZE_CLASSES: Record<ButtonSize, string> = {
@@ -119,15 +119,15 @@ export function SectionHeading({
 
   return (
     <div className={alignClasses}>
-      <p className={`inline-flex items-center gap-[8px] text-[12px] font-semibold tracking-[0.14em] uppercase text-[#6B7480] mb-[12px] mt-0 ${align === "center" ? "justify-center" : ""}`}>
-        <span aria-hidden="true" className="w-[6px] h-[6px] rounded-full bg-[#E85D04]" />
+      <p className={`inline-flex items-center gap-[8px] text-[12px] font-semibold tracking-[0.14em] uppercase text-[#FF8A3D] mb-[12px] mt-0 ${align === "center" ? "justify-center" : ""}`}>
+        <span aria-hidden="true" className="w-[6px] h-[6px] rounded-full bg-[#E85D04] shadow-[0_0_10px_rgba(255,122,26,0.9)]" />
         {eyebrow}
       </p>
-      <h2 id={headingId} className="type-section-title text-[#14202B] m-0">
+      <h2 id={headingId} className="type-section-title text-[#F5EFE9] m-0">
         {title}
       </h2>
       {description && (
-        <p className="mt-[14px] mb-0 type-lead text-[#4B5663]">
+        <p className="mt-[14px] mb-0 type-lead text-[#C9BEB4]">
           {description}
         </p>
       )}
@@ -333,7 +333,8 @@ export function CinematicPageHero({
   const prefersReducedMotion = Boolean(useReducedMotion());
 
   return (
-    <section className="relative overflow-hidden bg-[#F6F5F2] pt-[40px] pb-[56px] sm:pt-[56px] sm:pb-[72px] lg:pt-[72px] lg:pb-[88px]">
+    <section className="relative overflow-hidden bg-transparent pt-[40px] pb-[56px] sm:pt-[56px] sm:pb-[72px] lg:pt-[72px] lg:pb-[88px]">
+      <div aria-hidden="true" className="pointer-events-none absolute -top-[200px] right-[-10%] w-[760px] h-[560px] rounded-full bg-[radial-gradient(closest-side,rgba(232,93,4,0.28),transparent)] blur-[20px]" />
       <div className="relative z-10 w-full max-w-[1400px] mx-auto px-[20px] sm:px-[28px] md:px-[32px] lg:px-[40px] xl:px-[48px]">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-[32px] lg:gap-[48px] items-end">
           <div className="lg:col-span-7 flex flex-col gap-[16px] min-w-0">
@@ -341,13 +342,13 @@ export function CinematicPageHero({
               initial={prefersReducedMotion ? false : { opacity: 0, y: 12 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.5, ease: EASE_SMOOTH }}
-              className="inline-flex w-fit items-center gap-[8px] rounded-full bg-white border border-[#E7E3DC] px-[12px] py-[6px] text-[11.5px] font-semibold tracking-[0.14em] uppercase text-[#4B5663] m-0 shadow-[0_1px_2px_rgba(20,32,43,0.04)]"
+              className="inline-flex w-fit items-center gap-[8px] rounded-full bg-white/[0.05] backdrop-blur-xl border border-white/[0.11] px-[12px] py-[6px] text-[11.5px] font-semibold tracking-[0.14em] uppercase text-[#C9BEB4] m-0 shadow-[0_1px_2px_rgba(0,0,0,0.13)]"
             >
               <span aria-hidden="true" className="w-[6px] h-[6px] rounded-full bg-[#E85D04]" />
               {eyebrow}
             </motion.p>
 
-            <h1 className="type-page-title text-[#14202B] m-0">
+            <h1 className="type-page-title text-[#F5EFE9] m-0">
               <RevealWords text={title} delay={0.08} />
             </h1>
 
@@ -355,7 +356,7 @@ export function CinematicPageHero({
               initial={prefersReducedMotion ? false : { opacity: 0, y: 14 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.6, delay: 0.35, ease: EASE_SMOOTH }}
-              className="type-lead text-[#4B5663] max-w-[640px] m-0"
+              className="type-lead text-[#C9BEB4] max-w-[640px] m-0"
             >
               {description}
             </motion.p>

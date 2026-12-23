@@ -4,15 +4,15 @@ import type { SchematicType } from "../data/siteData";
 export function LeicaTotalStationIllustration() {
   return (
     <figure
-      className="w-full bg-white rounded-[22px] border border-[#E7E3DC] overflow-hidden shadow-[0_1px_2px_rgba(20,32,43,0.04),0_8px_24px_rgba(20,32,43,0.06)] m-0"
+      className="w-full bg-white/[0.05] backdrop-blur-xl rounded-[22px] border border-white/[0.11] overflow-hidden shadow-[inset_0_1px_0_rgba(255,255,255,0.06),0_10px_30px_rgba(0,0,0,0.35)] m-0"
       aria-label="Technical schematic illustration of Leica TS03 R500 total station surveying setup"
     >
-      <div className="px-[20px] py-[14px] bg-[#EFEDE8] border-b border-[#E7E3DC] flex items-center justify-between text-[13px]">
-        <span className="font-semibold text-[#14202B]">Leica TS03 R500 — Field Setup Diagram</span>
-        <span className="text-[#6B7480]">Optical &amp; EDM Axis</span>
+      <div className="px-[20px] py-[14px] bg-white/[0.02] border-b border-white/[0.11] flex items-center justify-between text-[13px]">
+        <span className="font-semibold text-[#F5EFE9]">Leica TS03 R500 — Field Setup Diagram</span>
+        <span className="text-[#A89B90]">Optical &amp; EDM Axis</span>
       </div>
 
-      <div className="p-[24px] survey-grid-navy flex items-center justify-center bg-[#F6F5F2]">
+      <div className="p-[24px] survey-grid-navy flex items-center justify-center bg-transparent">
         <svg
           viewBox="0 0 560 320"
           className="w-full max-w-[520px] h-auto"
@@ -90,7 +90,7 @@ export function LeicaTotalStationIllustration() {
         </svg>
       </div>
 
-      <figcaption className="px-[20px] py-[12px] bg-[#EFEDE8] border-t border-[#E7E3DC] text-[13px] text-[#6B7480]">
+      <figcaption className="px-[20px] py-[12px] bg-white/[0.02] border-t border-white/[0.11] text-[13px] text-[#A89B90]">
         Schematic diagram illustrating station setup, EDM sight vector, and coordinate capture workflow.
       </figcaption>
     </figure>
@@ -99,7 +99,7 @@ export function LeicaTotalStationIllustration() {
 
 export function ProjectBlueprintSchematic({ type, title }: { type: SchematicType; title: string }) {
   return (
-    <div className="w-full aspect-[16/10] bg-[#EFEDE8] border-b border-[#E7E3DC] p-[16px] flex items-center justify-center survey-grid-navy">
+    <div className="w-full aspect-[16/10] bg-white/[0.02] border-b border-white/[0.11] p-[16px] flex items-center justify-center survey-grid-navy">
       <svg
         viewBox="0 0 360 200"
         className="w-full h-full"

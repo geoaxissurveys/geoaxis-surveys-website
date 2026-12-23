@@ -39,7 +39,7 @@ const FIELD_PROTOCOL_CARDS = [
 
 export default function EquipmentPage() {
   return (
-    <div className="bg-[#F6F5F2] text-[#14202B]">
+    <div className="bg-transparent text-[#F5EFE9]">
       {/* Cinematic Dark Page Hero */}
       <CinematicPageHero
         eyebrow="SURVEYING INSTRUMENTATION"
@@ -50,7 +50,7 @@ export default function EquipmentPage() {
       />
 
       {/* Primary Leica TS03 R500 Spotlight */}
-      <section className="py-[72px] sm:py-[88px] lg:py-[100px] bg-[#F6F5F2] border-b border-[#E7E3DC]">
+      <section className="py-[72px] sm:py-[88px] lg:py-[100px] bg-transparent border-b border-white/[0.11]">
         <div className="w-full max-w-[1400px] mx-auto px-[20px] sm:px-[28px] md:px-[32px] lg:px-[40px] xl:px-[48px]">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-[36px] lg:gap-[48px] xl:gap-[56px] items-start">
             <MotionReveal className="lg:col-span-6">
@@ -68,10 +68,10 @@ export default function EquipmentPage() {
                 {LEICA_EQUIPMENT_INFO.workflowCapabilities.map((item) => (
                   <li
                     key={item}
-                    className="flex items-start gap-[10px] text-[14px] text-[#4B5663] leading-[1.68]"
+                    className="flex items-start gap-[10px] text-[14px] text-[#C9BEB4] leading-[1.68]"
                   >
                     <Check
-                      className="w-[16px] h-[16px] text-[#C2470A] shrink-0 mt-[4px]"
+                      className="w-[16px] h-[16px] text-[#FF8A3D] shrink-0 mt-[4px]"
                       aria-hidden="true"
                     />
                     <span>{item}</span>
@@ -91,7 +91,7 @@ export default function EquipmentPage() {
       </section>
 
       {/* Official Reference Datasheet Placeholder Table (Zero Invented Specs) */}
-      <section className="py-[72px] sm:py-[88px] lg:py-[100px] bg-[#EFEDE8] border-b border-[#E7E3DC]">
+      <section className="py-[72px] sm:py-[88px] lg:py-[100px] bg-white/[0.02] border-b border-white/[0.11]">
         <div className="w-full max-w-[1400px] mx-auto px-[20px] sm:px-[28px] md:px-[32px] lg:px-[40px] xl:px-[48px]">
           <MotionReveal>
             <div className="mb-[32px]">
@@ -102,22 +102,22 @@ export default function EquipmentPage() {
               />
             </div>
 
-            <div className="bg-white rounded-[22px] border border-[#E7E3DC] overflow-hidden shadow-[0_1px_2px_rgba(20,32,43,0.04),0_8px_24px_rgba(20,32,43,0.06)]">
+            <div className="bg-white/[0.05] backdrop-blur-xl rounded-[22px] border border-white/[0.11] overflow-hidden shadow-[inset_0_1px_0_rgba(255,255,255,0.06),0_10px_30px_rgba(0,0,0,0.35)]">
               <div className="overflow-x-auto">
                 <table className="w-full border-collapse text-left text-[14px]">
-                  <thead className="bg-[#F4F2EE] text-[#14202B] border-b border-[#E7E3DC]">
+                  <thead className="bg-white/[0.06] text-[#F5EFE9] border-b border-white/[0.11]">
                     <tr>
                       <th className="py-[14px] px-[20px] font-semibold">Parameter</th>
                       <th className="py-[14px] px-[20px] font-semibold">Documentation Reference</th>
                     </tr>
                   </thead>
-                  <tbody className="divide-y divide-[#E7E3DC]">
+                  <tbody className="divide-y divide-white/10">
                     {LEICA_EQUIPMENT_INFO.datasheetRows.map((row) => (
-                      <tr key={row.parameter} className="hover:bg-[#F4F2EE]/50 transition-colors">
-                        <td className="py-[14px] px-[20px] font-semibold text-[#14202B]">
+                      <tr key={row.parameter} className="hover:bg-white/[0.03] transition-colors">
+                        <td className="py-[14px] px-[20px] font-semibold text-[#F5EFE9]">
                           {row.parameter}
                         </td>
-                        <td className="py-[14px] px-[20px] text-[#4B5663]">
+                        <td className="py-[14px] px-[20px] text-[#C9BEB4]">
                           {row.value}
                         </td>
                       </tr>
@@ -125,8 +125,8 @@ export default function EquipmentPage() {
                   </tbody>
                 </table>
               </div>
-              <div className="px-[20px] py-[14px] bg-[#EFEDE8] border-t border-[#E7E3DC] flex items-center gap-[10px] text-[13px] text-[#4B5663]">
-                <FileCheck2 className="w-[16px] h-[16px] text-[#C2470A] shrink-0" aria-hidden="true" />
+              <div className="px-[20px] py-[14px] bg-white/[0.02] border-t border-white/[0.11] flex items-center gap-[10px] text-[13px] text-[#C9BEB4]">
+                <FileCheck2 className="w-[16px] h-[16px] text-[#FF8A3D] shrink-0" aria-hidden="true" />
                 <span>
                   Need instrument calibration documentation for an institutional or tender submission? Request it alongside your quotation.
                 </span>
@@ -137,7 +137,7 @@ export default function EquipmentPage() {
       </section>
 
       {/* Field Verification Protocol */}
-      <section className="py-[72px] sm:py-[88px] lg:py-[100px] bg-[#F6F5F2]">
+      <section className="py-[72px] sm:py-[88px] lg:py-[100px] bg-transparent">
         <div className="w-full max-w-[1400px] mx-auto px-[20px] sm:px-[28px] md:px-[32px] lg:px-[40px] xl:px-[48px]">
           <MotionReveal>
             <div className="mb-[44px]">
@@ -152,14 +152,14 @@ export default function EquipmentPage() {
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-[20px]">
             {FIELD_PROTOCOL_CARDS.map((card, idx) => (
               <MotionReveal key={card.step} delay={idx * 0.05}>
-                <div className="h-full p-[24px] rounded-[22px] bg-white border border-[#E7E3DC] shadow-[0_1px_2px_rgba(20,32,43,0.04),0_8px_24px_rgba(20,32,43,0.06)] flex flex-col gap-[10px] hover:-translate-y-[3px] hover:border-[#E85D04]/55 transition-[transform,border-color] duration-250">
-                  <span className="text-[12px] font-semibold tracking-[0.14em] uppercase text-[#C2470A] tabular-nums">
+                <div className="h-full p-[24px] rounded-[22px] bg-white/[0.05] backdrop-blur-xl border border-white/[0.11] shadow-[inset_0_1px_0_rgba(255,255,255,0.06),0_10px_30px_rgba(0,0,0,0.35)] flex flex-col gap-[10px] hover:-translate-y-[3px] hover:border-[#E85D04]/55 transition-[transform,border-color] duration-250">
+                  <span className="text-[12px] font-semibold tracking-[0.14em] uppercase text-[#FF8A3D] tabular-nums">
                     Step {card.step}
                   </span>
-                  <h3 className="font-heading text-[18px] font-semibold tracking-[-0.015em] leading-[1.3] text-[#14202B] m-0">
+                  <h3 className="font-heading text-[18px] font-semibold tracking-[-0.015em] leading-[1.3] text-[#F5EFE9] m-0">
                     {card.title}
                   </h3>
-                  <p className="text-[13px] text-[#4B5663] leading-[1.68] m-0">
+                  <p className="text-[13px] text-[#C9BEB4] leading-[1.68] m-0">
                     {card.description}
                   </p>
                 </div>

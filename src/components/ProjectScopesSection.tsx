@@ -69,7 +69,7 @@ export default function ProjectScopesSection() {
     <section
       id="project-scopes"
       aria-labelledby="project-scopes-heading"
-      className="relative bg-[#F6F5F2] text-[#14202B] border-y border-[#E7E3DC] overflow-x-clip"
+      className="relative bg-transparent text-[#F5EFE9] border-y border-white/[0.11] overflow-x-clip"
     >
       {/* Main Content Container */}
       <div className="relative z-10 w-full max-w-[1400px] mx-auto px-[20px] sm:px-[28px] md:px-[32px] lg:px-[40px] xl:px-[48px] py-[80px] sm:py-[96px] lg:py-[112px]">
@@ -82,7 +82,7 @@ export default function ProjectScopesSection() {
               whileInView={{ opacity: 1, y: 0 }}
               viewport={VIEWPORT_ONCE}
               transition={{ duration: 0.52, ease: EASE_SMOOTH }}
-              className="text-[12px] sm:text-[13px] font-semibold tracking-[0.18em] uppercase text-[#C2470A] m-0"
+              className="text-[12px] sm:text-[13px] font-semibold tracking-[0.18em] uppercase text-[#FF8A3D] m-0"
             >
               PROJECT SCOPES &amp; FIELD CAPABILITIES
             </motion.p>
@@ -90,7 +90,7 @@ export default function ProjectScopesSection() {
             {/* Main Heading — Line-by-Line Masked Reveal */}
             <h2
               id="project-scopes-heading"
-              className="type-section-title text-[#14202B] m-0"
+              className="type-section-title text-[#F5EFE9] m-0"
             >
               <span className="block overflow-hidden">
                 <motion.span
@@ -122,7 +122,7 @@ export default function ProjectScopesSection() {
               whileInView={{ opacity: 1, y: 0 }}
               viewport={VIEWPORT_ONCE}
               transition={{ duration: 0.56, delay: 0.3, ease: EASE_SMOOTH }}
-              className="type-lead text-[#4B5663] max-w-[660px] m-0"
+              className="type-lead text-[#C9BEB4] max-w-[660px] m-0"
             >
               Explore our surveying capabilities across land development, construction, infrastructure and engineering projects.
             </motion.p>
@@ -138,11 +138,11 @@ export default function ProjectScopesSection() {
           >
             <Link
               to="/projects"
-              className="group inline-flex items-center justify-center gap-[10px] min-h-[46px] px-[22px] py-[12px] rounded-full border border-[#E85D04] bg-white text-[#14202B] hover:text-white text-[13px] font-semibold tracking-[0.1em] uppercase whitespace-nowrap no-underline transition-[background-color,border-color,color,box-shadow] duration-200 hover:bg-[#E85D04] hover:border-[#FF7A1A] hover:shadow-[0_8px_24px_rgba(232,93,4,0.28)] focus-visible:outline-2 focus-visible:outline-[#FF7A1A] focus-visible:outline-offset-2"
+              className="group inline-flex items-center justify-center gap-[10px] min-h-[46px] px-[22px] py-[12px] rounded-full border border-[#E85D04] bg-white/[0.05] backdrop-blur-xl text-[#F5EFE9] hover:text-white text-[13px] font-semibold tracking-[0.1em] uppercase whitespace-nowrap no-underline transition-[background-color,border-color,color,box-shadow] duration-200 hover:bg-[#E85D04] hover:border-[#FF7A1A] hover:shadow-[0_8px_24px_rgba(232,93,4,0.28)] focus-visible:outline-2 focus-visible:outline-[#FF7A1A] focus-visible:outline-offset-2"
             >
               <span>BROWSE ALL SCOPES</span>
               <ArrowRight
-                className="w-[15px] h-[15px] text-[#C2470A] group-hover:text-white transition-[transform,color] duration-200 group-hover:translate-x-[3px]"
+                className="w-[15px] h-[15px] text-[#FF8A3D] group-hover:text-white transition-[transform,color] duration-200 group-hover:translate-x-[3px]"
                 aria-hidden="true"
               />
             </Link>
@@ -181,12 +181,12 @@ export default function ProjectScopesSection() {
                   delay: cardDelay,
                   ease: EASE_SMOOTH,
                 }}
-                className="group h-full md:last:col-span-2 md:last:w-[calc(50%-12px)] md:last:mx-auto lg:last:col-span-1 lg:last:w-auto lg:last:mx-0 bg-white rounded-[22px] border border-[#E7E3DC] shadow-[0_1px_2px_rgba(20,32,43,0.04),0_8px_24px_rgba(20,32,43,0.06)] overflow-hidden flex flex-col justify-between transition-[transform,border-color,box-shadow] duration-300 ease-out hover:-translate-y-[5px] hover:border-[#E85D04]/60 hover:shadow-[0_2px_6px_rgba(20,32,43,0.05),0_22px_48px_rgba(20,32,43,0.12)]"
+                className="group h-full md:last:col-span-2 md:last:w-[calc(50%-12px)] md:last:mx-auto lg:last:col-span-1 lg:last:w-auto lg:last:mx-0 bg-white/[0.05] backdrop-blur-xl rounded-[22px] border border-white/[0.11] shadow-[inset_0_1px_0_rgba(255,255,255,0.06),0_10px_30px_rgba(0,0,0,0.35)] overflow-hidden flex flex-col justify-between transition-[transform,border-color,box-shadow] duration-300 ease-out hover:-translate-y-[5px] hover:border-[#E85D04]/60 hover:shadow-[inset_0_1px_0_rgba(255,255,255,0.08),0_24px_56px_rgba(0,0,0,0.5),0_0_0_1px_rgba(232,93,4,0.18)]"
               >
                 {/* Top 16:9 Landscape Photograph + Body */}
                 <div className="flex flex-col flex-1">
                   {/* Landscape Photograph Header (~42% card visual weight) */}
-                  <div className="relative w-full aspect-[16/9] bg-[#EFEDE8] overflow-hidden shrink-0">
+                  <div className="relative w-full aspect-[16/9] bg-white/[0.02] overflow-hidden shrink-0">
                     <motion.div
                       initial={prefersReducedMotion ? false : { opacity: 0, scale: 0.96 }}
                       whileInView={{ opacity: 1, scale: 1 }}
@@ -223,17 +223,17 @@ export default function ProjectScopesSection() {
                   <div className="p-[24px] sm:p-[26px] flex flex-col flex-1 justify-between gap-[18px]">
                     <div className="flex flex-col gap-[10px]">
                       {/* Small Orange Category Label (Clean Unboxed Text) */}
-                      <p className="text-[11px] font-semibold tracking-[0.11em] uppercase text-[#C2470A] group-hover:text-[#9A3A08] transition-colors duration-200 leading-[1.5] m-0">
+                      <p className="text-[11px] font-semibold tracking-[0.11em] uppercase text-[#FF8A3D] group-hover:text-[#FFA366] transition-colors duration-200 leading-[1.5] m-0">
                         {card.category}
                       </p>
 
                       {/* White Sora Card Title */}
-                      <h3 className="type-card-title text-[#14202B] m-0">
+                      <h3 className="type-card-title text-[#F5EFE9] m-0">
                         {card.title}
                       </h3>
 
                       {/* Readable Light-Grey Description */}
-                      <p className="text-[14px] font-normal text-[#4B5663] leading-[1.68] m-0">
+                      <p className="text-[14px] font-normal text-[#C9BEB4] leading-[1.68] m-0">
                         {card.description}
                       </p>
                     </div>
@@ -242,7 +242,7 @@ export default function ProjectScopesSection() {
                     <div className="pt-[2px]">
                       <Link
                         to={card.href}
-                        className="inline-flex items-center gap-[6px] min-h-[36px] text-[12px] font-semibold tracking-[0.12em] uppercase text-[#C2470A] hover:text-[#9A3A08] transition-colors duration-200 no-underline rounded-[4px] focus-visible:outline-2 focus-visible:outline-[#FF7A1A] focus-visible:outline-offset-2"
+                        className="inline-flex items-center gap-[6px] min-h-[36px] text-[12px] font-semibold tracking-[0.12em] uppercase text-[#FF8A3D] hover:text-[#FFA366] transition-colors duration-200 no-underline rounded-[4px] focus-visible:outline-2 focus-visible:outline-[#FF7A1A] focus-visible:outline-offset-2"
                       >
                         <span>EXPLORE SCOPE</span>
                         <ArrowRight
@@ -255,12 +255,12 @@ export default function ProjectScopesSection() {
                 </div>
 
                 {/* Deliverables Footer with Orange Document Icon */}
-                <div className="px-[24px] sm:px-[26px] py-[15px] border-t border-[#E7E3DC] bg-[#EFEDE8] flex items-center gap-[10px]">
+                <div className="px-[24px] sm:px-[26px] py-[15px] border-t border-white/[0.11] bg-white/[0.02] flex items-center gap-[10px]">
                   <FileText
-                    className="w-[15px] h-[15px] text-[#C2470A] shrink-0 transition-[color,filter,transform] duration-300 group-hover:text-[#9A3A08] group-hover:scale-[1.08] group-hover:drop-shadow-[0_0_8px_rgba(232,93,4,0.55)]"
+                    className="w-[15px] h-[15px] text-[#FF8A3D] shrink-0 transition-[color,filter,transform] duration-300 group-hover:text-[#FFA366] group-hover:scale-[1.08] group-hover:drop-shadow-[0_0_8px_rgba(232,93,4,0.55)]"
                     aria-hidden="true"
                   />
-                  <p className="text-[12.5px] font-medium text-[#14202B] leading-[1.45] m-0">
+                  <p className="text-[12.5px] font-medium text-[#F5EFE9] leading-[1.45] m-0">
                     {card.deliverables}
                   </p>
                 </div>

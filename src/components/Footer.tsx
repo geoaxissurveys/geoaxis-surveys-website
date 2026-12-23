@@ -17,10 +17,10 @@ export default function Footer() {
   const year = new Date().getFullYear();
 
   return (
-    <footer className="bg-[#F6F5F2] px-[10px] sm:px-[14px] pb-[10px] sm:pb-[14px]">
-      <div className="bg-[#14202B] text-white rounded-[28px] sm:rounded-[36px] overflow-hidden">
+    <footer className="bg-transparent px-[10px] sm:px-[14px] pb-[10px] sm:pb-[14px]">
+      <div className="hk-glass text-white rounded-[28px] sm:rounded-[36px] overflow-hidden">
       <div className="w-full max-w-[1400px] mx-auto px-[20px] sm:px-[28px] md:px-[32px] lg:px-[40px] xl:px-[48px] pt-[72px] pb-[36px]">
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-[36px] lg:gap-[40px] xl:gap-[52px] pb-[48px] border-b border-white/12">
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-[36px] lg:gap-[40px] xl:gap-[52px] pb-[48px] border-b border-white/10">
           {/* Brand Column */}
           <div className="lg:col-span-4 flex flex-col gap-[16px]">
             <Link
@@ -30,7 +30,7 @@ export default function Footer() {
             >
               <GeoAxisLogo variant="footer" />
             </Link>
-            <p className="text-[14px] text-[#C4D0DC] leading-[1.7] max-w-[340px] m-0">
+            <p className="text-[14px] text-[#C9BEB4] leading-[1.7] max-w-[340px] m-0">
               {BRAND_INFO.industry}. Delivering structured land surveying, Total Station coordinate control, layout setting-out, and CAD-ready engineering deliverables.
             </p>
             <p className="text-[13px] text-[#E85D04] font-semibold tracking-[0.02em] m-0">
@@ -54,7 +54,7 @@ export default function Footer() {
                 <li key={item.to}>
                   <Link
                     to={item.to}
-                    className="text-[14px] text-[#C4D0DC] hover:text-[#FF7A1A] no-underline transition-colors duration-200"
+                    className="text-[14px] text-[#C9BEB4] hover:text-[#FF7A1A] no-underline transition-colors duration-200"
                   >
                     {item.label}
                   </Link>
@@ -73,7 +73,7 @@ export default function Footer() {
                 <li key={service.id}>
                   <Link
                     to={`/services#${service.id}`}
-                    className="text-[14px] text-[#C4D0DC] hover:text-[#FF7A1A] no-underline transition-colors duration-200"
+                    className="text-[14px] text-[#C9BEB4] hover:text-[#FF7A1A] no-underline transition-colors duration-200"
                   >
                     {service.name}
                   </Link>
@@ -88,7 +88,7 @@ export default function Footer() {
               Contact Information
             </h2>
 
-            <div className="flex items-start gap-[10px] text-[14px] text-[#C4D0DC]">
+            <div className="flex items-start gap-[10px] text-[14px] text-[#C9BEB4]">
               <Phone className="w-[16px] h-[16px] text-[#E85D04] shrink-0 mt-[3px]" aria-hidden="true" />
               <a
                 href={BRAND_INFO.phoneHref}
@@ -98,7 +98,7 @@ export default function Footer() {
               </a>
             </div>
 
-            <div className="flex items-start gap-[10px] text-[14px] text-[#C4D0DC]">
+            <div className="flex items-start gap-[10px] text-[14px] text-[#C9BEB4]">
               <Mail className="w-[16px] h-[16px] text-[#E85D04] shrink-0 mt-[3px]" aria-hidden="true" />
               <a
                 href={`mailto:${BRAND_INFO.email}`}
@@ -108,7 +108,7 @@ export default function Footer() {
               </a>
             </div>
 
-            <div className="flex items-start gap-[10px] text-[14px] text-[#C4D0DC]">
+            <div className="flex items-start gap-[10px] text-[14px] text-[#C9BEB4]">
               <MapPin className="w-[16px] h-[16px] text-[#E85D04] shrink-0 mt-[3px]" aria-hidden="true" />
               <span className="leading-[1.55]">{BRAND_INFO.officeAddress}</span>
             </div>
@@ -128,7 +128,7 @@ export default function Footer() {
         </div>
 
         {/* Bottom Copyright Bar */}
-        <div className="pt-[24px] flex items-center justify-between text-[13px] text-[#8FA3B8]">
+        <div className="pt-[24px] flex items-center justify-between text-[13px] text-[#A89B90]">
           <p className="m-0">
             &copy; {year} {BRAND_INFO.name}. All rights reserved.
           </p>

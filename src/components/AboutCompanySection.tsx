@@ -34,7 +34,7 @@ export default function AboutCompanySection({ showCta = true }: AboutCompanySect
   return (
     <section
       aria-labelledby="about-company-heading"
-      className="py-[76px] sm:py-[92px] lg:py-[110px] bg-[#EFEDE8] border-b border-[#E7E3DC] overflow-x-clip"
+      className="py-[76px] sm:py-[92px] lg:py-[110px] bg-white/[0.02] border-b border-white/[0.11] overflow-x-clip"
     >
       <div className="w-full max-w-[1400px] mx-auto px-[20px] sm:px-[28px] md:px-[32px] lg:px-[40px] xl:px-[48px]">
         <div className="grid grid-cols-1 md:grid-cols-12 gap-[48px] md:gap-[36px] lg:gap-[56px] xl:gap-[72px] items-center">
@@ -46,7 +46,7 @@ export default function AboutCompanySection({ showCta = true }: AboutCompanySect
               whileInView={{ opacity: 1, x: 0 }}
               viewport={VIEWPORT_ONCE}
               transition={{ duration: 0.48, delay: 0.04, ease: EASE_SMOOTH }}
-              className="text-[12px] sm:text-[13px] font-semibold tracking-[0.18em] uppercase text-[#C2470A] m-0"
+              className="text-[12px] sm:text-[13px] font-semibold tracking-[0.18em] uppercase text-[#FF8A3D] m-0"
             >
               ABOUT GEOAXIS SURVEYS
             </motion.p>
@@ -54,7 +54,7 @@ export default function AboutCompanySection({ showCta = true }: AboutCompanySect
             {/* 2. Line-by-Line Main Heading */}
             <h2
               id="about-company-heading"
-              className="type-section-title text-[#14202B] m-0"
+              className="type-section-title text-[#F5EFE9] m-0"
             >
               <span className="block overflow-hidden">
                 <motion.span
@@ -87,7 +87,7 @@ export default function AboutCompanySection({ showCta = true }: AboutCompanySect
                 whileInView={{ opacity: 1, x: 0 }}
                 viewport={VIEWPORT_ONCE}
                 transition={{ duration: 0.52, delay: 0.28, ease: EASE_SMOOTH }}
-                className="type-lead text-[#14202B] font-normal m-0"
+                className="type-lead text-[#F5EFE9] font-normal m-0"
               >
                 GeoAxis Surveys is a professional land surveying service provider focused on delivering accurate, reliable and practical surveying solutions for land development, construction and civil engineering projects.
               </motion.p>
@@ -97,7 +97,7 @@ export default function AboutCompanySection({ showCta = true }: AboutCompanySect
                 whileInView={{ opacity: 1, x: 0 }}
                 viewport={VIEWPORT_ONCE}
                 transition={{ duration: 0.52, delay: 0.38, ease: EASE_SMOOTH }}
-                className="type-body text-[#4B5663] m-0"
+                className="type-body text-[#C9BEB4] m-0"
               >
                 With hands-on field experience and modern surveying technology, we provide topographical surveys, total station surveys, contour mapping, boundary surveys, layout and building marking, elevation surveys and as-built surveys.
               </motion.p>
@@ -117,7 +117,7 @@ export default function AboutCompanySection({ showCta = true }: AboutCompanySect
                       whileInView={{ opacity: 1, scale: 1 }}
                       viewport={VIEWPORT_ONCE}
                       transition={{ duration: 0.4, delay: iconDelay, ease: EASE_SMOOTH }}
-                      className="w-[42px] h-[42px] rounded-[14px] bg-white border border-[#E7E3DC] shadow-[0_1px_2px_rgba(20,32,43,0.04),0_8px_24px_rgba(20,32,43,0.06)] flex items-center justify-center text-[#C2470A] shrink-0 mt-[2px]"
+                      className="w-[42px] h-[42px] rounded-[14px] bg-white/[0.05] backdrop-blur-xl border border-white/[0.11] shadow-[inset_0_1px_0_rgba(255,255,255,0.06),0_10px_30px_rgba(0,0,0,0.35)] flex items-center justify-center text-[#FF8A3D] shrink-0 mt-[2px]"
                     >
                       <Icon className="w-[18px] h-[18px]" aria-hidden="true" />
                     </motion.div>
@@ -129,10 +129,10 @@ export default function AboutCompanySection({ showCta = true }: AboutCompanySect
                       transition={{ duration: 0.42, delay: textDelay, ease: EASE_SMOOTH }}
                       className="flex flex-col gap-[2px]"
                     >
-                      <h3 className="font-heading text-[15px] font-semibold tracking-[-0.01em] text-[#14202B] m-0">
+                      <h3 className="font-heading text-[15px] font-semibold tracking-[-0.01em] text-[#F5EFE9] m-0">
                         {item.title}
                       </h3>
-                      <p className="text-[13.5px] sm:text-[14px] font-normal text-[#4B5663] leading-[1.6] m-0">
+                      <p className="text-[13.5px] sm:text-[14px] font-normal text-[#C9BEB4] leading-[1.6] m-0">
                         {item.description}
                       </p>
                     </motion.div>
@@ -173,7 +173,7 @@ export default function AboutCompanySection({ showCta = true }: AboutCompanySect
                 whileInView={{ opacity: 1, x: 0, scale: 1 }}
                 viewport={VIEWPORT_ONCE}
                 transition={{ duration: 0.7, delay: 0.16, ease: EASE_SMOOTH }}
-                className="w-[88%] sm:w-[86%] lg:w-[85%] ml-auto rounded-[22px] overflow-hidden bg-white shadow-[0_1px_2px_rgba(20,32,43,0.04),0_8px_24px_rgba(20,32,43,0.06)] border border-[#E7E3DC]"
+                className="w-[88%] sm:w-[86%] lg:w-[85%] ml-auto rounded-[22px] overflow-hidden bg-white/[0.05] backdrop-blur-xl shadow-[inset_0_1px_0_rgba(255,255,255,0.06),0_10px_30px_rgba(0,0,0,0.35)] border border-white/[0.11]"
               >
                 <div className="aspect-[4/3] w-full overflow-hidden">
                   <img
@@ -193,7 +193,7 @@ export default function AboutCompanySection({ showCta = true }: AboutCompanySect
                 whileInView={{ opacity: 1, y: 0, scale: 1 }}
                 viewport={VIEWPORT_ONCE}
                 transition={{ duration: 0.65, delay: 0.36, ease: EASE_SMOOTH }}
-                className="relative z-10 w-[60%] sm:w-[54%] -mt-[22%] sm:-mt-[24%] rounded-[22px] overflow-hidden bg-white border-[5px] sm:border-[6px] border-white ring-1 ring-[#E7E3DC] shadow-[0_1px_2px_rgba(20,32,43,0.04),0_8px_24px_rgba(20,32,43,0.06)]"
+                className="relative z-10 w-[60%] sm:w-[54%] -mt-[22%] sm:-mt-[24%] rounded-[22px] overflow-hidden bg-white/[0.05] backdrop-blur-xl border-[5px] sm:border-[6px] border-[#1a0f09] ring-1 ring-white/10 shadow-[inset_0_1px_0_rgba(255,255,255,0.06),0_10px_30px_rgba(0,0,0,0.35)]"
               >
                 <div className="aspect-[4/3] w-full overflow-hidden">
                   <img

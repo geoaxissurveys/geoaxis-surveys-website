@@ -93,7 +93,7 @@ export default function App() {
   return (
     <BrowserRouter>
       <SmoothScroll />
-      <div className="w-full min-h-screen flex flex-col bg-[#F6F5F2] text-[#14202B]">
+      <div className="w-full min-h-screen flex flex-col bg-transparent text-[#F5EFE9]">
         <a href="#main-content" className="skip-link">
           Skip to main content
         </a>

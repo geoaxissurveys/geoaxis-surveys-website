@@ -128,13 +128,13 @@ export default function ContactFormSection({
   };
 
   const inputBase =
-    "w-full min-h-[44px] px-[14px] py-[10px] rounded-[12px] border bg-[#FAF9F7] text-[#14202B] text-[14px] placeholder:text-[#6B7480] transition-[border-color,background-color] duration-200 focus:border-[#E85D04] focus:bg-[#081A2A] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#FF7A1A] disabled:opacity-60";
+    "w-full min-h-[44px] px-[14px] py-[10px] rounded-[12px] border bg-white/[0.04] text-[#F5EFE9] text-[14px] placeholder:text-[#A89B90] transition-[border-color,background-color] duration-200 focus:border-[#E85D04] focus:bg-[#0d0907] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#FF7A1A] disabled:opacity-60";
 
   return (
     <section
       id="contact-form"
       aria-labelledby="contact-section-heading"
-      className="py-[72px] sm:py-[88px] lg:py-[104px] bg-[#EFEDE8] border-t border-[#E7E3DC]"
+      className="py-[72px] sm:py-[88px] lg:py-[104px] bg-white/[0.02] border-t border-white/[0.11]"
     >
       <div className="w-full max-w-[1400px] mx-auto px-[20px] sm:px-[28px] md:px-[32px] lg:px-[40px] xl:px-[48px]">
         {!compactHeader && (
@@ -153,20 +153,20 @@ export default function ContactFormSection({
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-[32px] lg:gap-[40px] xl:gap-[48px] items-start">
           {/* Contact Form Card */}
           <MotionReveal className="lg:col-span-7 min-w-0">
-            <div className="bg-white rounded-[22px] border border-[#E7E3DC] shadow-[0_1px_2px_rgba(20,32,43,0.04),0_8px_24px_rgba(20,32,43,0.06)] p-[24px] sm:p-[32px]">
+            <div className="bg-white/[0.05] backdrop-blur-xl rounded-[22px] border border-white/[0.11] shadow-[inset_0_1px_0_rgba(255,255,255,0.06),0_10px_30px_rgba(0,0,0,0.35)] p-[24px] sm:p-[32px]">
               {submitted ? (
                 <div
                   role="status"
                   aria-live="polite"
                   className="py-[32px] text-center flex flex-col items-center gap-[16px]"
                 >
-                  <div className="w-[58px] h-[58px] rounded-[var(--radius-full)] bg-[#F4F2EE] border border-[#E85D04]/45 flex items-center justify-center">
-                    <CheckCircle2 className="w-[28px] h-[28px] text-[#C2470A]" aria-hidden="true" />
+                  <div className="w-[58px] h-[58px] rounded-[var(--radius-full)] bg-white/[0.06] border border-[#E85D04]/45 flex items-center justify-center">
+                    <CheckCircle2 className="w-[28px] h-[28px] text-[#FF8A3D]" aria-hidden="true" />
                   </div>
-                  <h3 className="type-subsection-title text-[#14202B] m-0">
+                  <h3 className="type-subsection-title text-[#F5EFE9] m-0">
                     Request received successfully.
                   </h3>
-                  <p className="text-[14px] text-[#4B5663] max-w-[440px] leading-[1.68] m-0">
+                  <p className="text-[14px] text-[#C9BEB4] max-w-[440px] leading-[1.68] m-0">
                     Our survey team will contact you shortly. For urgent site mobilization, you can also reach us directly by phone or WhatsApp.
                   </p>
                   <div className="flex flex-wrap items-center justify-center gap-[12px] pt-[8px]">
@@ -194,10 +194,10 @@ export default function ContactFormSection({
               ) : (
                 <form onSubmit={handleSubmit} noValidate className="flex flex-col gap-[20px]">
                   <div>
-                    <h3 className="type-subsection-title text-[#14202B] m-0">
+                    <h3 className="type-subsection-title text-[#F5EFE9] m-0">
                       Quotation Request Form
                     </h3>
-                    <p className="text-[13px] text-[#6B7480] mt-[4px] mb-0">
+                    <p className="text-[13px] text-[#A89B90] mt-[4px] mb-0">
                       Fields marked with * are required.
                     </p>
                   </div>
@@ -205,16 +205,16 @@ export default function ContactFormSection({
                   {submissionError && (
                     <div
                       role="alert"
-                      className="p-[14px] rounded-[8px] bg-[#E85D04]/12 border border-[#FF7A1A]/65 text-[#9A3A08] text-[13px] font-medium flex items-start gap-[10px]"
+                      className="p-[14px] rounded-[8px] bg-[#E85D04]/12 border border-[#FF7A1A]/65 text-[#FFA366] text-[13px] font-medium flex items-start gap-[10px]"
                     >
-                      <AlertCircle className="w-[18px] h-[18px] text-[#D9530A] shrink-0 mt-[1px]" aria-hidden="true" />
+                      <AlertCircle className="w-[18px] h-[18px] text-[#FF8A3D] shrink-0 mt-[1px]" aria-hidden="true" />
                       <span>{submissionError}</span>
                     </div>
                   )}
 
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-[16px]">
                     <div className="flex flex-col gap-[6px]">
-                      <label htmlFor="enquiry-name" className="text-[13px] font-semibold text-[#14202B]">
+                      <label htmlFor="enquiry-name" className="text-[13px] font-semibold text-[#F5EFE9]">
                         Full Name / Organization *
                       </label>
                       <input
@@ -228,18 +228,18 @@ export default function ContactFormSection({
                         aria-invalid={Boolean(fieldErrors.name)}
                         aria-describedby={fieldErrors.name ? "err-name" : undefined}
                         className={`${inputBase} ${
-                          fieldErrors.name ? "border-[#FF7A1A]" : "border-[#E7E3DC]"
+                          fieldErrors.name ? "border-[#FF7A1A]" : "border-white/[0.11]"
                         }`}
                       />
                       {fieldErrors.name && (
-                        <span id="err-name" className="text-[12px] text-[#C2470A]">
+                        <span id="err-name" className="text-[12px] text-[#FF8A3D]">
                           {fieldErrors.name}
                         </span>
                       )}
                     </div>
 
                     <div className="flex flex-col gap-[6px]">
-                      <label htmlFor="enquiry-phone" className="text-[13px] font-semibold text-[#14202B]">
+                      <label htmlFor="enquiry-phone" className="text-[13px] font-semibold text-[#F5EFE9]">
                         Mobile Number (+91) *
                       </label>
                       <input
@@ -253,11 +253,11 @@ export default function ContactFormSection({
                         aria-invalid={Boolean(fieldErrors.phone)}
                         aria-describedby={fieldErrors.phone ? "err-phone" : undefined}
                         className={`${inputBase} tabular-nums ${
-                          fieldErrors.phone ? "border-[#FF7A1A]" : "border-[#E7E3DC]"
+                          fieldErrors.phone ? "border-[#FF7A1A]" : "border-white/[0.11]"
                         }`}
                       />
                       {fieldErrors.phone && (
-                        <span id="err-phone" className="text-[12px] text-[#C2470A]">
+                        <span id="err-phone" className="text-[12px] text-[#FF8A3D]">
                           {fieldErrors.phone}
                         </span>
                       )}
@@ -266,7 +266,7 @@ export default function ContactFormSection({
 
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-[16px]">
                     <div className="flex flex-col gap-[6px]">
-                      <label htmlFor="enquiry-email" className="text-[13px] font-semibold text-[#14202B]">
+                      <label htmlFor="enquiry-email" className="text-[13px] font-semibold text-[#F5EFE9]">
                         Email Address (Optional)
                       </label>
                       <input
@@ -279,18 +279,18 @@ export default function ContactFormSection({
                         aria-invalid={Boolean(fieldErrors.email)}
                         aria-describedby={fieldErrors.email ? "err-email" : undefined}
                         className={`${inputBase} ${
-                          fieldErrors.email ? "border-[#FF7A1A]" : "border-[#E7E3DC]"
+                          fieldErrors.email ? "border-[#FF7A1A]" : "border-white/[0.11]"
                         }`}
                       />
                       {fieldErrors.email && (
-                        <span id="err-email" className="text-[12px] text-[#C2470A]">
+                        <span id="err-email" className="text-[12px] text-[#FF8A3D]">
                           {fieldErrors.email}
                         </span>
                       )}
                     </div>
 
                     <div className="flex flex-col gap-[6px]">
-                      <label htmlFor="enquiry-service" className="text-[13px] font-semibold text-[#14202B]">
+                      <label htmlFor="enquiry-service" className="text-[13px] font-semibold text-[#F5EFE9]">
                         Surveying Service Required *
                       </label>
                       <select
@@ -299,7 +299,7 @@ export default function ContactFormSection({
                         disabled={isSubmitting}
                         value={service}
                         onChange={(e) => setService(e.target.value)}
-                        className={`${inputBase} border-[#E7E3DC] cursor-pointer`}
+                        className={`${inputBase} border-white/[0.11] cursor-pointer`}
                       >
                         {allServiceOptions.map((item) => (
                           <option key={item.id} value={item.id}>
@@ -311,7 +311,7 @@ export default function ContactFormSection({
                   </div>
 
                   <div className="flex flex-col gap-[6px]">
-                    <label htmlFor="enquiry-location" className="text-[13px] font-semibold text-[#14202B]">
+                    <label htmlFor="enquiry-location" className="text-[13px] font-semibold text-[#F5EFE9]">
                       Site Location &amp; Approximate Area (Optional)
                     </label>
                     <input
@@ -321,12 +321,12 @@ export default function ContactFormSection({
                       value={location}
                       onChange={(e) => setLocation(e.target.value)}
                       placeholder="e.g., Industrial plot, 2.5 acres — city or locality"
-                      className={`${inputBase} border-[#E7E3DC]`}
+                      className={`${inputBase} border-white/[0.11]`}
                     />
                   </div>
 
                   <div className="flex flex-col gap-[6px]">
-                    <label htmlFor="enquiry-message" className="text-[13px] font-semibold text-[#14202B]">
+                    <label htmlFor="enquiry-message" className="text-[13px] font-semibold text-[#F5EFE9]">
                       Project Scope &amp; Deliverable Requirements *
                     </label>
                     <textarea
@@ -340,11 +340,11 @@ export default function ContactFormSection({
                       aria-invalid={Boolean(fieldErrors.message)}
                       aria-describedby={fieldErrors.message ? "err-message" : undefined}
                       className={`${inputBase} min-h-[116px] resize-y ${
-                        fieldErrors.message ? "border-[#FF7A1A]" : "border-[#E7E3DC]"
+                        fieldErrors.message ? "border-[#FF7A1A]" : "border-white/[0.11]"
                       }`}
                     />
                     {fieldErrors.message && (
-                      <span id="err-message" className="text-[12px] text-[#C2470A]">
+                      <span id="err-message" className="text-[12px] text-[#FF8A3D]">
                         {fieldErrors.message}
                       </span>
                     )}
@@ -387,27 +387,27 @@ export default function ContactFormSection({
           {/* Direct Contact Channels Column */}
           <MotionReveal delay={0.1} className="lg:col-span-5 min-w-0">
             <aside className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-1 gap-[20px]">
-              <div className="bg-[#F4F2EE] text-[#14202B] rounded-[22px] border border-[#E7E3DC] p-[28px] shadow-[0_1px_2px_rgba(20,32,43,0.04),0_8px_24px_rgba(20,32,43,0.06)] flex flex-col gap-[20px]">
+              <div className="bg-white/[0.06] text-[#F5EFE9] rounded-[22px] border border-white/[0.11] p-[28px] shadow-[inset_0_1px_0_rgba(255,255,255,0.06),0_10px_30px_rgba(0,0,0,0.35)] flex flex-col gap-[20px]">
                 <div>
-                  <p className="text-[12px] font-semibold tracking-[0.16em] uppercase text-[#C2470A] m-0">
+                  <p className="text-[12px] font-semibold tracking-[0.16em] uppercase text-[#FF8A3D] m-0">
                     Direct Survey Coordination
                   </p>
-                  <h3 className="type-subsection-title text-[#14202B] mt-[8px] mb-0">
+                  <h3 className="type-subsection-title text-[#F5EFE9] mt-[8px] mb-0">
                     Speak with GeoAxis Surveys
                   </h3>
-                  <p className="text-[14px] text-[#4B5663] mt-[8px] mb-0 leading-[1.68]">
+                  <p className="text-[14px] text-[#C9BEB4] mt-[8px] mb-0 leading-[1.68]">
                     Need to share a CAD drawing, plot sketch, or urgent stakeout schedule? Reach our team directly through phone, email, or WhatsApp.
                   </p>
                 </div>
 
-                <div className="flex flex-col gap-[16px] pt-[14px] border-t border-[#E7E3DC]">
+                <div className="flex flex-col gap-[16px] pt-[14px] border-t border-white/[0.11]">
                   <div className="flex items-start gap-[12px]">
-                    <Phone className="w-[18px] h-[18px] text-[#C2470A] shrink-0 mt-[3px]" aria-hidden="true" />
+                    <Phone className="w-[18px] h-[18px] text-[#FF8A3D] shrink-0 mt-[3px]" aria-hidden="true" />
                     <div>
-                      <p className="text-[12px] text-[#6B7480] m-0">Phone</p>
+                      <p className="text-[12px] text-[#A89B90] m-0">Phone</p>
                       <a
                         href={BRAND_INFO.phoneHref}
-                        className="text-[16px] font-semibold text-[#14202B] hover:text-[#9A3A08] no-underline transition-colors duration-200 tabular-nums"
+                        className="text-[16px] font-semibold text-[#F5EFE9] hover:text-[#FFA366] no-underline transition-colors duration-200 tabular-nums"
                       >
                         {BRAND_INFO.phoneDisplay}
                       </a>
@@ -415,12 +415,12 @@ export default function ContactFormSection({
                   </div>
 
                   <div className="flex items-start gap-[12px]">
-                    <Mail className="w-[18px] h-[18px] text-[#C2470A] shrink-0 mt-[3px]" aria-hidden="true" />
+                    <Mail className="w-[18px] h-[18px] text-[#FF8A3D] shrink-0 mt-[3px]" aria-hidden="true" />
                     <div>
-                      <p className="text-[12px] text-[#6B7480] m-0">Email</p>
+                      <p className="text-[12px] text-[#A89B90] m-0">Email</p>
                       <a
                         href={`mailto:${BRAND_INFO.email}`}
-                        className="text-[15px] font-semibold text-[#14202B] hover:text-[#9A3A08] no-underline transition-colors duration-200 break-all"
+                        className="text-[15px] font-semibold text-[#F5EFE9] hover:text-[#FFA366] no-underline transition-colors duration-200 break-all"
                       >
                         {BRAND_INFO.email}
                       </a>
@@ -428,10 +428,10 @@ export default function ContactFormSection({
                   </div>
 
                   <div className="flex items-start gap-[12px]">
-                    <MapPin className="w-[18px] h-[18px] text-[#C2470A] shrink-0 mt-[3px]" aria-hidden="true" />
+                    <MapPin className="w-[18px] h-[18px] text-[#FF8A3D] shrink-0 mt-[3px]" aria-hidden="true" />
                     <div>
-                      <p className="text-[12px] text-[#6B7480] m-0">Registered Office Address</p>
-                      <p className="text-[14px] font-medium text-[#4B5663] m-0 mt-[2px] leading-[1.55]">
+                      <p className="text-[12px] text-[#A89B90] m-0">Registered Office Address</p>
+                      <p className="text-[14px] font-medium text-[#C9BEB4] m-0 mt-[2px] leading-[1.55]">
                         {BRAND_INFO.officeAddress}
                       </p>
                     </div>
@@ -439,11 +439,11 @@ export default function ContactFormSection({
                 </div>
               </div>
 
-              <div className="bg-white rounded-[22px] border border-[#E7E3DC] p-[24px] flex flex-col gap-[10px]">
-                <h4 className="type-card-title text-[#14202B] m-0">
+              <div className="bg-white/[0.05] backdrop-blur-xl rounded-[22px] border border-white/[0.11] p-[24px] flex flex-col gap-[10px]">
+                <h4 className="type-card-title text-[#F5EFE9] m-0">
                   Helpful Details to Include
                 </h4>
-                <ul className="text-[13px] text-[#4B5663] leading-[1.7] pl-[18px] m-0 flex flex-col gap-[6px]">
+                <ul className="text-[13px] text-[#C9BEB4] leading-[1.7] pl-[18px] m-0 flex flex-col gap-[6px]">
                   <li>Site location pin or nearest landmark</li>
                   <li>Approximate plot dimensions or acreage</li>
                   <li>Required survey type and preferred CAD/PDF deliverables</li>
@@ -452,11 +452,11 @@ export default function ContactFormSection({
               </div>
 
               {showConnectWithUs && (
-                <div className="md:col-span-2 lg:col-span-1 bg-white rounded-[22px] border border-[#E7E3DC] p-[24px] flex flex-col gap-[12px]">
-                  <h4 className="type-card-title text-[#14202B] m-0">
+                <div className="md:col-span-2 lg:col-span-1 bg-white/[0.05] backdrop-blur-xl rounded-[22px] border border-white/[0.11] p-[24px] flex flex-col gap-[12px]">
+                  <h4 className="type-card-title text-[#F5EFE9] m-0">
                     Connect With Us
                   </h4>
-                  <p className="text-[13px] text-[#4B5663] leading-[1.6] m-0">
+                  <p className="text-[13px] text-[#C9BEB4] leading-[1.6] m-0">
                     Follow GeoAxis Surveys for field updates, project scopes, and surveying insights.
                   </p>
                   <SocialLinks variant="labeled" className="pt-[4px]" />

@@ -23,7 +23,7 @@ export default function GeoAxisLogo({
   const wordmarkClasses =
     variant === "footer"
       ? "font-heading text-[20px] sm:text-[22px] font-bold leading-none tracking-[-0.02em] text-white group-hover:text-[#FF7A1A] transition-colors duration-250 whitespace-nowrap"
-      : "font-heading text-[18px] sm:text-[19px] md:text-[16px] lg:text-[20px] xl:text-[21px] font-bold leading-none tracking-[-0.02em] text-[#14202B] group-hover:text-[#C2470A] transition-colors duration-250 whitespace-nowrap";
+      : "font-heading text-[18px] sm:text-[19px] md:text-[16px] lg:text-[20px] xl:text-[21px] font-bold leading-none tracking-[-0.02em] text-[#F5EFE9] group-hover:text-[#FF8A3D] transition-colors duration-250 whitespace-nowrap";
 
   return (
     <span className={`inline-flex items-center gap-[4px] lg:gap-[6px] shrink-0 ${className}`}>

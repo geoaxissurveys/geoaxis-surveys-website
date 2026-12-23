@@ -9,7 +9,7 @@ export default function ContactPage() {
   const initialService = searchParams.get("service") || undefined;
 
   return (
-    <div className="bg-[#F6F5F2] text-[#14202B]">
+    <div className="bg-transparent text-[#F5EFE9]">
       {/* Cinematic Dark Page Hero */}
       <CinematicPageHero
         eyebrow="CONTACT & QUOTATION"

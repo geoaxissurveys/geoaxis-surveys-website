@@ -39,7 +39,7 @@ const QUALITY_WORKFLOW_STEPS = [
 
 export default function AboutPage() {
   return (
-    <div className="bg-[#F6F5F2] text-[#14202B]">
+    <div className="bg-transparent text-[#F5EFE9]">
       {/* Cinematic Dark Page Hero */}
       <CinematicPageHero
         eyebrow={`ABOUT ${BRAND_INFO.name.toUpperCase()}`}
@@ -53,7 +53,7 @@ export default function AboutPage() {
       <AboutCompanySection showCta={false} />
 
       {/* Practice Overview & Corporate Profile Details */}
-      <section className="py-[72px] sm:py-[88px] lg:py-[100px] bg-[#F6F5F2] border-b border-[#E7E3DC]">
+      <section className="py-[72px] sm:py-[88px] lg:py-[100px] bg-transparent border-b border-white/[0.11]">
         <div className="w-full max-w-[1400px] mx-auto px-[20px] sm:px-[28px] md:px-[32px] lg:px-[40px] xl:px-[48px]">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-[36px] lg:gap-[48px] xl:gap-[56px] items-start">
             <MotionReveal className="lg:col-span-7 flex flex-col gap-[18px]">
@@ -61,10 +61,10 @@ export default function AboutPage() {
                 eyebrow="Who We Serve"
                 title="Supporting Architects, Civil Engineers, Builders, and Landowners"
               />
-              <p className="text-[15px] text-[#4B5663] leading-[1.72] m-0">
+              <p className="text-[15px] text-[#C9BEB4] leading-[1.72] m-0">
                 Design errors and construction rework often begin with incomplete ground information. {BRAND_INFO.name} bridges the gap between raw site terrain and engineering documentation by collecting accurate horizontal coordinates and vertical Reduced Levels (RL) that project stakeholders can rely on from concept through handover.
               </p>
-              <p className="text-[15px] text-[#4B5663] leading-[1.72] m-0">
+              <p className="text-[15px] text-[#C9BEB4] leading-[1.72] m-0">
                 Whether demarcating a residential or industrial plot boundary, generating elevation contours for grading, or staking out multi-storey building column centerlines, we apply consistent quality controls at every station setup.
               </p>
 
@@ -79,9 +79,9 @@ export default function AboutPage() {
                 ].map((clientType) => (
                   <li
                     key={clientType}
-                    className="flex items-center gap-[10px] text-[14px] font-medium text-[#14202B]"
+                    className="flex items-center gap-[10px] text-[14px] font-medium text-[#F5EFE9]"
                   >
-                    <Check className="w-[16px] h-[16px] text-[#C2470A] shrink-0" aria-hidden="true" />
+                    <Check className="w-[16px] h-[16px] text-[#FF8A3D] shrink-0" aria-hidden="true" />
                     <span>{clientType}</span>
                   </li>
                 ))}
@@ -89,30 +89,30 @@ export default function AboutPage() {
             </MotionReveal>
 
             <MotionReveal delay={0.1} className="lg:col-span-5">
-              <aside className="bg-white rounded-[22px] border border-[#E7E3DC] shadow-[0_1px_2px_rgba(20,32,43,0.04),0_8px_24px_rgba(20,32,43,0.06)] p-[28px] flex flex-col gap-[16px]">
-                <h2 className="type-subsection-title text-[#14202B] m-0">
+              <aside className="bg-white/[0.05] backdrop-blur-xl rounded-[22px] border border-white/[0.11] shadow-[inset_0_1px_0_rgba(255,255,255,0.06),0_10px_30px_rgba(0,0,0,0.35)] p-[28px] flex flex-col gap-[16px]">
+                <h2 className="type-subsection-title text-[#F5EFE9] m-0">
                   Corporate Profile Details
                 </h2>
                 <dl className="flex flex-col gap-[12px] m-0 text-[13px]">
-                  <div className="pb-[12px] border-b border-[#E7E3DC]">
-                    <dt className="text-[#6B7480]">Organization</dt>
-                    <dd className="text-[#14202B] font-semibold m-0 mt-[2px]">{BRAND_INFO.name}</dd>
+                  <div className="pb-[12px] border-b border-white/[0.11]">
+                    <dt className="text-[#A89B90]">Organization</dt>
+                    <dd className="text-[#F5EFE9] font-semibold m-0 mt-[2px]">{BRAND_INFO.name}</dd>
                   </div>
-                  <div className="pb-[12px] border-b border-[#E7E3DC]">
-                    <dt className="text-[#6B7480]">Website</dt>
-                    <dd className="text-[#D9530A] font-semibold m-0 mt-[2px]">{BRAND_INFO.domain}</dd>
+                  <div className="pb-[12px] border-b border-white/[0.11]">
+                    <dt className="text-[#A89B90]">Website</dt>
+                    <dd className="text-[#FF8A3D] font-semibold m-0 mt-[2px]">{BRAND_INFO.domain}</dd>
                   </div>
-                  <div className="pb-[12px] border-b border-[#E7E3DC]">
-                    <dt className="text-[#6B7480]">Primary Instrument</dt>
-                    <dd className="text-[#14202B] font-semibold m-0 mt-[2px]">Leica TS03 R500 Total Station</dd>
+                  <div className="pb-[12px] border-b border-white/[0.11]">
+                    <dt className="text-[#A89B90]">Primary Instrument</dt>
+                    <dd className="text-[#F5EFE9] font-semibold m-0 mt-[2px]">Leica TS03 R500 Total Station</dd>
                   </div>
-                  <div className="pb-[12px] border-b border-[#E7E3DC]">
-                    <dt className="text-[#6B7480]">Registered Office Address</dt>
-                    <dd className="text-[#14202B] font-semibold m-0 mt-[2px]">{BRAND_INFO.officeAddress}</dd>
+                  <div className="pb-[12px] border-b border-white/[0.11]">
+                    <dt className="text-[#A89B90]">Registered Office Address</dt>
+                    <dd className="text-[#F5EFE9] font-semibold m-0 mt-[2px]">{BRAND_INFO.officeAddress}</dd>
                   </div>
                   <div>
-                    <dt className="text-[#6B7480]">Service Coverage</dt>
-                    <dd className="text-[#4B5663] m-0 mt-[2px]">{BRAND_INFO.serviceRegionPlaceholder}</dd>
+                    <dt className="text-[#A89B90]">Service Coverage</dt>
+                    <dd className="text-[#C9BEB4] m-0 mt-[2px]">{BRAND_INFO.serviceRegionPlaceholder}</dd>
                   </div>
                 </dl>
               </aside>
@@ -124,7 +124,7 @@ export default function AboutPage() {
       {/* Quality Workflow */}
       <section
         id="methodology"
-        className="scroll-mt-[84px] py-[72px] sm:py-[88px] lg:py-[100px] bg-[#EFEDE8] border-b border-[#E7E3DC]"
+        className="scroll-mt-[84px] py-[72px] sm:py-[88px] lg:py-[100px] bg-white/[0.02] border-b border-white/[0.11]"
       >
         <div className="w-full max-w-[1400px] mx-auto px-[20px] sm:px-[28px] md:px-[32px] lg:px-[40px] xl:px-[48px]">
           <MotionReveal>
@@ -140,14 +140,14 @@ export default function AboutPage() {
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-[20px]">
             {QUALITY_WORKFLOW_STEPS.map((item, idx) => (
               <MotionReveal key={item.step} delay={idx * 0.06}>
-                <div className="h-full bg-white rounded-[22px] border border-[#E7E3DC] shadow-[0_1px_2px_rgba(20,32,43,0.04),0_8px_24px_rgba(20,32,43,0.06)] p-[24px] flex flex-col gap-[10px] hover:-translate-y-[3px] hover:border-[#E85D04]/55 transition-[transform,border-color] duration-250">
-                  <span className="text-[12px] font-semibold tracking-[0.14em] uppercase text-[#C2470A] tabular-nums">
+                <div className="h-full bg-white/[0.05] backdrop-blur-xl rounded-[22px] border border-white/[0.11] shadow-[inset_0_1px_0_rgba(255,255,255,0.06),0_10px_30px_rgba(0,0,0,0.35)] p-[24px] flex flex-col gap-[10px] hover:-translate-y-[3px] hover:border-[#E85D04]/55 transition-[transform,border-color] duration-250">
+                  <span className="text-[12px] font-semibold tracking-[0.14em] uppercase text-[#FF8A3D] tabular-nums">
                     Stage {item.step}
                   </span>
-                  <h3 className="font-heading text-[18px] font-semibold tracking-[-0.015em] leading-[1.3] text-[#14202B] m-0">
+                  <h3 className="font-heading text-[18px] font-semibold tracking-[-0.015em] leading-[1.3] text-[#F5EFE9] m-0">
                     {item.title}
                   </h3>
-                  <p className="text-[13px] text-[#4B5663] leading-[1.68] m-0">
+                  <p className="text-[13px] text-[#C9BEB4] leading-[1.68] m-0">
                     {item.detail}
                   </p>
                 </div>
@@ -158,7 +158,7 @@ export default function AboutPage() {
       </section>
 
       {/* Core Principles & Deliverables */}
-      <section className="py-[72px] sm:py-[88px] lg:py-[100px] bg-[#F6F5F2]">
+      <section className="py-[72px] sm:py-[88px] lg:py-[100px] bg-transparent">
         <div className="w-full max-w-[1400px] mx-auto px-[20px] sm:px-[28px] md:px-[32px] lg:px-[40px] xl:px-[48px]">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-[40px] lg:gap-[48px] items-start">
             <MotionReveal className="lg:col-span-6 flex flex-col gap-[20px]">
@@ -170,13 +170,13 @@ export default function AboutPage() {
                 {WHY_GEOAXIS_ITEMS.map((item) => (
                   <div
                     key={item.number}
-                    className="p-[22px] rounded-[18px] bg-white border border-[#E7E3DC] hover:border-[#E85D04]/45 transition-colors duration-200"
+                    className="p-[22px] rounded-[18px] bg-white/[0.05] backdrop-blur-xl border border-white/[0.11] hover:border-[#E85D04]/45 transition-colors duration-200"
                   >
-                    <h3 className="font-heading text-[18px] font-semibold tracking-[-0.015em] leading-[1.3] text-[#14202B] m-0">
-                      <span className="text-[#C2470A] mr-[6px] tabular-nums">{item.number}.</span>
+                    <h3 className="font-heading text-[18px] font-semibold tracking-[-0.015em] leading-[1.3] text-[#F5EFE9] m-0">
+                      <span className="text-[#FF8A3D] mr-[6px] tabular-nums">{item.number}.</span>
                       {item.title}
                     </h3>
-                    <p className="text-[13.5px] font-normal text-[#4B5663] leading-[1.65] mt-[8px] mb-0">
+                    <p className="text-[13.5px] font-normal text-[#C9BEB4] leading-[1.65] mt-[8px] mb-0">
                       {item.description}
                     </p>
                   </div>
@@ -193,17 +193,17 @@ export default function AboutPage() {
                 {DELIVERABLES.map((item) => (
                   <div
                     key={item.id}
-                    className="p-[22px] rounded-[18px] bg-white border border-[#E7E3DC] hover:border-[#E85D04]/45 transition-colors duration-200"
+                    className="p-[22px] rounded-[18px] bg-white/[0.05] backdrop-blur-xl border border-white/[0.11] hover:border-[#E85D04]/45 transition-colors duration-200"
                   >
                     <div className="flex items-center justify-between gap-[12px]">
-                      <h3 className="font-heading text-[18px] font-semibold tracking-[-0.015em] leading-[1.3] text-[#14202B] m-0">
+                      <h3 className="font-heading text-[18px] font-semibold tracking-[-0.015em] leading-[1.3] text-[#F5EFE9] m-0">
                         {item.title}
                       </h3>
-                      <span className="text-[11px] font-semibold tracking-[0.1em] uppercase text-[#C2470A] shrink-0">
+                      <span className="text-[11px] font-semibold tracking-[0.1em] uppercase text-[#FF8A3D] shrink-0">
                         {item.formatTag}
                       </span>
                     </div>
-                    <p className="text-[13px] text-[#4B5663] leading-[1.65] mt-[8px] mb-0">
+                    <p className="text-[13px] text-[#C9BEB4] leading-[1.65] mt-[8px] mb-0">
                       {item.description}
                     </p>
                   </div>
