@@ -9,14 +9,7 @@ import {
   MessageCircle,
   Phone,
   ShieldCheck,
-  Crosshair,
-  Map as MapIcon,
-  Satellite,
-  Drone,
-  Ruler,
-  Compass,
 } from "lucide-react";
-import heroSurveyImg from "../assets/images/hero_cinematic_surveyor_1795796602815.jpg";
 import {
   BRAND_INFO,
   CORE_SERVICES_CATALOG,
@@ -30,8 +23,6 @@ import {
   MotionReveal,
   EASE_SMOOTH,
   RevealWords,
-  ParallaxImage,
-  CountUp,
 } from "../components/ui/Primitives";
 import AboutCompanySection from "../components/AboutCompanySection";
 import SurveyingServicesSection from "../components/SurveyingServicesSection";
@@ -41,23 +32,15 @@ import ContactFormSection from "../components/ContactFormSection";
 
 const DELIVERABLE_ICONS = [FileCode2, FileText, Table2, MapPin];
 
-const HERO_STATS: { value: number | null; text?: string; label: string }[] = [
-  { value: CORE_SERVICES_CATALOG.length, label: "Survey services" },
-  { value: DELIVERABLES.length, label: "Deliverable formats" },
-  { value: null, text: "BLR", label: "Based in Hebbal, Bengaluru" },
-];
+const TotalStation3D = React.lazy(() => import("../components/TotalStation3D"));
 
-const ORBIT_BADGES = [
-  { Icon: Crosshair, angle: 20, tone: "bg-[#E85D04]/20 border-[#FF8A3D]/45 text-[#FFB27A] shadow-[0_0_26px_rgba(232,93,4,0.55)]" },
-  { Icon: Satellite, angle: 140, tone: "bg-white/[0.06] border-white/15 text-[#F5EFE9] shadow-[0_0_22px_rgba(255,255,255,0.12)]" },
-  { Icon: Drone, angle: 260, tone: "bg-[#E85D04]/20 border-[#FF8A3D]/45 text-[#FFB27A] shadow-[0_0_26px_rgba(232,93,4,0.55)]" },
-];
-
-const FLOAT_BADGES = [
-  { Icon: MapIcon, pos: "left-[10%] top-[30%]", delay: "0s" },
-  { Icon: Ruler, pos: "right-[8%] top-[44%]", delay: "1.4s" },
-  { Icon: Compass, pos: "left-[24%] bottom-[8%]", delay: "2.6s" },
-];
+function TotalStationPlaceholder() {
+  return (
+    <div className="absolute inset-0 flex items-center justify-center">
+      <div className="w-[38%] aspect-square rounded-full border border-white/[0.08] border-t-[#FF8A3D]/50 motion-safe:animate-spin [animation-duration:2.4s]" />
+    </div>
+  );
+}
 
 export default function HomePage() {
   const prefersReducedMotion = Boolean(useReducedMotion());
@@ -161,94 +144,21 @@ export default function HomePage() {
                 className="mt-[36px] h-px w-full max-w-[520px] origin-left bg-gradient-to-r from-white/25 via-white/10 to-transparent"
               />
 
-              {/* Glass stat card (real figures only) */}
-              <motion.div
-                initial={prefersReducedMotion ? false : { opacity: 0, y: 18 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.7, delay: 0.9, ease: EASE_SMOOTH }}
-                className="hk-glass mt-[28px] w-full max-w-[520px] !rounded-[24px] p-[18px] sm:p-[22px]"
-              >
-                <div className="grid grid-cols-3 divide-x divide-white/10">
-                  {HERO_STATS.map((stat) => (
-                    <div key={stat.label} className="px-[10px] sm:px-[16px] first:pl-0 last:pr-0 min-w-0">
-                      <p className="font-heading text-[26px] sm:text-[32px] font-bold tracking-[-0.03em] leading-none text-white m-0">
-                        {stat.value === null ? stat.text : <CountUp to={stat.value} />}
-                      </p>
-                      <p className="text-[11px] sm:text-[12px] font-medium text-[#A89B90] leading-[1.35] mt-[8px] mb-0">
-                        {stat.label}
-                      </p>
-                    </div>
-                  ))}
-                </div>
-              </motion.div>
             </div>
 
-            {/* Right column: surveyor photo inside orbit rings with floating survey badges */}
+            {/* Right column: real-time 3D total station, turns with scroll */}
             <motion.div
-              initial={prefersReducedMotion ? false : { opacity: 0, scale: 0.92 }}
+              initial={prefersReducedMotion ? false : { opacity: 0, scale: 0.94 }}
               animate={{ opacity: 1, scale: 1 }}
               transition={{ duration: 1.1, delay: 0.25, ease: EASE_SMOOTH }}
-              className="lg:col-span-5 relative w-[86%] sm:w-full max-w-[540px] mx-auto aspect-square"
+              className="lg:col-span-5 relative w-full max-w-[360px] sm:max-w-[460px] lg:max-w-[560px] mx-auto aspect-[5/6] lg:aspect-[9/11] -mt-[8px] lg:mt-0 pointer-events-none select-none"
+              aria-hidden="true"
             >
-              <div aria-hidden="true" className="absolute inset-[6%] rounded-full bg-[radial-gradient(closest-side,rgba(232,93,4,0.42),transparent)] blur-[30px]" />
-              <div aria-hidden="true" className="absolute inset-0 rounded-full border border-white/[0.08]" />
-              <div aria-hidden="true" className="absolute inset-[9%] rounded-full border border-dashed border-white/[0.12]" />
-              <div aria-hidden="true" className="absolute inset-[18%] rounded-full border border-[#FF8A3D]/25" />
-
-              <div className="absolute inset-[22%] rounded-full p-[3px] bg-gradient-to-br from-[#FF8A3D] via-[#E85D04]/40 to-white/10 shadow-[0_0_60px_rgba(232,93,4,0.45)]">
-                <ParallaxImage
-                  src={heroSurveyImg}
-                  alt="Professional land surveyor operating a Leica-style Total Station on a tripod at golden hour on a civil engineering site"
-                  eager
-                  strength={40}
-                  className="w-full h-full rounded-full"
-                  imgClassName="object-[38%_center]"
-                />
-              </div>
-
-              {/* Outer orbit: badges travel around the ring and stay upright */}
-              <div aria-hidden="true" className="absolute inset-0 hk-orbit">
-                {ORBIT_BADGES.map(({ Icon, angle, tone }) => (
-                  <div key={angle} className="absolute inset-0" style={{ transform: `rotate(${angle}deg)` }}>
-                    <div className="absolute left-1/2 top-0 -translate-x-1/2 -translate-y-1/2">
-                      <div style={{ transform: `rotate(${-angle}deg)` }}>
-                        <div className="hk-orbit hk-orbit-rev">
-                          <span className={`flex items-center justify-center w-[44px] h-[44px] rounded-[14px] border backdrop-blur-xl ${tone}`}>
-                            <Icon className="w-[20px] h-[20px]" />
-                          </span>
-                        </div>
-                      </div>
-                    </div>
-                  </div>
-                ))}
-              </div>
-
-              {/* Floating badges on the inner ring */}
-              {FLOAT_BADGES.map(({ Icon, pos, delay }) => (
-                <span
-                  key={pos}
-                  aria-hidden="true"
-                  className={`absolute ${pos} hk-float flex items-center justify-center w-[40px] h-[40px] rounded-full bg-white/[0.06] border border-white/15 backdrop-blur-xl text-[#FFB27A] shadow-[0_0_24px_rgba(232,93,4,0.35)]`}
-                  style={{ animationDelay: delay }}
-                >
-                  <Icon className="w-[18px] h-[18px]" />
-                </span>
-              ))}
-
-              <motion.div
-                initial={prefersReducedMotion ? false : { opacity: 0, y: 14 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.6, delay: 1.1, ease: EASE_SMOOTH }}
-                className="hk-glass absolute right-[2%] bottom-[6%] !rounded-[18px] px-[14px] py-[10px] flex items-center gap-[10px]"
-              >
-                <span className="flex items-center justify-center w-[30px] h-[30px] rounded-full bg-[#E85D04]/20 text-[#FF8A3D]">
-                  <MapPin className="w-[15px] h-[15px]" aria-hidden="true" />
-                </span>
-                <span className="text-[12px] leading-[1.3] text-[#E9E0D7] font-medium">
-                  Hebbal, Bengaluru
-                  <span className="block text-[11px] text-[#A89B90] font-normal">Karnataka, India</span>
-                </span>
-              </motion.div>
+              <div className="absolute inset-[8%_4%_18%] rounded-full bg-[radial-gradient(closest-side,rgba(232,93,4,0.46),rgba(232,93,4,0.12)_60%,transparent)] blur-[34px]" />
+              <div className="absolute left-1/2 bottom-[10%] -translate-x-1/2 w-[58%] h-[9%] rounded-[50%] bg-[radial-gradient(closest-side,rgba(255,122,26,0.28),transparent)] blur-[10px]" />
+              <React.Suspense fallback={<TotalStationPlaceholder />}>
+                <TotalStation3D reducedMotion={prefersReducedMotion} />
+              </React.Suspense>
             </motion.div>
           </div>
         </div>
