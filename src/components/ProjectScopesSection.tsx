@@ -2,6 +2,7 @@ import React from "react";
 import { Link } from "react-router-dom";
 import { motion, useReducedMotion } from "framer-motion";
 import { ArrowRight, FileText } from "lucide-react";
+import { ParallaxImage } from "./ui/Primitives";
 
 import imgCinematicBackdrop from "../assets/images/scope_cinematic_hilltop_backdrop_1795800746296.jpg";
 import imgTopographicalScope from "../assets/images/scope_topographical_fieldwork_1795799863317.jpg";
@@ -68,43 +69,8 @@ export default function ProjectScopesSection() {
     <section
       id="project-scopes"
       aria-labelledby="project-scopes-heading"
-      className="relative bg-[#061522] text-white border-y border-white/10 overflow-x-clip"
+      className="relative bg-[#F6F5F2] text-[#14202B] border-y border-[#E7E3DC] overflow-x-clip"
     >
-      {/* Cinematic Golden-Hour Surveying Landscape Backdrop Behind Section Intro */}
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute inset-x-0 top-0 h-[540px] sm:h-[600px] lg:h-[640px] overflow-hidden"
-      >
-        <motion.div
-          initial={prefersReducedMotion ? false : { opacity: 0, scale: 1.03 }}
-          whileInView={prefersReducedMotion ? { opacity: 1 } : { opacity: 1, scale: 1.09 }}
-          viewport={VIEWPORT_ONCE}
-          transition={{
-            opacity: { duration: 0.9, ease: EASE_SMOOTH },
-            scale: { duration: 22, ease: "easeOut" },
-          }}
-          className="w-full h-full will-change-transform"
-        >
-          <img
-            src={imgCinematicBackdrop}
-            alt=""
-            loading="lazy"
-            decoding="async"
-            referrerPolicy="no-referrer"
-            className="w-full h-full object-cover object-[72%_center] sm:object-[68%_42%] opacity-65"
-          />
-        </motion.div>
-
-        {/* Deep Navy Vertical Gradient Melting Seamlessly into #061522 */}
-        <div className="absolute inset-0 bg-gradient-to-b from-[#061522]/82 via-[#0A2540]/58 to-[#061522]" />
-
-        {/* Left-to-Right Editorial Contrast Scrim */}
-        <div className="absolute inset-0 bg-gradient-to-r from-[#061522]/92 via-[#061522]/68 to-[#061522]/32" />
-
-        {/* Soft Atmospheric Vignette */}
-        <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_72%_32%,transparent_18%,rgba(6,21,34,0.78)_100%)]" />
-      </div>
-
       {/* Main Content Container */}
       <div className="relative z-10 w-full max-w-[1400px] mx-auto px-[20px] sm:px-[28px] md:px-[32px] lg:px-[40px] xl:px-[48px] py-[80px] sm:py-[96px] lg:py-[112px]">
         {/* Section Header / Cinematic Introduction */}
@@ -116,7 +82,7 @@ export default function ProjectScopesSection() {
               whileInView={{ opacity: 1, y: 0 }}
               viewport={VIEWPORT_ONCE}
               transition={{ duration: 0.52, ease: EASE_SMOOTH }}
-              className="text-[12px] sm:text-[13px] font-semibold tracking-[0.18em] uppercase text-[#E85D04] m-0"
+              className="text-[12px] sm:text-[13px] font-semibold tracking-[0.18em] uppercase text-[#C2470A] m-0"
             >
               PROJECT SCOPES &amp; FIELD CAPABILITIES
             </motion.p>
@@ -124,7 +90,7 @@ export default function ProjectScopesSection() {
             {/* Main Heading — Line-by-Line Masked Reveal */}
             <h2
               id="project-scopes-heading"
-              className="type-section-title text-white m-0"
+              className="type-section-title text-[#14202B] m-0"
             >
               <span className="block overflow-hidden">
                 <motion.span
@@ -156,7 +122,7 @@ export default function ProjectScopesSection() {
               whileInView={{ opacity: 1, y: 0 }}
               viewport={VIEWPORT_ONCE}
               transition={{ duration: 0.56, delay: 0.3, ease: EASE_SMOOTH }}
-              className="type-lead text-[#C4D0DC] max-w-[660px] m-0"
+              className="type-lead text-[#4B5663] max-w-[660px] m-0"
             >
               Explore our surveying capabilities across land development, construction, infrastructure and engineering projects.
             </motion.p>
@@ -172,16 +138,33 @@ export default function ProjectScopesSection() {
           >
             <Link
               to="/projects"
-              className="group inline-flex items-center justify-center gap-[10px] min-h-[46px] px-[22px] py-[12px] rounded-[8px] border border-[#E85D04] bg-[#0B1C2B]/70 backdrop-blur-[4px] text-white text-[13px] font-semibold tracking-[0.1em] uppercase whitespace-nowrap no-underline transition-[background-color,border-color,color,box-shadow] duration-200 hover:bg-[#E85D04] hover:border-[#FF7A1A] hover:shadow-[0_8px_24px_rgba(232,93,4,0.28)] focus-visible:outline-2 focus-visible:outline-[#FF7A1A] focus-visible:outline-offset-2"
+              className="group inline-flex items-center justify-center gap-[10px] min-h-[46px] px-[22px] py-[12px] rounded-full border border-[#E85D04] bg-white text-[#14202B] hover:text-white text-[13px] font-semibold tracking-[0.1em] uppercase whitespace-nowrap no-underline transition-[background-color,border-color,color,box-shadow] duration-200 hover:bg-[#E85D04] hover:border-[#FF7A1A] hover:shadow-[0_8px_24px_rgba(232,93,4,0.28)] focus-visible:outline-2 focus-visible:outline-[#FF7A1A] focus-visible:outline-offset-2"
             >
               <span>BROWSE ALL SCOPES</span>
               <ArrowRight
-                className="w-[15px] h-[15px] text-[#E85D04] group-hover:text-white transition-[transform,color] duration-200 group-hover:translate-x-[3px]"
+                className="w-[15px] h-[15px] text-[#C2470A] group-hover:text-white transition-[transform,color] duration-200 group-hover:translate-x-[3px]"
                 aria-hidden="true"
               />
             </Link>
           </motion.div>
         </div>
+
+        {/* Wide parallax landscape banner card */}
+        <motion.div
+          initial={prefersReducedMotion ? false : { opacity: 0, y: 30 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={VIEWPORT_ONCE}
+          transition={{ duration: 0.85, ease: EASE_SMOOTH }}
+          className="mb-[28px] lg:mb-[36px]"
+        >
+          <ParallaxImage
+            src={imgCinematicBackdrop}
+            alt="Surveyor with a Total Station on a hilltop overlooking a development valley at golden hour"
+            strength={80}
+            className="hk-card !rounded-[28px] w-full aspect-[16/9] sm:aspect-[21/8]"
+            imgClassName="object-[70%_center]"
+          />
+        </motion.div>
 
         {/* 3-Column Desktop / 2-Column Tablet / 1-Column Mobile Dark Card Grid */}
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-[24px] lg:gap-[28px] xl:gap-[32px]">
@@ -198,12 +181,12 @@ export default function ProjectScopesSection() {
                   delay: cardDelay,
                   ease: EASE_SMOOTH,
                 }}
-                className="group h-full md:last:col-span-2 md:last:w-[calc(50%-12px)] md:last:mx-auto lg:last:col-span-1 lg:last:w-auto lg:last:mx-0 bg-[#0D2235] rounded-[14px] border border-white/12 shadow-[0_14px_34px_rgba(0,0,0,0.36)] overflow-hidden flex flex-col justify-between transition-[transform,border-color,box-shadow] duration-300 ease-out hover:-translate-y-[5px] hover:border-[#E85D04]/60 hover:shadow-[0_22px_48px_rgba(0,0,0,0.52),0_0_24px_rgba(232,93,4,0.14)]"
+                className="group h-full md:last:col-span-2 md:last:w-[calc(50%-12px)] md:last:mx-auto lg:last:col-span-1 lg:last:w-auto lg:last:mx-0 bg-white rounded-[22px] border border-[#E7E3DC] shadow-[0_1px_2px_rgba(20,32,43,0.04),0_8px_24px_rgba(20,32,43,0.06)] overflow-hidden flex flex-col justify-between transition-[transform,border-color,box-shadow] duration-300 ease-out hover:-translate-y-[5px] hover:border-[#E85D04]/60 hover:shadow-[0_2px_6px_rgba(20,32,43,0.05),0_22px_48px_rgba(20,32,43,0.12)]"
               >
                 {/* Top 16:9 Landscape Photograph + Body */}
                 <div className="flex flex-col flex-1">
                   {/* Landscape Photograph Header (~42% card visual weight) */}
-                  <div className="relative w-full aspect-[16/9] bg-[#0A1B2A] overflow-hidden shrink-0">
+                  <div className="relative w-full aspect-[16/9] bg-[#EFEDE8] overflow-hidden shrink-0">
                     <motion.div
                       initial={prefersReducedMotion ? false : { opacity: 0, scale: 0.96 }}
                       whileInView={{ opacity: 1, scale: 1 }}
@@ -228,7 +211,7 @@ export default function ProjectScopesSection() {
                     {/* Subtle Cinematic Dark Grounding Scrim & Orange Seam Accent */}
                     <div
                       aria-hidden="true"
-                      className="pointer-events-none absolute inset-x-0 bottom-0 h-[56px] bg-gradient-to-t from-[#0D2235]/85 via-[#0D2235]/28 to-transparent"
+                      className="pointer-events-none absolute inset-x-0 bottom-0 h-[56px] hidden"
                     />
                     <div
                       aria-hidden="true"
@@ -240,17 +223,17 @@ export default function ProjectScopesSection() {
                   <div className="p-[24px] sm:p-[26px] flex flex-col flex-1 justify-between gap-[18px]">
                     <div className="flex flex-col gap-[10px]">
                       {/* Small Orange Category Label (Clean Unboxed Text) */}
-                      <p className="text-[11px] font-semibold tracking-[0.11em] uppercase text-[#E85D04] group-hover:text-[#FF7A1A] transition-colors duration-200 leading-[1.5] m-0">
+                      <p className="text-[11px] font-semibold tracking-[0.11em] uppercase text-[#C2470A] group-hover:text-[#9A3A08] transition-colors duration-200 leading-[1.5] m-0">
                         {card.category}
                       </p>
 
                       {/* White Sora Card Title */}
-                      <h3 className="type-card-title text-white m-0">
+                      <h3 className="type-card-title text-[#14202B] m-0">
                         {card.title}
                       </h3>
 
                       {/* Readable Light-Grey Description */}
-                      <p className="text-[14px] font-normal text-[#C4D0DC] leading-[1.68] m-0">
+                      <p className="text-[14px] font-normal text-[#4B5663] leading-[1.68] m-0">
                         {card.description}
                       </p>
                     </div>
@@ -259,7 +242,7 @@ export default function ProjectScopesSection() {
                     <div className="pt-[2px]">
                       <Link
                         to={card.href}
-                        className="inline-flex items-center gap-[6px] min-h-[36px] text-[12px] font-semibold tracking-[0.12em] uppercase text-[#E85D04] hover:text-[#FF7A1A] transition-colors duration-200 no-underline rounded-[4px] focus-visible:outline-2 focus-visible:outline-[#FF7A1A] focus-visible:outline-offset-2"
+                        className="inline-flex items-center gap-[6px] min-h-[36px] text-[12px] font-semibold tracking-[0.12em] uppercase text-[#C2470A] hover:text-[#9A3A08] transition-colors duration-200 no-underline rounded-[4px] focus-visible:outline-2 focus-visible:outline-[#FF7A1A] focus-visible:outline-offset-2"
                       >
                         <span>EXPLORE SCOPE</span>
                         <ArrowRight
@@ -272,12 +255,12 @@ export default function ProjectScopesSection() {
                 </div>
 
                 {/* Deliverables Footer with Orange Document Icon */}
-                <div className="px-[24px] sm:px-[26px] py-[15px] border-t border-white/12 bg-[#0A1B2A]/90 flex items-center gap-[10px]">
+                <div className="px-[24px] sm:px-[26px] py-[15px] border-t border-[#E7E3DC] bg-[#EFEDE8] flex items-center gap-[10px]">
                   <FileText
-                    className="w-[15px] h-[15px] text-[#E85D04] shrink-0 transition-[color,filter,transform] duration-300 group-hover:text-[#FF7A1A] group-hover:scale-[1.08] group-hover:drop-shadow-[0_0_8px_rgba(232,93,4,0.55)]"
+                    className="w-[15px] h-[15px] text-[#C2470A] shrink-0 transition-[color,filter,transform] duration-300 group-hover:text-[#9A3A08] group-hover:scale-[1.08] group-hover:drop-shadow-[0_0_8px_rgba(232,93,4,0.55)]"
                     aria-hidden="true"
                   />
-                  <p className="text-[12.5px] font-medium text-white/92 leading-[1.45] m-0">
+                  <p className="text-[12.5px] font-medium text-[#14202B] leading-[1.45] m-0">
                     {card.deliverables}
                   </p>
                 </div>

@@ -12,7 +12,7 @@ export default function WhyGeoAxisSection() {
   return (
     <section
       aria-labelledby="why-heading"
-      className="relative py-[76px] sm:py-[92px] lg:py-[112px] bg-[#061522] border-b border-white/12 overflow-x-clip"
+      className="relative py-[76px] sm:py-[92px] lg:py-[112px] bg-[#F6F5F2] border-b border-[#E7E3DC] overflow-x-clip"
     >
       {/* Subtle Ambient Background Texture */}
       <div
@@ -33,13 +33,13 @@ export default function WhyGeoAxisSection() {
           transition={{ duration: 0.54, ease: EASE_SMOOTH }}
           className="max-w-[780px] mb-[48px] lg:mb-[56px] flex flex-col gap-[12px]"
         >
-          <p className="text-[12px] sm:text-[13px] font-semibold tracking-[0.18em] uppercase text-[#E85D04] m-0">
+          <p className="text-[12px] sm:text-[13px] font-semibold tracking-[0.18em] uppercase text-[#C2470A] m-0">
             WHY GEOAXIS SURVEYS
           </p>
-          <h2 id="why-heading" className="type-section-title text-white uppercase m-0">
+          <h2 id="why-heading" className="type-section-title text-[#14202B] uppercase m-0">
             BUILT ON VERIFICATION, CLARITY, AND ACCOUNTABILITY
           </h2>
-          <p className="type-lead text-[#C4D0DC] max-w-[660px] mt-[2px] mb-0">
+          <p className="type-lead text-[#4B5663] max-w-[660px] mt-[2px] mb-0">
             Practical surveying standards focused on giving project teams dependable coordinates and readable drawings.
           </p>
         </motion.div>
@@ -57,7 +57,7 @@ export default function WhyGeoAxisSection() {
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={VIEWPORT_ONCE}
                 transition={{ duration: 0.56, delay: cardDelay, ease: EASE_SMOOTH }}
-                className="group relative h-full rounded-[14px] bg-[#0D2235] border border-white/12 shadow-[0_14px_34px_rgba(0,0,0,0.36)] p-[28px] sm:p-[32px] lg:p-[36px] flex flex-col justify-between gap-[20px] overflow-hidden transition-[transform,border-color,box-shadow] duration-300 ease-out hover:-translate-y-[5px] hover:border-[#E85D04]/65 hover:shadow-[0_22px_48px_rgba(0,0,0,0.5),0_0_24px_rgba(232,93,4,0.12)]"
+                className="group relative h-full rounded-[22px] bg-white border border-[#E7E3DC] shadow-[0_1px_2px_rgba(20,32,43,0.04),0_8px_24px_rgba(20,32,43,0.06)] p-[28px] sm:p-[32px] lg:p-[36px] flex flex-col justify-between gap-[20px] overflow-hidden transition-[transform,border-color,box-shadow] duration-300 ease-out hover:-translate-y-[5px] hover:border-[#E85D04]/65 hover:shadow-[0_2px_6px_rgba(20,32,43,0.05),0_22px_48px_rgba(20,32,43,0.12)]"
               >
                 {/* Top Subtle Orange Accent Seam */}
                 <div
@@ -79,7 +79,7 @@ export default function WhyGeoAxisSection() {
                       }}
                       className="flex items-center gap-[12px]"
                     >
-                      <span className="font-heading text-[14px] sm:text-[15px] font-semibold tracking-[0.14em] text-[#E85D04] group-hover:text-[#FF7A1A] transition-colors duration-200 tabular-nums">
+                      <span className="font-heading text-[14px] sm:text-[15px] font-semibold tracking-[0.14em] text-[#C2470A] group-hover:text-[#9A3A08] transition-colors duration-200 tabular-nums">
                         {item.number}
                       </span>
                       <span
@@ -90,7 +90,7 @@ export default function WhyGeoAxisSection() {
 
                     <div
                       aria-hidden="true"
-                      className="w-[42px] h-[42px] rounded-[10px] bg-[#102B42] border border-white/12 flex items-center justify-center text-[#E85D04] shrink-0 transition-[background-color,color,border-color] duration-250 group-hover:bg-[#E85D04] group-hover:text-white group-hover:border-[#FF7A1A]"
+                      className="w-[42px] h-[42px] rounded-[14px] bg-[#F4F2EE] border border-[#E7E3DC] flex items-center justify-center text-[#C2470A] shrink-0 transition-[background-color,color,border-color] duration-250 group-hover:bg-[#E85D04] group-hover:text-white group-hover:border-[#FF7A1A]"
                     >
                       <Icon className="w-[19px] h-[19px]" />
                     </div>
@@ -98,10 +98,10 @@ export default function WhyGeoAxisSection() {
 
                   {/* Card Content */}
                   <div className="flex flex-col gap-[10px]">
-                    <h3 className="type-card-title text-white m-0">
+                    <h3 className="type-card-title text-[#14202B] m-0">
                       {item.title}
                     </h3>
-                    <p className="type-body text-[#C4D0DC] m-0">
+                    <p className="type-body text-[#4B5663] m-0">
                       {item.description}
                     </p>
                   </div>

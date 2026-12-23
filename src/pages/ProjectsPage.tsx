@@ -64,7 +64,7 @@ export default function ProjectsPage() {
       : PROJECT_SCOPES.filter((item) => item.category === selectedCategory);
 
   return (
-    <div className="bg-[#061522] text-white">
+    <div className="bg-[#F6F5F2] text-[#14202B]">
       {/* Cinematic Dark Page Hero */}
       <CinematicPageHero
         eyebrow="PROJECT SCOPE GALLERY"
@@ -75,13 +75,13 @@ export default function ProjectsPage() {
       />
 
       {/* Gallery Section */}
-      <section className="py-[72px] sm:py-[88px] lg:py-[104px] bg-[#061522]">
+      <section className="py-[72px] sm:py-[88px] lg:py-[104px] bg-[#F6F5F2]">
         <div className="w-full max-w-[1400px] mx-auto px-[20px] sm:px-[28px] md:px-[32px] lg:px-[40px] xl:px-[48px]">
           {/* Transparent Illustrative Photography Policy Notice */}
-          <div className="mb-[32px] p-[20px] rounded-[12px] bg-[#0D2235] border border-white/12 flex items-start gap-[12px]">
-            <Info className="w-[18px] h-[18px] text-[#E85D04] shrink-0 mt-[2px]" aria-hidden="true" />
-            <p className="text-[13px] text-[#C4D0DC] leading-[1.68] m-0">
-              <strong className="text-white">Representative scope photography:</strong>{" "}
+          <div className="mb-[32px] p-[20px] rounded-[18px] bg-white border border-[#E7E3DC] flex items-start gap-[12px]">
+            <Info className="w-[18px] h-[18px] text-[#C2470A] shrink-0 mt-[2px]" aria-hidden="true" />
+            <p className="text-[13px] text-[#4B5663] leading-[1.68] m-0">
+              <strong className="text-[#14202B]">Representative scope photography:</strong>{" "}
               The fieldwork photographs below serve as illustrative examples of each surveying workflow and deliverable format. Client-specific site records and completed project photographs are shared exclusively with written client authorization.
             </p>
           </div>
@@ -100,10 +100,10 @@ export default function ProjectsPage() {
                   type="button"
                   onClick={() => setSelectedCategory(category)}
                   aria-pressed={active}
-                  className={`px-[16px] py-[10px] rounded-[8px] text-[13px] font-semibold whitespace-nowrap shrink-0 min-h-[40px] cursor-pointer transition-colors duration-200 ${
+                  className={`px-[16px] py-[10px] rounded-full text-[13px] font-semibold whitespace-nowrap shrink-0 min-h-[40px] cursor-pointer transition-colors duration-200 ${
                     active
                       ? "bg-[#E85D04] text-white border border-[#E85D04] shadow-[0_6px_18px_rgba(232,93,4,0.28)]"
-                      : "bg-[#0D2235] text-[#C4D0DC] border border-white/12 hover:border-[#E85D04]/60 hover:text-white"
+                      : "bg-white text-[#4B5663] border border-[#E7E3DC] hover:border-[#E85D04]/60 hover:text-[#14202B]"
                   }`}
                 >
                   {category}
@@ -125,11 +125,11 @@ export default function ProjectsPage() {
                   whileInView={{ opacity: 1, y: 0, scale: 1 }}
                   viewport={VIEWPORT_ONCE}
                   transition={{ duration: 0.54, delay: cardDelay, ease: EASE_SMOOTH }}
-                  className="group h-full bg-[#0D2235] rounded-[14px] border border-white/12 shadow-[0_14px_34px_rgba(0,0,0,0.38)] overflow-hidden flex flex-col justify-between transition-[transform,border-color,box-shadow] duration-300 ease-out hover:-translate-y-[5px] hover:border-[#E85D04]/60 hover:shadow-[0_22px_48px_rgba(0,0,0,0.52),0_0_22px_rgba(232,93,4,0.14)]"
+                  className="group h-full bg-white rounded-[22px] border border-[#E7E3DC] shadow-[0_1px_2px_rgba(20,32,43,0.04),0_8px_24px_rgba(20,32,43,0.06)] overflow-hidden flex flex-col justify-between transition-[transform,border-color,box-shadow] duration-300 ease-out hover:-translate-y-[5px] hover:border-[#E85D04]/60 hover:shadow-[0_2px_6px_rgba(20,32,43,0.05),0_22px_48px_rgba(20,32,43,0.12)]"
                 >
                   <div className="flex flex-col flex-1">
                     {/* 16:9 Landscape Photograph with Dark Overlay & Orange Seam */}
-                    <div className="relative w-full aspect-[16/9] bg-[#0A1B2A] overflow-hidden shrink-0">
+                    <div className="relative w-full aspect-[16/9] bg-[#EFEDE8] overflow-hidden shrink-0">
                       <img
                         src={photo.src}
                         alt={photo.alt}
@@ -140,7 +140,7 @@ export default function ProjectsPage() {
                       />
                       <div
                         aria-hidden="true"
-                        className="pointer-events-none absolute inset-x-0 bottom-0 h-[64px] bg-gradient-to-t from-[#0D2235]/90 via-[#0D2235]/30 to-transparent"
+                        className="pointer-events-none absolute inset-x-0 bottom-0 h-[64px] hidden"
                       />
                       <div
                         aria-hidden="true"
@@ -151,26 +151,26 @@ export default function ProjectsPage() {
                     {/* Card Details */}
                     <div className="p-[24px] flex flex-col gap-[12px]">
                       <p className="text-[11px] font-semibold tracking-[0.1em] uppercase m-0 leading-[1.5]">
-                        <span className="text-[#E85D04]">{item.category}</span>
-                        <span aria-hidden="true" className="text-[#8FA3B8]">
+                        <span className="text-[#C2470A]">{item.category}</span>
+                        <span aria-hidden="true" className="text-[#6B7480]">
                           {" · "}
                         </span>
-                        <span className="text-[#8FA3B8]">{item.siteType}</span>
+                        <span className="text-[#6B7480]">{item.siteType}</span>
                       </p>
-                      <h2 className="type-card-title text-white m-0">
+                      <h2 className="type-card-title text-[#14202B] m-0">
                         {item.title}
                       </h2>
-                      <p className="text-[14px] font-normal text-[#C4D0DC] leading-[1.66] m-0">
+                      <p className="text-[14px] font-normal text-[#4B5663] leading-[1.66] m-0">
                         {item.scopeSummary}
                       </p>
                       <ul className="flex flex-col gap-[7px] list-none p-0 pt-[6px] m-0">
                         {item.workflowNotes.map((note) => (
                           <li
                             key={note}
-                            className="flex items-start gap-[8px] text-[13px] text-[#C4D0DC]"
+                            className="flex items-start gap-[8px] text-[13px] text-[#4B5663]"
                           >
                             <Check
-                              className="w-[15px] h-[15px] text-[#E85D04] shrink-0 mt-[3px]"
+                              className="w-[15px] h-[15px] text-[#C2470A] shrink-0 mt-[3px]"
                               aria-hidden="true"
                             />
                             <span>{note}</span>
@@ -181,13 +181,13 @@ export default function ProjectsPage() {
                   </div>
 
                   {/* Deliverables & Action Footer */}
-                  <div className="px-[24px] py-[16px] border-t border-white/12 bg-[#0A1B2A]/90 flex flex-col gap-[12px]">
+                  <div className="px-[24px] py-[16px] border-t border-[#E7E3DC] bg-[#EFEDE8] flex flex-col gap-[12px]">
                     <div className="flex items-center gap-[8px] text-[12px]">
                       <FileText
-                        className="w-[14px] h-[14px] text-[#E85D04] shrink-0"
+                        className="w-[14px] h-[14px] text-[#C2470A] shrink-0"
                         aria-hidden="true"
                       />
-                      <span className="text-white/92 font-medium">{item.deliverableFormat}</span>
+                      <span className="text-[#14202B] font-medium">{item.deliverableFormat}</span>
                     </div>
                     <ButtonLink
                       to={`/contact?service=${item.serviceId}`}

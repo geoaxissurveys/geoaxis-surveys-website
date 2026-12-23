@@ -34,7 +34,7 @@ export default function AboutCompanySection({ showCta = true }: AboutCompanySect
   return (
     <section
       aria-labelledby="about-company-heading"
-      className="py-[76px] sm:py-[92px] lg:py-[110px] bg-[#0A1B2A] border-b border-white/12 overflow-x-clip"
+      className="py-[76px] sm:py-[92px] lg:py-[110px] bg-[#EFEDE8] border-b border-[#E7E3DC] overflow-x-clip"
     >
       <div className="w-full max-w-[1400px] mx-auto px-[20px] sm:px-[28px] md:px-[32px] lg:px-[40px] xl:px-[48px]">
         <div className="grid grid-cols-1 md:grid-cols-12 gap-[48px] md:gap-[36px] lg:gap-[56px] xl:gap-[72px] items-center">
@@ -46,7 +46,7 @@ export default function AboutCompanySection({ showCta = true }: AboutCompanySect
               whileInView={{ opacity: 1, x: 0 }}
               viewport={VIEWPORT_ONCE}
               transition={{ duration: 0.48, delay: 0.04, ease: EASE_SMOOTH }}
-              className="text-[12px] sm:text-[13px] font-semibold tracking-[0.18em] uppercase text-[#E85D04] m-0"
+              className="text-[12px] sm:text-[13px] font-semibold tracking-[0.18em] uppercase text-[#C2470A] m-0"
             >
               ABOUT GEOAXIS SURVEYS
             </motion.p>
@@ -54,7 +54,7 @@ export default function AboutCompanySection({ showCta = true }: AboutCompanySect
             {/* 2. Line-by-Line Main Heading */}
             <h2
               id="about-company-heading"
-              className="type-section-title text-white m-0"
+              className="type-section-title text-[#14202B] m-0"
             >
               <span className="block overflow-hidden">
                 <motion.span
@@ -87,7 +87,7 @@ export default function AboutCompanySection({ showCta = true }: AboutCompanySect
                 whileInView={{ opacity: 1, x: 0 }}
                 viewport={VIEWPORT_ONCE}
                 transition={{ duration: 0.52, delay: 0.28, ease: EASE_SMOOTH }}
-                className="type-lead text-white/95 font-normal m-0"
+                className="type-lead text-[#14202B] font-normal m-0"
               >
                 GeoAxis Surveys is a professional land surveying service provider focused on delivering accurate, reliable and practical surveying solutions for land development, construction and civil engineering projects.
               </motion.p>
@@ -97,7 +97,7 @@ export default function AboutCompanySection({ showCta = true }: AboutCompanySect
                 whileInView={{ opacity: 1, x: 0 }}
                 viewport={VIEWPORT_ONCE}
                 transition={{ duration: 0.52, delay: 0.38, ease: EASE_SMOOTH }}
-                className="type-body text-[#C4D0DC] m-0"
+                className="type-body text-[#4B5663] m-0"
               >
                 With hands-on field experience and modern surveying technology, we provide topographical surveys, total station surveys, contour mapping, boundary surveys, layout and building marking, elevation surveys and as-built surveys.
               </motion.p>
@@ -117,7 +117,7 @@ export default function AboutCompanySection({ showCta = true }: AboutCompanySect
                       whileInView={{ opacity: 1, scale: 1 }}
                       viewport={VIEWPORT_ONCE}
                       transition={{ duration: 0.4, delay: iconDelay, ease: EASE_SMOOTH }}
-                      className="w-[42px] h-[42px] rounded-[10px] bg-[#0D2235] border border-white/12 shadow-[0_6px_18px_rgba(0,0,0,0.3)] flex items-center justify-center text-[#E85D04] shrink-0 mt-[2px]"
+                      className="w-[42px] h-[42px] rounded-[14px] bg-white border border-[#E7E3DC] shadow-[0_1px_2px_rgba(20,32,43,0.04),0_8px_24px_rgba(20,32,43,0.06)] flex items-center justify-center text-[#C2470A] shrink-0 mt-[2px]"
                     >
                       <Icon className="w-[18px] h-[18px]" aria-hidden="true" />
                     </motion.div>
@@ -129,10 +129,10 @@ export default function AboutCompanySection({ showCta = true }: AboutCompanySect
                       transition={{ duration: 0.42, delay: textDelay, ease: EASE_SMOOTH }}
                       className="flex flex-col gap-[2px]"
                     >
-                      <h3 className="font-heading text-[15px] font-semibold tracking-[-0.01em] text-white m-0">
+                      <h3 className="font-heading text-[15px] font-semibold tracking-[-0.01em] text-[#14202B] m-0">
                         {item.title}
                       </h3>
-                      <p className="text-[13.5px] sm:text-[14px] font-normal text-[#C4D0DC] leading-[1.6] m-0">
+                      <p className="text-[13.5px] sm:text-[14px] font-normal text-[#4B5663] leading-[1.6] m-0">
                         {item.description}
                       </p>
                     </motion.div>
@@ -152,7 +152,7 @@ export default function AboutCompanySection({ showCta = true }: AboutCompanySect
               >
                 <Link
                   to="/about"
-                  className="group inline-flex items-center justify-center gap-[10px] w-full sm:w-auto px-[26px] py-[13px] min-h-[48px] rounded-[8px] bg-[#E85D04] text-white text-[13px] font-semibold tracking-[0.08em] uppercase no-underline shadow-[0_8px_24px_rgba(232,93,4,0.28)] hover:bg-[#FF7A1A] hover:-translate-y-[2px] hover:shadow-[0_12px_28px_rgba(232,93,4,0.38)] active:translate-y-0 transition-[background-color,transform,box-shadow] duration-200 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#FF7A1A] whitespace-nowrap"
+                  className="group inline-flex items-center justify-center gap-[10px] w-full sm:w-auto px-[26px] py-[13px] min-h-[48px] rounded-full bg-[#E85D04] text-white text-[13px] font-semibold tracking-[0.08em] uppercase no-underline shadow-[0_8px_24px_rgba(232,93,4,0.28)] hover:bg-[#FF7A1A] hover:-translate-y-[2px] hover:shadow-[0_12px_28px_rgba(232,93,4,0.38)] active:translate-y-0 transition-[background-color,transform,box-shadow] duration-200 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#FF7A1A] whitespace-nowrap"
                 >
                   <span>KNOW MORE ABOUT US</span>
                   <ArrowRight
@@ -173,7 +173,7 @@ export default function AboutCompanySection({ showCta = true }: AboutCompanySect
                 whileInView={{ opacity: 1, x: 0, scale: 1 }}
                 viewport={VIEWPORT_ONCE}
                 transition={{ duration: 0.7, delay: 0.16, ease: EASE_SMOOTH }}
-                className="w-[88%] sm:w-[86%] lg:w-[85%] ml-auto rounded-[14px] overflow-hidden bg-[#0D2235] shadow-[0_22px_52px_rgba(0,0,0,0.52)] border border-white/14"
+                className="w-[88%] sm:w-[86%] lg:w-[85%] ml-auto rounded-[22px] overflow-hidden bg-white shadow-[0_1px_2px_rgba(20,32,43,0.04),0_8px_24px_rgba(20,32,43,0.06)] border border-[#E7E3DC]"
               >
                 <div className="aspect-[4/3] w-full overflow-hidden">
                   <img
@@ -193,7 +193,7 @@ export default function AboutCompanySection({ showCta = true }: AboutCompanySect
                 whileInView={{ opacity: 1, y: 0, scale: 1 }}
                 viewport={VIEWPORT_ONCE}
                 transition={{ duration: 0.65, delay: 0.36, ease: EASE_SMOOTH }}
-                className="relative z-10 w-[60%] sm:w-[54%] -mt-[22%] sm:-mt-[24%] rounded-[14px] overflow-hidden bg-[#0D2235] border-[5px] sm:border-[6px] border-[#0A1B2A] ring-1 ring-white/15 shadow-[0_24px_56px_rgba(0,0,0,0.62)]"
+                className="relative z-10 w-[60%] sm:w-[54%] -mt-[22%] sm:-mt-[24%] rounded-[22px] overflow-hidden bg-white border-[5px] sm:border-[6px] border-white ring-1 ring-[#E7E3DC] shadow-[0_1px_2px_rgba(20,32,43,0.04),0_8px_24px_rgba(20,32,43,0.06)]"
               >
                 <div className="aspect-[4/3] w-full overflow-hidden">
                   <img

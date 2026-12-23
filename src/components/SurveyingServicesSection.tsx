@@ -132,7 +132,7 @@ export default function SurveyingServicesSection() {
     <section
       id="services"
       aria-labelledby="our-surveying-services-heading"
-      className="py-[76px] sm:py-[92px] lg:py-[110px] bg-[#061522] border-b border-white/12 overflow-x-clip"
+      className="py-[76px] sm:py-[92px] lg:py-[110px] bg-[#F6F5F2] border-b border-[#E7E3DC] overflow-x-clip"
     >
       <div className="w-full max-w-[1400px] mx-auto px-[20px] sm:px-[28px] md:px-[32px] lg:px-[40px] xl:px-[48px]">
         {/* Section Heading */}
@@ -143,16 +143,16 @@ export default function SurveyingServicesSection() {
           transition={{ duration: 0.52, ease: EASE_SMOOTH }}
           className="text-center max-w-[780px] mx-auto mb-[54px] flex flex-col items-center gap-[10px]"
         >
-          <p className="text-[12px] sm:text-[13px] font-semibold tracking-[0.18em] uppercase text-[#E85D04] m-0">
+          <p className="text-[12px] sm:text-[13px] font-semibold tracking-[0.18em] uppercase text-[#C2470A] m-0">
             WHAT WE DO
           </p>
           <h2
             id="our-surveying-services-heading"
-            className="type-section-title text-white m-0"
+            className="type-section-title text-[#14202B] m-0"
           >
             OUR SURVEYING SERVICES
           </h2>
-          <p className="type-lead text-[#C4D0DC] mt-[4px] mb-0">
+          <p className="type-lead text-[#4B5663] mt-[4px] mb-0">
             Comprehensive land surveying and engineering solutions delivered with precision, modern technology and professional expertise.
           </p>
         </motion.div>
@@ -162,31 +162,31 @@ export default function SurveyingServicesSection() {
           {CORE_SERVICES_CATALOG.map((service, index) => {
             const Icon = SERVICE_ICON_MAP[service.iconKey];
             const image = SERVICE_IMAGE_MAP[service.iconKey];
-            const cardDelay = (index % 4) * 0.07;
+            const cardDelay = (index % 4) * 0.09;
 
             return (
               <motion.article
                 key={service.id}
-                initial={prefersReducedMotion ? false : { opacity: 0, y: 20 }}
+                initial={prefersReducedMotion ? false : { opacity: 0, y: 36 }}
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={VIEWPORT_ONCE}
-                transition={{ duration: 0.5, delay: cardDelay, ease: EASE_SMOOTH }}
-                className="group h-full bg-[#0D2235] rounded-[14px] border border-white/12 border-t-[3px] border-t-[#E85D04] shadow-[0_12px_30px_rgba(0,0,0,0.34)] flex flex-col overflow-hidden transition-[transform,box-shadow,border-color] duration-300 ease-out hover:-translate-y-[5px] hover:border-[#E85D04]/60 hover:border-t-[#FF7A1A] hover:shadow-[0_20px_44px_rgba(0,0,0,0.5),0_0_22px_rgba(232,93,4,0.14)]"
+                transition={{ duration: 0.75, delay: cardDelay, ease: EASE_SMOOTH }}
+                className="group h-full bg-white rounded-[24px] border border-[#E7E3DC] shadow-[0_1px_2px_rgba(20,32,43,0.04),0_8px_24px_rgba(20,32,43,0.06)] flex flex-col overflow-hidden transition-[transform,box-shadow,border-color] duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] hover:-translate-y-[6px] hover:border-[#DDD6CB] hover:shadow-[0_2px_6px_rgba(20,32,43,0.05),0_24px_52px_rgba(20,32,43,0.13)]"
               >
                 {/* Top Photograph + Overlapping Circular Orange Icon Badge */}
                 <div className="relative">
-                  <div className="aspect-[4/3] w-full overflow-hidden bg-[#0A1B2A]">
+                  <div className="aspect-[4/3] w-full overflow-hidden bg-[#EFEDE8]">
                     <img
                       src={image.src}
                       alt={image.alt}
                       loading="lazy"
                       decoding="async"
                       referrerPolicy="no-referrer"
-                      className="w-full h-full object-cover transition-transform duration-500 ease-out group-hover:scale-[1.06] will-change-transform"
+                      className="w-full h-full object-cover transition-transform duration-[900ms] ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-[1.08] will-change-transform"
                     />
                     <div
                       aria-hidden="true"
-                      className="pointer-events-none absolute inset-x-0 bottom-0 h-[44px] bg-gradient-to-t from-[#0D2235]/85 to-transparent"
+                      className="pointer-events-none absolute inset-x-0 bottom-0 h-[44px] hidden"
                     />
                   </div>
 
@@ -196,7 +196,7 @@ export default function SurveyingServicesSection() {
                     whileInView={{ opacity: 1, scale: 1 }}
                     viewport={VIEWPORT_ONCE}
                     transition={{ duration: 0.4, delay: cardDelay + 0.08, ease: EASE_SMOOTH }}
-                    className="absolute -bottom-[22px] right-[16px] z-10 w-[44px] h-[44px] rounded-[var(--radius-full)] bg-[#E85D04] text-white border-[3px] border-[#0D2235] shadow-[0_8px_20px_rgba(0,0,0,0.45)] flex items-center justify-center transition-[transform,background-color] duration-200 group-hover:scale-110 group-hover:bg-[#FF7A1A]"
+                    className="absolute -bottom-[22px] right-[16px] z-10 w-[44px] h-[44px] rounded-[var(--radius-full)] bg-[#E85D04] text-white border-[3px] border-white shadow-[0_1px_2px_rgba(20,32,43,0.04),0_8px_24px_rgba(20,32,43,0.06)] flex items-center justify-center transition-[transform,background-color] duration-200 group-hover:scale-110 group-hover:bg-[#FF7A1A]"
                     aria-hidden="true"
                   >
                     <Icon className="w-[18px] h-[18px]" />
@@ -204,21 +204,21 @@ export default function SurveyingServicesSection() {
                 </div>
 
                 {/* Card Body */}
-                <div className="px-[20px] pt-[28px] pb-[20px] grow flex flex-col justify-between gap-[16px]">
+                <div className="px-[22px] pt-[30px] pb-[22px] grow flex flex-col justify-between gap-[16px]">
                   <div className="flex flex-col gap-[8px]">
-                    <h3 className="font-heading text-[18px] font-semibold tracking-[-0.015em] text-white leading-[1.3] m-0">
+                    <h3 className="font-heading text-[18px] font-semibold tracking-[-0.015em] text-[#14202B] leading-[1.3] m-0">
                       {service.name}
                     </h3>
-                    <p className="text-[13.5px] font-normal text-[#C4D0DC] leading-[1.64] m-0">
+                    <p className="text-[13.5px] font-normal text-[#4B5663] leading-[1.64] m-0">
                       {service.description}
                     </p>
                   </div>
 
-                  <div className="pt-[12px] border-t border-white/12">
+                  <div className="pt-[12px] border-t border-[#E7E3DC]">
                     <button
                       type="button"
                       onClick={() => setActiveService(service)}
-                      className="group/link inline-flex items-center gap-[6px] min-h-[34px] text-[13px] font-semibold text-[#E85D04] hover:text-[#FF7A1A] transition-colors duration-200 cursor-pointer bg-transparent border-0 p-0 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#FF7A1A] rounded-[6px]"
+                      className="group/link inline-flex items-center gap-[6px] min-h-[34px] text-[13px] font-semibold text-[#C2470A] hover:text-[#9A3A08] transition-colors duration-200 cursor-pointer bg-transparent border-0 p-0 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#FF7A1A] rounded-[6px]"
                     >
                       <span>Learn More</span>
                       <ArrowRight
@@ -231,6 +231,33 @@ export default function SurveyingServicesSection() {
               </motion.article>
             );
           })}
+
+          {/* Closing CTA card keeps the grid even */}
+          <motion.div
+            initial={prefersReducedMotion ? false : { opacity: 0, y: 36 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={VIEWPORT_ONCE}
+            transition={{ duration: 0.75, delay: 0.1, ease: EASE_SMOOTH }}
+            className="group h-full min-h-[260px] rounded-[24px] bg-[#14202B] text-white p-[26px] flex flex-col justify-between gap-[20px] overflow-hidden relative"
+          >
+            <div aria-hidden="true" className="pointer-events-none absolute -right-[60px] -top-[60px] w-[200px] h-[200px] rounded-full bg-[#E85D04]/25 blur-[60px] transition-transform duration-700 group-hover:scale-125" />
+            <div className="relative flex flex-col gap-[10px]">
+              <p className="text-[11.5px] font-semibold tracking-[0.12em] uppercase text-[#F4A261] m-0">Not sure which survey?</p>
+              <h3 className="font-heading text-[22px] font-semibold tracking-[-0.02em] leading-[1.2] text-white m-0">
+                Tell us about your site and we'll recommend the right scope.
+              </h3>
+            </div>
+            <div className="relative flex flex-wrap gap-[10px]">
+              <ButtonLink to="/contact" variant="primary" size="sm">
+                <span>Get a Quote</span>
+                <ArrowRight className="w-[14px] h-[14px]" aria-hidden="true" />
+              </ButtonLink>
+              <ButtonLink href={buildWhatsAppUrl()} external variant="whatsapp" size="sm">
+                <MessageCircle className="w-[14px] h-[14px]" aria-hidden="true" />
+                <span>WhatsApp</span>
+              </ButtonLink>
+            </div>
+          </motion.div>
         </div>
       </div>
 
@@ -244,7 +271,7 @@ export default function SurveyingServicesSection() {
             exit={prefersReducedMotion ? undefined : { opacity: 0 }}
             transition={{ duration: 0.2 }}
             onClick={() => setActiveService(null)}
-            className="fixed inset-0 z-50 bg-[#040E17]/82 backdrop-blur-[4px] flex items-center justify-center p-[16px] sm:p-[24px]"
+            className="fixed inset-0 z-50 bg-[#14202B]/40 backdrop-blur-[4px] flex items-center justify-center p-[16px] sm:p-[24px]"
           >
             <motion.div
               role="dialog"
@@ -255,10 +282,10 @@ export default function SurveyingServicesSection() {
               exit={prefersReducedMotion ? undefined : { opacity: 0, scale: 0.96, y: 10 }}
               transition={{ duration: 0.25, ease: EASE_SMOOTH }}
               onClick={(e) => e.stopPropagation()}
-              className="w-full max-w-[680px] max-h-[90vh] overflow-y-auto bg-[#0D2235] rounded-[14px] border border-white/15 shadow-[0_28px_72px_rgba(0,0,0,0.68)]"
+              className="w-full max-w-[680px] max-h-[90vh] overflow-y-auto bg-white rounded-[22px] border border-[#E7E3DC] shadow-[0_1px_2px_rgba(20,32,43,0.04),0_8px_24px_rgba(20,32,43,0.06)]"
             >
               {/* Modal Top Image */}
-              <div className="relative aspect-[16/9] w-full overflow-hidden bg-[#061522]">
+              <div className="relative aspect-[16/9] w-full overflow-hidden bg-[#F6F5F2]">
                 <img
                   src={SERVICE_IMAGE_MAP[activeService.iconKey].src}
                   alt={SERVICE_IMAGE_MAP[activeService.iconKey].alt}
@@ -267,13 +294,13 @@ export default function SurveyingServicesSection() {
                 />
                 <div
                   aria-hidden="true"
-                  className="pointer-events-none absolute inset-x-0 bottom-0 h-[72px] bg-gradient-to-t from-[#0D2235] to-transparent"
+                  className="pointer-events-none absolute inset-x-0 bottom-0 h-[72px] hidden"
                 />
                 <button
                   type="button"
                   onClick={() => setActiveService(null)}
                   aria-label="Close service details"
-                  className="absolute top-[14px] right-[14px] w-[40px] h-[40px] rounded-[var(--radius-full)] bg-[#061522]/85 text-white border border-white/25 flex items-center justify-center hover:bg-[#E85D04] hover:border-[#FF7A1A] transition-colors duration-200 cursor-pointer"
+                  className="absolute top-[14px] right-[14px] w-[40px] h-[40px] rounded-[var(--radius-full)] bg-[#F6F5F2] text-[#14202B] border border-[#D9D3C9] flex items-center justify-center hover:bg-[#E85D04] hover:border-[#FF7A1A] transition-colors duration-200 cursor-pointer"
                 >
                   <X className="w-[18px] h-[18px]" aria-hidden="true" />
                 </button>
@@ -282,33 +309,33 @@ export default function SurveyingServicesSection() {
               {/* Modal Body */}
               <div className="p-[24px] sm:p-[32px] flex flex-col gap-[20px]">
                 <div>
-                  <p className="text-[12px] font-semibold tracking-[0.14em] uppercase text-[#E85D04] m-0">
+                  <p className="text-[12px] font-semibold tracking-[0.14em] uppercase text-[#C2470A] m-0">
                     GEOAXIS SURVEYS · SERVICE {activeService.code}
                   </p>
                   <h3
                     id="service-modal-title"
-                    className="type-subsection-title font-bold text-white mt-[6px] mb-0"
+                    className="type-subsection-title font-bold text-[#14202B] mt-[6px] mb-0"
                   >
                     {activeService.name}
                   </h3>
-                  <p className="type-body text-[#C4D0DC] mt-[10px] mb-0">
+                  <p className="type-body text-[#4B5663] mt-[10px] mb-0">
                     {activeService.overview}
                   </p>
                 </div>
 
-                <div className="grid grid-cols-1 sm:grid-cols-2 gap-[20px] pt-[16px] border-t border-white/12">
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-[20px] pt-[16px] border-t border-[#E7E3DC]">
                   <div>
-                    <h4 className="font-sans text-[13px] font-semibold text-white mb-[10px] mt-0">
+                    <h4 className="font-sans text-[13px] font-semibold text-[#14202B] mb-[10px] mt-0">
                       Typical Survey Scope
                     </h4>
                     <ul className="flex flex-col gap-[8px] list-none p-0 m-0">
                       {activeService.scopeHighlights.map((point) => (
                         <li
                           key={point}
-                          className="flex items-start gap-[8px] text-[13px] text-[#C4D0DC] leading-[1.58]"
+                          className="flex items-start gap-[8px] text-[13px] text-[#4B5663] leading-[1.58]"
                         >
                           <Check
-                            className="w-[15px] h-[15px] text-[#E85D04] shrink-0 mt-[3px]"
+                            className="w-[15px] h-[15px] text-[#C2470A] shrink-0 mt-[3px]"
                             aria-hidden="true"
                           />
                           <span>{point}</span>
@@ -318,17 +345,17 @@ export default function SurveyingServicesSection() {
                   </div>
 
                   <div>
-                    <h4 className="font-sans text-[13px] font-semibold text-white mb-[10px] mt-0">
+                    <h4 className="font-sans text-[13px] font-semibold text-[#14202B] mb-[10px] mt-0">
                       Standard Deliverables
                     </h4>
                     <ul className="flex flex-col gap-[8px] list-none p-0 m-0">
                       {activeService.deliverables.map((item) => (
                         <li
                           key={item}
-                          className="flex items-start gap-[8px] text-[13px] text-[#C4D0DC] leading-[1.58]"
+                          className="flex items-start gap-[8px] text-[13px] text-[#4B5663] leading-[1.58]"
                         >
                           <Check
-                            className="w-[15px] h-[15px] text-[#FF7A1A] shrink-0 mt-[3px]"
+                            className="w-[15px] h-[15px] text-[#D9530A] shrink-0 mt-[3px]"
                             aria-hidden="true"
                           />
                           <span>{item}</span>
@@ -338,7 +365,7 @@ export default function SurveyingServicesSection() {
                   </div>
                 </div>
 
-                <div className="pt-[16px] border-t border-white/12 flex flex-col sm:flex-row items-stretch sm:items-center gap-[12px]">
+                <div className="pt-[16px] border-t border-[#E7E3DC] flex flex-col sm:flex-row items-stretch sm:items-center gap-[12px]">
                   <ButtonLink
                     to={`/contact?service=${activeService.id}`}
                     variant="primary"

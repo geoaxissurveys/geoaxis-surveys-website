@@ -1,6 +1,6 @@
 import React from "react";
 import { Link } from "react-router-dom";
-import { motion, useReducedMotion } from "framer-motion";
+import { animate, motion, useInView, useReducedMotion, useScroll, useTransform } from "framer-motion";
 
 export const EASE_SMOOTH: [number, number, number, number] = [0.16, 1, 0.3, 1];
 export const VIEWPORT_ONCE = { once: true, amount: "some" as const };
@@ -10,17 +10,17 @@ type ButtonSize = "sm" | "md" | "lg";
 
 const VARIANT_CLASSES: Record<ButtonVariant, string> = {
   primary:
-    "bg-[#E85D04] text-white border border-[#E85D04] hover:bg-[#FF7A1A] hover:border-[#FF7A1A] hover:-translate-y-[2px] hover:shadow-[0_10px_28px_rgba(232,93,4,0.32)] active:translate-y-0 shadow-[0_4px_16px_rgba(0,0,0,0.28)]",
+    "bg-[#E85D04] text-white border border-[#E85D04] hover:bg-[#D9530A] hover:border-[#D9530A] hover:-translate-y-[2px] hover:shadow-[0_12px_28px_rgba(232,93,4,0.30)] active:translate-y-0 shadow-[0_4px_14px_rgba(232,93,4,0.22)]",
   navy:
-    "bg-[#102B42] text-white border border-white/15 hover:bg-[#153754] hover:border-[#E85D04]/65 hover:-translate-y-[2px] hover:shadow-[0_12px_28px_rgba(0,0,0,0.4)] active:translate-y-0 shadow-[0_4px_16px_rgba(0,0,0,0.28)]",
+    "bg-[#14202B] text-white border border-[#14202B] hover:bg-[#22303D] hover:-translate-y-[2px] hover:shadow-[0_12px_28px_rgba(20,32,43,0.22)] active:translate-y-0 shadow-[0_4px_14px_rgba(20,32,43,0.14)]",
   outline:
-    "bg-[#0D2235]/80 text-white border border-white/18 hover:border-[#E85D04] hover:bg-[#102B42] hover:-translate-y-[1px] active:translate-y-0",
+    "bg-white text-[#14202B] border border-[#DDD8CF] hover:border-[#14202B] hover:-translate-y-[1px] active:translate-y-0 shadow-[0_1px_2px_rgba(20,32,43,0.05)]",
   "outline-accent":
-    "bg-[#0D2235]/70 text-white border border-[#E85D04] hover:bg-[#E85D04] hover:border-[#FF7A1A] hover:-translate-y-[2px] hover:shadow-[0_10px_26px_rgba(232,93,4,0.28)] active:translate-y-0",
+    "bg-white text-[#14202B] border border-[#E85D04]/60 hover:bg-[#E85D04] hover:text-white hover:border-[#E85D04] hover:-translate-y-[2px] hover:shadow-[0_10px_26px_rgba(232,93,4,0.24)] active:translate-y-0",
   whatsapp:
-    "bg-[#25D366] text-[#061522] border border-[#25D366] hover:brightness-105 hover:-translate-y-[2px] hover:shadow-[0_10px_26px_rgba(37,211,102,0.26)] active:translate-y-0 shadow-[0_4px_16px_rgba(0,0,0,0.28)]",
+    "bg-[#25D366] text-[#0B2A17] border border-[#25D366] hover:brightness-105 hover:-translate-y-[2px] hover:shadow-[0_10px_26px_rgba(37,211,102,0.26)] active:translate-y-0 shadow-[0_4px_14px_rgba(37,211,102,0.18)]",
   "ghost-light":
-    "bg-white/6 backdrop-blur-[4px] text-white border border-white/40 hover:bg-white/14 hover:border-white hover:-translate-y-[2px] active:translate-y-0",
+    "bg-white/80 backdrop-blur-[6px] text-[#14202B] border border-[#DDD8CF] hover:bg-white hover:border-[#14202B] hover:-translate-y-[2px] active:translate-y-0",
 };
 
 const SIZE_CLASSES: Record<ButtonSize, string> = {
@@ -30,7 +30,7 @@ const SIZE_CLASSES: Record<ButtonSize, string> = {
 };
 
 const BASE_BTN =
-  "group inline-flex items-center justify-center gap-[8px] rounded-[8px] font-semibold whitespace-nowrap shrink-0 cursor-pointer no-underline transition-[color,background-color,border-color,transform,box-shadow,filter] duration-200 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#FF7A1A] disabled:opacity-50 disabled:cursor-not-allowed disabled:pointer-events-none";
+  "group inline-flex items-center justify-center gap-[8px] rounded-full font-semibold whitespace-nowrap shrink-0 cursor-pointer no-underline transition-[color,background-color,border-color,transform,box-shadow,filter] duration-200 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#FF7A1A] disabled:opacity-50 disabled:cursor-not-allowed disabled:pointer-events-none";
 
 interface ButtonProps extends React.ButtonHTMLAttributes<HTMLButtonElement> {
   variant?: ButtonVariant;
@@ -119,14 +119,15 @@ export function SectionHeading({
 
   return (
     <div className={alignClasses}>
-      <p className="text-[12px] sm:text-[13px] font-semibold tracking-[0.16em] uppercase text-[#E85D04] mb-[10px] mt-0">
+      <p className={`inline-flex items-center gap-[8px] text-[12px] font-semibold tracking-[0.14em] uppercase text-[#6B7480] mb-[12px] mt-0 ${align === "center" ? "justify-center" : ""}`}>
+        <span aria-hidden="true" className="w-[6px] h-[6px] rounded-full bg-[#E85D04]" />
         {eyebrow}
       </p>
-      <h2 id={headingId} className="type-section-title text-white m-0">
+      <h2 id={headingId} className="type-section-title text-[#14202B] m-0">
         {title}
       </h2>
       {description && (
-        <p className="mt-[14px] mb-0 type-lead text-[#C4D0DC]">
+        <p className="mt-[14px] mb-0 type-lead text-[#4B5663]">
           {description}
         </p>
       )}
@@ -144,7 +145,7 @@ interface MotionRevealProps {
 export function MotionReveal({
   children,
   delay = 0,
-  y = 18,
+  y = 28,
   className = "",
 }: MotionRevealProps) {
   const prefersReducedMotion = useReducedMotion();
@@ -158,11 +159,156 @@ export function MotionReveal({
       initial={{ opacity: 0, y }}
       whileInView={{ opacity: 1, y: 0 }}
       viewport={VIEWPORT_ONCE}
-      transition={{ duration: 0.52, delay, ease: EASE_SMOOTH }}
+      transition={{ duration: 0.75, delay, ease: EASE_SMOOTH }}
       className={className}
     >
       {children}
     </motion.div>
+  );
+}
+
+/* ---------- Portfolio motion helpers ---------- */
+
+export const staggerParent = {
+  hidden: {},
+  show: { transition: { staggerChildren: 0.08, delayChildren: 0.05 } },
+};
+
+export const staggerChild = {
+  hidden: { opacity: 0, y: 28 },
+  show: { opacity: 1, y: 0, transition: { duration: 0.7, ease: EASE_SMOOTH } },
+};
+
+/** Grid wrapper whose direct <motion.*> children (using `staggerChild`) enter one after another. */
+export function StaggerGroup({
+  children,
+  className = "",
+  as = "div",
+}: {
+  children: React.ReactNode;
+  className?: string;
+  as?: "div" | "ul";
+}) {
+  const reduce = useReducedMotion();
+  const Comp = as === "ul" ? motion.ul : motion.div;
+  return (
+    <Comp
+      className={className}
+      variants={staggerParent}
+      initial={reduce ? false : "hidden"}
+      whileInView="show"
+      viewport={{ once: true, amount: 0.12 }}
+    >
+      {children}
+    </Comp>
+  );
+}
+
+/** Large headline revealed word by word through a mask. */
+export function RevealWords({
+  text,
+  className = "",
+  delay = 0,
+  inView = false,
+  accentWords = [],
+}: {
+  text: string;
+  className?: string;
+  delay?: number;
+  inView?: boolean;
+  accentWords?: string[];
+}) {
+  const reduce = useReducedMotion();
+  const words = text.split(" ");
+  return (
+    <span className={className} aria-label={text}>
+      {words.map((w, i) => {
+        const anim = { y: "0%", opacity: 1 };
+        return (
+          <span key={`${w}-${i}`} aria-hidden="true" className="inline-block overflow-hidden align-bottom pb-[0.08em] -mb-[0.08em]">
+            <motion.span
+              className={`inline-block ${accentWords.includes(w) ? "text-[#E85D04]" : ""}`}
+              initial={reduce ? false : { y: "105%", opacity: 0 }}
+              {...(inView
+                ? { whileInView: anim, viewport: { once: true, amount: 0.6 } }
+                : { animate: anim })}
+              transition={{ duration: 0.8, delay: delay + i * 0.06, ease: EASE_SMOOTH }}
+            >
+              {w}
+            </motion.span>
+            {i < words.length - 1 ? "\u00A0" : ""}
+          </span>
+        );
+      })}
+    </span>
+  );
+}
+
+/** Number that counts up when scrolled into view. */
+export function CountUp({ to, suffix = "", duration = 1.4 }: { to: number; suffix?: string; duration?: number }) {
+  const reduce = useReducedMotion();
+  const ref = React.useRef<HTMLSpanElement>(null);
+  const inView = useInView(ref, { once: true, amount: 0.6 });
+  const [val, setVal] = React.useState(reduce ? to : 0);
+
+  React.useEffect(() => {
+    if (!inView || reduce) {
+      if (reduce) setVal(to);
+      return;
+    }
+    const controls = animate(0, to, {
+      duration,
+      ease: EASE_SMOOTH,
+      onUpdate: (v) => setVal(Math.round(v)),
+    });
+    return () => controls.stop();
+  }, [inView, reduce, to, duration]);
+
+  return (
+    <span ref={ref} className="tabular-nums">
+      {val}
+      {suffix}
+    </span>
+  );
+}
+
+/** Image that drifts slightly slower than the page (subtle parallax). */
+export function ParallaxImage({
+  src,
+  alt,
+  className = "",
+  imgClassName = "",
+  strength = 60,
+  eager = false,
+}: {
+  src: string;
+  alt: string;
+  className?: string;
+  imgClassName?: string;
+  strength?: number;
+  eager?: boolean;
+}) {
+  const reduce = useReducedMotion();
+  const ref = React.useRef<HTMLDivElement>(null);
+  const { scrollYProgress } = useScroll({ target: ref, offset: ["start end", "end start"] });
+  const y = useTransform(scrollYProgress, [0, 1], [-strength / 2, strength / 2]);
+
+  return (
+    <div ref={ref} className={`relative overflow-hidden ${className}`}>
+      <motion.img
+        src={src}
+        alt={alt}
+        referrerPolicy="no-referrer"
+        loading={eager ? "eager" : "lazy"}
+        decoding="async"
+        style={
+          reduce
+            ? { top: 0, bottom: 0 }
+            : { y, top: -strength / 2 - 4, bottom: -strength / 2 - 4, height: `calc(100% + ${strength + 8}px)` }
+        }
+        className={`absolute left-0 right-0 w-full h-full object-cover will-change-transform ${imgClassName}`}
+      />
+    </div>
   );
 }
 
@@ -175,6 +321,7 @@ interface CinematicPageHeroProps {
   children?: React.ReactNode;
 }
 
+/** Inner-page hero: light canvas, word-by-word title, and a large rounded photo card with parallax. */
 export function CinematicPageHero({
   eyebrow,
   title,
@@ -186,70 +333,59 @@ export function CinematicPageHero({
   const prefersReducedMotion = Boolean(useReducedMotion());
 
   return (
-    <section className="relative overflow-hidden bg-[#061522] border-b border-white/12 pt-[56px] pb-[64px] sm:pt-[72px] sm:pb-[84px] lg:pt-[84px] lg:pb-[96px]">
-      {/* Cinematic Photographic Backdrop */}
-      <div aria-hidden="true" className="pointer-events-none absolute inset-0 overflow-hidden">
-        <motion.div
-          initial={prefersReducedMotion ? false : { opacity: 0, scale: 1.03 }}
-          animate={prefersReducedMotion ? { opacity: 1 } : { opacity: 1, scale: 1.08 }}
-          transition={{
-            opacity: { duration: 0.85, ease: EASE_SMOOTH },
-            scale: { duration: 20, ease: "easeOut" },
-          }}
-          className="w-full h-full will-change-transform"
-        >
-          <img
-            src={backgroundImage}
-            alt={backgroundAlt}
-            referrerPolicy="no-referrer"
-            className="w-full h-full object-cover object-center opacity-40"
-          />
-        </motion.div>
-
-        <div className="absolute inset-0 bg-gradient-to-r from-[#061522]/96 via-[#061522]/82 to-[#0A1B2A]/55" />
-        <div className="absolute inset-0 bg-gradient-to-b from-[#061522]/60 via-transparent to-[#061522]" />
-      </div>
-
-      {/* Content */}
+    <section className="relative overflow-hidden bg-[#F6F5F2] pt-[40px] pb-[56px] sm:pt-[56px] sm:pb-[72px] lg:pt-[72px] lg:pb-[88px]">
       <div className="relative z-10 w-full max-w-[1400px] mx-auto px-[20px] sm:px-[28px] md:px-[32px] lg:px-[40px] xl:px-[48px]">
-        <div className="max-w-[860px] flex flex-col gap-[14px]">
-          <motion.p
-            initial={prefersReducedMotion ? false : { opacity: 0, y: 12 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.48, ease: EASE_SMOOTH }}
-            className="text-[12px] sm:text-[13px] font-semibold tracking-[0.18em] uppercase text-[#E85D04] m-0"
-          >
-            {eyebrow}
-          </motion.p>
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-[32px] lg:gap-[48px] items-end">
+          <div className="lg:col-span-7 flex flex-col gap-[16px] min-w-0">
+            <motion.p
+              initial={prefersReducedMotion ? false : { opacity: 0, y: 12 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.5, ease: EASE_SMOOTH }}
+              className="inline-flex w-fit items-center gap-[8px] rounded-full bg-white border border-[#E7E3DC] px-[12px] py-[6px] text-[11.5px] font-semibold tracking-[0.14em] uppercase text-[#4B5663] m-0 shadow-[0_1px_2px_rgba(20,32,43,0.04)]"
+            >
+              <span aria-hidden="true" className="w-[6px] h-[6px] rounded-full bg-[#E85D04]" />
+              {eyebrow}
+            </motion.p>
 
-          <motion.h1
-            initial={prefersReducedMotion ? false : { opacity: 0, y: 18 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.62, delay: 0.08, ease: EASE_SMOOTH }}
-            className="type-page-title text-white m-0"
-          >
-            {title}
-          </motion.h1>
+            <h1 className="type-page-title text-[#14202B] m-0">
+              <RevealWords text={title} delay={0.08} />
+            </h1>
 
-          <motion.p
-            initial={prefersReducedMotion ? false : { opacity: 0, y: 14 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.54, delay: 0.18, ease: EASE_SMOOTH }}
-            className="type-lead text-[#C4D0DC] max-w-[700px] m-0"
-          >
-            {description}
-          </motion.p>
-        </div>
+            <motion.p
+              initial={prefersReducedMotion ? false : { opacity: 0, y: 14 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.6, delay: 0.35, ease: EASE_SMOOTH }}
+              className="type-lead text-[#4B5663] max-w-[640px] m-0"
+            >
+              {description}
+            </motion.p>
 
-        {children && (
+            {children && (
+              <motion.div
+                initial={prefersReducedMotion ? false : { opacity: 0, y: 12 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ duration: 0.5, delay: 0.45, ease: EASE_SMOOTH }}
+              >
+                {children}
+              </motion.div>
+            )}
+          </div>
+
           <motion.div
-            initial={prefersReducedMotion ? false : { opacity: 0, y: 12 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.5, delay: 0.28, ease: EASE_SMOOTH }}
+            initial={prefersReducedMotion ? false : { opacity: 0, y: 30, scale: 0.97 }}
+            animate={{ opacity: 1, y: 0, scale: 1 }}
+            transition={{ duration: 0.9, delay: 0.15, ease: EASE_SMOOTH }}
+            className="lg:col-span-5 min-w-0"
           >
-            {children}
+            <ParallaxImage
+              src={backgroundImage}
+              alt={backgroundAlt}
+              eager
+              strength={50}
+              className="hk-card !rounded-[28px] aspect-[16/10] lg:aspect-[4/3] w-full"
+            />
           </motion.div>
-        )}
+        </div>
       </div>
     </section>
   );

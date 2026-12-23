@@ -4,15 +4,15 @@ import type { SchematicType } from "../data/siteData";
 export function LeicaTotalStationIllustration() {
   return (
     <figure
-      className="w-full bg-[#0D2235] rounded-[14px] border border-white/12 overflow-hidden shadow-[0_14px_34px_rgba(0,0,0,0.38)] m-0"
+      className="w-full bg-white rounded-[22px] border border-[#E7E3DC] overflow-hidden shadow-[0_1px_2px_rgba(20,32,43,0.04),0_8px_24px_rgba(20,32,43,0.06)] m-0"
       aria-label="Technical schematic illustration of Leica TS03 R500 total station surveying setup"
     >
-      <div className="px-[20px] py-[14px] bg-[#0A1B2A] border-b border-white/12 flex items-center justify-between text-[13px]">
-        <span className="font-semibold text-white">Leica TS03 R500 — Field Setup Diagram</span>
-        <span className="text-[#8FA3B8]">Optical &amp; EDM Axis</span>
+      <div className="px-[20px] py-[14px] bg-[#EFEDE8] border-b border-[#E7E3DC] flex items-center justify-between text-[13px]">
+        <span className="font-semibold text-[#14202B]">Leica TS03 R500 — Field Setup Diagram</span>
+        <span className="text-[#6B7480]">Optical &amp; EDM Axis</span>
       </div>
 
-      <div className="p-[24px] survey-grid-navy flex items-center justify-center bg-[#061522]/70">
+      <div className="p-[24px] survey-grid-navy flex items-center justify-center bg-[#F6F5F2]">
         <svg
           viewBox="0 0 560 320"
           className="w-full max-w-[520px] h-auto"
@@ -90,7 +90,7 @@ export function LeicaTotalStationIllustration() {
         </svg>
       </div>
 
-      <figcaption className="px-[20px] py-[12px] bg-[#0A1B2A] border-t border-white/12 text-[13px] text-[#8FA3B8]">
+      <figcaption className="px-[20px] py-[12px] bg-[#EFEDE8] border-t border-[#E7E3DC] text-[13px] text-[#6B7480]">
         Schematic diagram illustrating station setup, EDM sight vector, and coordinate capture workflow.
       </figcaption>
     </figure>
@@ -99,7 +99,7 @@ export function LeicaTotalStationIllustration() {
 
 export function ProjectBlueprintSchematic({ type, title }: { type: SchematicType; title: string }) {
   return (
-    <div className="w-full aspect-[16/10] bg-[#0A1B2A] border-b border-white/12 p-[16px] flex items-center justify-center survey-grid-navy">
+    <div className="w-full aspect-[16/10] bg-[#EFEDE8] border-b border-[#E7E3DC] p-[16px] flex items-center justify-center survey-grid-navy">
       <svg
         viewBox="0 0 360 200"
         className="w-full h-full"

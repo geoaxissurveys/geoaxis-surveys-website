@@ -70,11 +70,11 @@ function PlatformIcon({
 
 const HOVER_BRAND_CLASSES: Record<SocialPlatformId, string> = {
   instagram:
-    "hover:bg-gradient-to-tr hover:from-[#F58529] hover:via-[#DD2A7B] hover:to-[#8134AF] hover:border-transparent hover:text-white hover:shadow-[0_8px_22px_rgba(221,42,123,0.38)]",
+    "hover:bg-gradient-to-tr hover:from-[#F58529] hover:via-[#DD2A7B] hover:to-[#8134AF] hover:border-transparent hover:text-white hover:shadow-[0_2px_6px_rgba(20,32,43,0.05),0_22px_48px_rgba(20,32,43,0.12)]",
   facebook:
-    "hover:bg-[#1877F2] hover:border-[#1877F2] hover:text-white hover:shadow-[0_8px_22px_rgba(24,119,242,0.38)]",
+    "hover:bg-[#1877F2] hover:border-[#1877F2] hover:text-white hover:shadow-[0_2px_6px_rgba(20,32,43,0.05),0_22px_48px_rgba(20,32,43,0.12)]",
   linkedin:
-    "hover:bg-[#0A66C2] hover:border-[#0A66C2] hover:text-white hover:shadow-[0_8px_22px_rgba(10,102,194,0.38)]",
+    "hover:bg-[#0A66C2] hover:border-[#0A66C2] hover:text-white hover:shadow-[0_2px_6px_rgba(20,32,43,0.05),0_22px_48px_rgba(20,32,43,0.12)]",
 };
 
 export default function SocialLinks({
@@ -91,7 +91,7 @@ export default function SocialLinks({
             target="_blank"
             rel="noopener noreferrer"
             aria-label={item.ariaLabel}
-            className={`group inline-flex items-center gap-[9px] px-[14px] py-[10px] rounded-[10px] bg-[#061522] border border-white/14 text-[#C4D0DC] text-[13.5px] font-medium no-underline transition-all duration-250 ease-out hover:scale-[1.04] hover:-translate-y-[1px] motion-reduce:hover:scale-100 motion-reduce:hover:translate-y-0 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#FF7A1A] ${HOVER_BRAND_CLASSES[item.id]}`}
+            className={`group inline-flex items-center gap-[9px] px-[14px] py-[10px] rounded-[14px] bg-[#F6F5F2] border border-[#E7E3DC] text-[#4B5663] text-[13.5px] font-medium no-underline transition-all duration-250 ease-out hover:scale-[1.04] hover:-translate-y-[1px] motion-reduce:hover:scale-100 motion-reduce:hover:translate-y-0 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#FF7A1A] ${HOVER_BRAND_CLASSES[item.id]}`}
           >
             <PlatformIcon
               id={item.id}
@@ -114,7 +114,7 @@ export default function SocialLinks({
           rel="noopener noreferrer"
           aria-label={item.ariaLabel}
           title={item.name}
-          className={`group w-[40px] h-[40px] rounded-[10px] bg-[#0D2235] border border-white/14 text-[#C4D0DC] flex items-center justify-center no-underline transition-all duration-250 ease-out hover:scale-110 hover:-translate-y-[2px] motion-reduce:hover:scale-100 motion-reduce:hover:translate-y-0 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#FF7A1A] ${HOVER_BRAND_CLASSES[item.id]}`}
+          className={`group w-[40px] h-[40px] rounded-[14px] bg-white border border-[#E7E3DC] text-[#4B5663] flex items-center justify-center no-underline transition-all duration-250 ease-out hover:scale-110 hover:-translate-y-[2px] motion-reduce:hover:scale-100 motion-reduce:hover:translate-y-0 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#FF7A1A] ${HOVER_BRAND_CLASSES[item.id]}`}
         >
           <PlatformIcon
             id={item.id}

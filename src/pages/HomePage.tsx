@@ -13,11 +13,20 @@ import {
 import heroSurveyImg from "../assets/images/hero_cinematic_surveyor_1795796602815.jpg";
 import {
   BRAND_INFO,
+  CORE_SERVICES_CATALOG,
   DELIVERABLES,
   TESTIMONIAL_SLOTS,
   buildWhatsAppUrl,
 } from "../data/siteData";
-import { ButtonLink, SectionHeading, MotionReveal, EASE_SMOOTH } from "../components/ui/Primitives";
+import {
+  ButtonLink,
+  SectionHeading,
+  MotionReveal,
+  EASE_SMOOTH,
+  RevealWords,
+  ParallaxImage,
+  CountUp,
+} from "../components/ui/Primitives";
 import AboutCompanySection from "../components/AboutCompanySection";
 import SurveyingServicesSection from "../components/SurveyingServicesSection";
 import ProjectScopesSection from "../components/ProjectScopesSection";
@@ -26,111 +35,75 @@ import ContactFormSection from "../components/ContactFormSection";
 
 const DELIVERABLE_ICONS = [FileCode2, FileText, Table2, MapPin];
 
+const HERO_STATS: { value: number | null; text?: string; label: string }[] = [
+  { value: CORE_SERVICES_CATALOG.length, label: "Survey services" },
+  { value: DELIVERABLES.length, label: "Deliverable formats" },
+  { value: null, text: "BLR", label: "Based in Hebbal, Bengaluru" },
+];
+
 export default function HomePage() {
   const prefersReducedMotion = Boolean(useReducedMotion());
 
   return (
-    <div className="bg-[#061522] text-white">
-      {/* 1. Full-Screen Cinematic Surveying Hero Section */}
+    <div className="bg-[#F6F5F2] text-[#14202B]">
+      {/* 1. Portfolio-style hero: word-by-word headline + parallax photo card */}
       <section
         aria-labelledby="hero-heading"
-        className="relative overflow-hidden bg-[#061522] min-h-[100svh] flex items-center justify-center"
+        className="relative overflow-hidden bg-[#F6F5F2] pt-[36px] sm:pt-[56px] lg:pt-[72px] pb-[28px] sm:pb-[40px]"
       >
-        {/* Background Photograph with Slow Cinematic Zoom */}
-        <motion.div
-          aria-hidden="true"
-          initial={prefersReducedMotion ? false : { scale: 1 }}
-          animate={prefersReducedMotion ? undefined : { scale: 1.07 }}
-          transition={{ duration: 24, ease: "easeOut" }}
-          className="absolute inset-0 z-0 will-change-transform"
-        >
-          <img
-            src={heroSurveyImg}
-            alt="Professional land surveyor operating a Leica-style Total Station on a tripod at golden hour on a civil engineering site"
-            referrerPolicy="no-referrer"
-            className="w-full h-full object-cover object-[38%_center] sm:object-center"
-          />
-        </motion.div>
-
-        {/* Deep Navy & Atmospheric Dark Overlay for High-Contrast Readability */}
         <div
           aria-hidden="true"
-          className="absolute inset-0 z-10 bg-gradient-to-b from-[#061522]/82 via-[#0A1B2A]/58 to-[#061522]/96"
+          className="pointer-events-none absolute inset-0 survey-grid-bg opacity-60 [mask-image:linear-gradient(to_bottom,black,transparent_70%)]"
         />
-        <div
-          aria-hidden="true"
-          className="absolute inset-0 z-10 bg-[radial-gradient(ellipse_at_center,rgba(10,27,42,0.44)_0%,rgba(6,21,34,0.78)_100%)]"
-        />
+        <div className="relative w-full max-w-[1400px] mx-auto px-[20px] sm:px-[28px] md:px-[32px] lg:px-[40px] xl:px-[48px]">
+          <motion.p
+            initial={prefersReducedMotion ? false : { opacity: 0, y: 12 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.55, delay: 0.05, ease: EASE_SMOOTH }}
+            className="inline-flex flex-wrap items-center gap-x-[10px] gap-y-[2px] rounded-full bg-white border border-[#E7E3DC] px-[14px] py-[7px] shadow-[0_1px_2px_rgba(20,32,43,0.04)] m-0"
+          >
+            <span aria-hidden="true" className="relative flex w-[8px] h-[8px]">
+              <span className="absolute inset-0 rounded-full bg-[#E85D04] opacity-60 motion-safe:animate-ping" />
+              <span className="relative w-[8px] h-[8px] rounded-full bg-[#E85D04]" />
+            </span>
+            <span className="text-[11.5px] sm:text-[12px] font-semibold tracking-[0.14em] text-[#14202B]">
+              GEOAXIS SURVEYS
+            </span>
+            <span className="text-[11px] sm:text-[11.5px] font-medium tracking-[0.14em] text-[#6B7480]">
+              LAND &amp; ENGINEERING SURVEYS · BENGALURU
+            </span>
+          </motion.p>
 
-        {/* Centered Hero Content */}
-        <div className="relative z-20 w-full max-w-[1400px] mx-auto px-[20px] sm:px-[28px] md:px-[32px] lg:px-[40px] xl:px-[48px] pt-[124px] pb-[88px] sm:pt-[140px] sm:pb-[104px] lg:pt-[148px] lg:pb-[112px]">
-          <div className="max-w-[960px] mx-auto text-center flex flex-col items-center gap-[22px] lg:gap-[26px]">
-            {/* Eyebrow Text Reveal */}
-            <motion.p
-              initial={prefersReducedMotion ? false : { opacity: 0, y: 12 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.55, delay: 0.08, ease: EASE_SMOOTH }}
-              className="flex flex-wrap items-center justify-center gap-x-[12px] gap-y-[4px] text-[#E85D04] m-0"
+          <div className="mt-[22px] lg:mt-[28px] grid grid-cols-1 lg:grid-cols-12 gap-[24px] lg:gap-[40px] items-end">
+            <h1
+              id="hero-heading"
+              className="lg:col-span-8 font-heading font-bold text-[#14202B] m-0 text-[clamp(2.9rem,8.2vw,7.25rem)] leading-[0.98] tracking-[-0.045em]"
             >
-              <span className="text-[13px] sm:text-[14px] lg:text-[15px] font-semibold tracking-[0.14em]">
-                GEOAXIS SURVEYS
-              </span>
-              <span
-                aria-hidden="true"
-                className="inline-block w-[1px] h-[14px] bg-[#E85D04]/60"
-              />
-              <span className="text-[11px] sm:text-[12px] lg:text-[13px] font-semibold tracking-[0.18em]">
-                LAND &amp; ENGINEERING SURVEYS
-              </span>
-            </motion.p>
-
-            {/* Line-by-Line Masked Centered Heading Reveal */}
-            <h1 id="hero-heading" className="type-hero text-white m-0">
-              <span className="block overflow-hidden">
-                <motion.span
-                  className="block"
-                  initial={prefersReducedMotion ? false : { opacity: 0, y: "100%" }}
-                  animate={{ opacity: 1, y: "0%" }}
-                  transition={{ duration: 0.68, delay: 0.16, ease: EASE_SMOOTH }}
-                >
-                  YOUR LAND.
-                </motion.span>
-              </span>
-              <span className="block overflow-hidden">
-                <motion.span
-                  className="block"
-                  initial={prefersReducedMotion ? false : { opacity: 0, y: "100%" }}
-                  animate={{ opacity: 1, y: "0%" }}
-                  transition={{ duration: 0.68, delay: 0.3, ease: EASE_SMOOTH }}
-                >
-                  OUR PRECISION.
-                </motion.span>
-              </span>
+              <RevealWords text="YOUR LAND." className="block" delay={0.12} />
+              <RevealWords text="OUR PRECISION." className="block" delay={0.3} accentWords={["PRECISION."]} />
             </h1>
 
-            {/* Supporting Description Reveal */}
-            <motion.p
-              initial={prefersReducedMotion ? false : { opacity: 0, y: 14 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.58, delay: 0.44, ease: EASE_SMOOTH }}
-              className="type-lead text-[#C4D0DC] max-w-[640px] lg:max-w-[740px] mx-auto m-0"
-            >
-              Delivering precise land surveying, topographical mapping, contour surveys, layout marking and engineering survey solutions with reliable technology and professional expertise.
-            </motion.p>
+            <div className="lg:col-span-4 flex flex-col gap-[20px] lg:pb-[14px]">
+              <motion.p
+                initial={prefersReducedMotion ? false : { opacity: 0, y: 14 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ duration: 0.6, delay: 0.55, ease: EASE_SMOOTH }}
+                className="type-lead text-[#4B5663] m-0"
+              >
+                Delivering precise land surveying, topographical mapping, contour surveys, layout marking and engineering survey solutions with reliable technology and professional expertise.
+              </motion.p>
 
-            {/* Staggered Centered CTA Buttons */}
-            <div className="w-full sm:w-auto flex flex-col sm:flex-row items-center justify-center gap-[14px] sm:gap-[18px] pt-[12px]">
               <motion.div
                 initial={prefersReducedMotion ? false : { opacity: 0, y: 12 }}
                 animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.45, delay: 0.56, ease: EASE_SMOOTH }}
-                className="w-full sm:w-auto"
+                transition={{ duration: 0.5, delay: 0.68, ease: EASE_SMOOTH }}
+                className="flex flex-col sm:flex-row gap-[12px]"
               >
                 <ButtonLink
                   to="/contact"
                   variant="primary"
                   size="lg"
-                  className="w-full sm:w-auto min-w-[196px] lg:min-w-[216px] tracking-[0.08em]"
+                  className="w-full sm:w-auto tracking-[0.06em]"
                 >
                   <span>CONTACT US</span>
                   <ArrowRight
@@ -138,19 +111,11 @@ export default function HomePage() {
                     aria-hidden="true"
                   />
                 </ButtonLink>
-              </motion.div>
-
-              <motion.div
-                initial={prefersReducedMotion ? false : { opacity: 0, y: 12 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.45, delay: 0.66, ease: EASE_SMOOTH }}
-                className="w-full sm:w-auto"
-              >
                 <ButtonLink
                   href={BRAND_INFO.phoneHref}
-                  variant="ghost-light"
+                  variant="outline"
                   size="lg"
-                  className="w-full sm:w-auto min-w-[196px] lg:min-w-[216px] tracking-[0.08em]"
+                  className="w-full sm:w-auto tracking-[0.06em]"
                   ariaLabel={`Call GeoAxis Surveys at ${BRAND_INFO.phoneDisplay}`}
                 >
                   <Phone className="w-[16px] h-[16px]" aria-hidden="true" />
@@ -159,6 +124,60 @@ export default function HomePage() {
               </motion.div>
             </div>
           </div>
+
+          {/* Hero photograph card with parallax + floating stat cards */}
+          <motion.div
+            initial={prefersReducedMotion ? false : { opacity: 0, y: 40, scale: 0.97 }}
+            animate={{ opacity: 1, y: 0, scale: 1 }}
+            transition={{ duration: 1, delay: 0.35, ease: EASE_SMOOTH }}
+            className="relative mt-[32px] lg:mt-[44px]"
+          >
+            <ParallaxImage
+              src={heroSurveyImg}
+              alt="Professional land surveyor operating a Leica-style Total Station on a tripod at golden hour on a civil engineering site"
+              eager
+              strength={90}
+              className="hk-card !rounded-[28px] lg:!rounded-[36px] w-full aspect-[4/3] sm:aspect-[16/9] lg:aspect-[21/9]"
+              imgClassName="object-[38%_center] sm:object-center"
+            />
+
+            <div className="relative sm:absolute sm:left-[20px] sm:right-[20px] sm:bottom-[20px] lg:left-[28px] lg:right-auto lg:bottom-[28px] mt-[14px] sm:mt-0 grid grid-cols-3 gap-[10px] sm:gap-[12px] lg:w-[560px]">
+              {HERO_STATS.map((stat, i) => (
+                <motion.div
+                  key={stat.label}
+                  initial={prefersReducedMotion ? false : { opacity: 0, y: 18 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  transition={{ duration: 0.6, delay: 0.9 + i * 0.1, ease: EASE_SMOOTH }}
+                  className="rounded-[18px] sm:rounded-[20px] bg-white/92 backdrop-blur-[10px] border border-[#E7E3DC] shadow-[0_8px_24px_rgba(20,32,43,0.10)] px-[12px] py-[12px] sm:px-[18px] sm:py-[16px]"
+                >
+                  <p className="font-heading text-[24px] sm:text-[30px] font-bold tracking-[-0.03em] leading-none text-[#14202B] m-0">
+                    {stat.value === null ? stat.text : <CountUp to={stat.value} />}
+                  </p>
+                  <p className="text-[10.5px] sm:text-[12px] font-medium text-[#6B7480] leading-[1.35] mt-[6px] mb-0">
+                    {stat.label}
+                  </p>
+                </motion.div>
+              ))}
+            </div>
+          </motion.div>
+        </div>
+      </section>
+
+      {/* Services marquee */}
+      <section aria-label="Surveying services we offer" className="hk-marquee-wrap bg-[#F6F5F2] py-[22px] sm:py-[28px] overflow-hidden border-y border-[#E7E3DC]">
+        <div className="hk-marquee">
+          {[0, 1].map((copy) => (
+            <ul key={copy} aria-hidden={copy === 1} className="flex items-center list-none m-0 p-0 shrink-0">
+              {CORE_SERVICES_CATALOG.map((svc) => (
+                <li key={`${copy}-${svc.id}`} className="flex items-center shrink-0">
+                  <span className="font-heading text-[20px] sm:text-[26px] font-semibold tracking-[-0.02em] text-[#14202B] whitespace-nowrap px-[22px] sm:px-[30px]">
+                    {svc.name}
+                  </span>
+                  <span aria-hidden="true" className="w-[8px] h-[8px] rounded-full bg-[#E85D04] shrink-0" />
+                </li>
+              ))}
+            </ul>
+          ))}
         </div>
       </section>
 
@@ -177,7 +196,7 @@ export default function HomePage() {
       {/* 6. Survey Deliverables */}
       <section
         aria-labelledby="deliverables-heading"
-        className="py-[72px] sm:py-[88px] lg:py-[104px] bg-[#0A1B2A] border-b border-white/12"
+        className="py-[72px] sm:py-[88px] lg:py-[104px] bg-[#EFEDE8] border-b border-[#E7E3DC]"
       >
         <div className="w-full max-w-[1400px] mx-auto px-[20px] sm:px-[28px] md:px-[32px] lg:px-[40px] xl:px-[48px]">
           <MotionReveal>
@@ -196,24 +215,24 @@ export default function HomePage() {
               const Icon = DELIVERABLE_ICONS[idx % DELIVERABLE_ICONS.length];
               return (
                 <MotionReveal key={item.id} delay={idx * 0.07}>
-                  <div className="group h-full bg-[#0D2235] rounded-[14px] border border-white/12 shadow-[0_10px_28px_rgba(0,0,0,0.32)] p-[24px] flex flex-col justify-between gap-[16px] hover:-translate-y-[4px] hover:border-[#E85D04]/55 hover:shadow-[0_18px_40px_rgba(0,0,0,0.46)] transition-[transform,border-color,box-shadow] duration-300">
+                  <div className="group h-full bg-white rounded-[22px] border border-[#E7E3DC] shadow-[0_1px_2px_rgba(20,32,43,0.04),0_8px_24px_rgba(20,32,43,0.06)] p-[24px] flex flex-col justify-between gap-[16px] hover:-translate-y-[4px] hover:border-[#E85D04]/55 hover:shadow-[0_2px_6px_rgba(20,32,43,0.05),0_22px_48px_rgba(20,32,43,0.12)] transition-[transform,border-color,box-shadow] duration-300">
                     <div className="flex flex-col gap-[12px]">
-                      <div className="w-[42px] h-[42px] rounded-[10px] bg-[#102B42] border border-white/14 flex items-center justify-center text-[#E85D04] group-hover:bg-[#E85D04] group-hover:text-white transition-colors duration-200">
+                      <div className="w-[42px] h-[42px] rounded-[14px] bg-[#F4F2EE] border border-[#E7E3DC] flex items-center justify-center text-[#C2470A] group-hover:bg-[#E85D04] group-hover:text-white transition-colors duration-200">
                         <Icon className="w-[20px] h-[20px]" aria-hidden="true" />
                       </div>
                       <div>
-                        <p className="text-[11px] font-semibold tracking-[0.12em] uppercase text-[#E85D04] m-0">
+                        <p className="text-[11px] font-semibold tracking-[0.12em] uppercase text-[#C2470A] m-0">
                           {item.formatTag}
                         </p>
-                        <h3 className="font-heading text-[18px] font-semibold tracking-[-0.015em] leading-[1.3] text-white mt-[6px] mb-0">
+                        <h3 className="font-heading text-[18px] font-semibold tracking-[-0.015em] leading-[1.3] text-[#14202B] mt-[6px] mb-0">
                           {item.title}
                         </h3>
                       </div>
-                      <p className="text-[13px] text-[#C4D0DC] leading-[1.64] m-0">
+                      <p className="text-[13px] text-[#4B5663] leading-[1.64] m-0">
                         {item.description}
                       </p>
                     </div>
-                    <p className="text-[12px] text-[#8FA3B8] pt-[12px] border-t border-white/12 m-0">
+                    <p className="text-[12px] text-[#6B7480] pt-[12px] border-t border-[#E7E3DC] m-0">
                       {item.usage}
                     </p>
                   </div>
@@ -227,7 +246,7 @@ export default function HomePage() {
       {/* 7. Customer Testimonials (Strict Anti-Fabrication Verified Policy) */}
       <section
         aria-labelledby="testimonials-heading"
-        className="py-[72px] sm:py-[88px] lg:py-[104px] bg-[#061522]"
+        className="py-[72px] sm:py-[88px] lg:py-[104px] bg-[#F6F5F2]"
       >
         <div className="w-full max-w-[1400px] mx-auto px-[20px] sm:px-[28px] md:px-[32px] lg:px-[40px] xl:px-[48px]">
           <MotionReveal>
@@ -255,21 +274,21 @@ export default function HomePage() {
           <div className="grid grid-cols-1 md:grid-cols-3 gap-[24px] lg:gap-[28px]">
             {TESTIMONIAL_SLOTS.map((slot, idx) => (
               <MotionReveal key={slot.id} delay={idx * 0.08}>
-                <div className="h-full bg-[#0D2235] rounded-[14px] border border-white/12 shadow-[0_10px_28px_rgba(0,0,0,0.3)] p-[26px] flex flex-col justify-between gap-[18px] hover:border-[#E85D04]/45 transition-colors duration-250">
+                <div className="h-full bg-white rounded-[22px] border border-[#E7E3DC] shadow-[0_1px_2px_rgba(20,32,43,0.04),0_8px_24px_rgba(20,32,43,0.06)] p-[26px] flex flex-col justify-between gap-[18px] hover:border-[#E85D04]/45 transition-colors duration-250">
                   <div className="flex flex-col gap-[10px]">
-                    <div className="flex items-center gap-[8px] text-[12px] font-semibold text-[#C4D0DC]">
-                      <ShieldCheck className="w-[16px] h-[16px] text-[#E85D04]" aria-hidden="true" />
+                    <div className="flex items-center gap-[8px] text-[12px] font-semibold text-[#4B5663]">
+                      <ShieldCheck className="w-[16px] h-[16px] text-[#C2470A]" aria-hidden="true" />
                       <span>{slot.statusLabel}</span>
                     </div>
-                    <h3 className="font-heading text-[18px] font-semibold tracking-[-0.015em] leading-[1.3] text-white m-0">
+                    <h3 className="font-heading text-[18px] font-semibold tracking-[-0.015em] leading-[1.3] text-[#14202B] m-0">
                       {slot.sector}
                     </h3>
-                    <p className="text-[13px] text-[#C4D0DC] leading-[1.68] m-0">
+                    <p className="text-[13px] text-[#4B5663] leading-[1.68] m-0">
                       {slot.placeholderGuidance}
                     </p>
                   </div>
-                  <p className="text-[12px] text-[#8FA3B8] pt-[14px] border-t border-white/12 m-0">
-                    Scope category: <span className="text-white font-medium">{slot.serviceType}</span>
+                  <p className="text-[12px] text-[#6B7480] pt-[14px] border-t border-[#E7E3DC] m-0">
+                    Scope category: <span className="text-[#14202B] font-medium">{slot.serviceType}</span>
                   </p>
                 </div>
               </MotionReveal>

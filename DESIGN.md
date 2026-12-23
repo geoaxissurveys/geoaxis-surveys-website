@@ -88,3 +88,11 @@
 - Do not use full-uppercase text for body or paragraph content.
 - Do not nest interactive elements (e.g., buttons inside links).
 - Do not fabricate project photographs, reviews, company statistics, or instrument specifications.
+
+## 2026-12 Redesign — "Hark cards" light theme + portfolio motion
+
+- Canvas `#F6F5F2` (warm light grey), alt sections `#EFEDE8`, cards `#FFFFFF`, ink `#14202B`, body `#4B5663`, muted `#6B7480`, hairline `#E7E3DC`.
+- Brand orange `#E85D04` stays the single accent (buttons, dots, icon badges); small orange text uses `#C2470A` for AA contrast on light.
+- Cards: 22–24px radius, 1px hairline border, soft diffuse shadow (`.hk-card`), photo on top, hover lift + slow image zoom.
+- Motion (framer-motion + lenis): word-by-word headline reveals (`RevealWords`), parallax photo cards (`ParallaxImage`), count-up stats (`CountUp`), staggered scroll reveals, services marquee, route fade/slide transitions. All respect `prefers-reduced-motion`.
+- Footer is an inset dark ink (`#14202B`) rounded panel.

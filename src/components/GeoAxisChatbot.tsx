@@ -113,16 +113,16 @@ function DirectContactActions({ compact = false }: { compact?: boolean }) {
     >
       <a
         href={BRAND_INFO.phoneHref}
-        className="inline-flex items-center gap-[6px] px-[10px] py-[6px] rounded-[8px] bg-[#102B42] hover:bg-[#E85D04] text-white text-[12px] font-medium border border-white/12 hover:border-[#FF7A1A] transition-colors duration-200"
+        className="inline-flex items-center gap-[6px] px-[10px] py-[6px] rounded-[8px] bg-[#F4F2EE] hover:bg-[#E85D04] text-[#14202B] hover:text-white group text-[12px] font-medium border border-[#E7E3DC] hover:border-[#FF7A1A] transition-colors duration-200"
       >
-        <Phone className="w-[13px] h-[13px] text-[#FF7A1A] group-hover:text-white shrink-0" aria-hidden="true" />
+        <Phone className="w-[13px] h-[13px] text-[#D9530A] group-hover:text-[#14202B] shrink-0" aria-hidden="true" />
         <span>Call {BRAND_INFO.phoneDisplay}</span>
       </a>
       <a
         href={whatsappUrl}
         target="_blank"
         rel="noopener noreferrer"
-        className="inline-flex items-center gap-[6px] px-[10px] py-[6px] rounded-[8px] bg-[#102B42] hover:bg-[#25D366] text-white hover:text-[#061522] text-[12px] font-medium border border-white/12 hover:border-[#25D366] transition-colors duration-200"
+        className="inline-flex items-center gap-[6px] px-[10px] py-[6px] rounded-[8px] bg-[#F4F2EE] hover:bg-[#25D366] text-[#14202B] hover:text-[#061522] text-[12px] font-medium border border-[#E7E3DC] hover:border-[#25D366] transition-colors duration-200"
       >
         <MessageCircle className="w-[13px] h-[13px] text-[#25D366] shrink-0" aria-hidden="true" />
         <span>WhatsApp</span>
@@ -131,9 +131,9 @@ function DirectContactActions({ compact = false }: { compact?: boolean }) {
         href={`mailto:${BRAND_INFO.email}?subject=${encodeURIComponent(
           "Survey Enquiry — GeoAxis Surveys"
         )}`}
-        className="inline-flex items-center gap-[6px] px-[10px] py-[6px] rounded-[8px] bg-[#102B42] hover:bg-[#173B59] text-[#C4D0DC] hover:text-white text-[12px] font-medium border border-white/12 transition-colors duration-200"
+        className="inline-flex items-center gap-[6px] px-[10px] py-[6px] rounded-[8px] bg-[#F4F2EE] hover:bg-[#ECE9E3] text-[#4B5663] hover:text-[#14202B] text-[12px] font-medium border border-[#E7E3DC] transition-colors duration-200"
       >
-        <Mail className="w-[13px] h-[13px] text-[#FF7A1A] shrink-0" aria-hidden="true" />
+        <Mail className="w-[13px] h-[13px] text-[#D9530A] shrink-0" aria-hidden="true" />
         <span>Email</span>
       </a>
     </div>
@@ -395,7 +395,7 @@ export default function GeoAxisChatbot() {
             animate={{ opacity: 1, x: 0 }}
             transition={{ duration: 0.35, delay: 0.25 }}
             aria-label="Open GeoAxis AI Assistant"
-            className="hidden sm:inline-flex items-center gap-[8px] px-[14px] py-[9px] rounded-[999px] bg-[#0A1B2A]/95 backdrop-blur-md text-white text-[13px] font-medium border border-white/14 shadow-[0_12px_30px_rgba(0,0,0,0.5)] hover:border-[#E85D04]/70 hover:text-[#FF7A1A] transition-colors duration-200 cursor-pointer"
+            className="hidden sm:inline-flex items-center gap-[8px] px-[14px] py-[9px] rounded-[999px] bg-[#EFEDE8] backdrop-blur-md text-[#14202B] text-[13px] font-medium border border-[#E7E3DC] shadow-[0_1px_2px_rgba(20,32,43,0.04),0_8px_24px_rgba(20,32,43,0.06)] hover:border-[#E85D04]/70 hover:text-[#9A3A08] transition-colors duration-200 cursor-pointer"
           >
             <span className="w-[8px] h-[8px] rounded-full bg-emerald-400 shrink-0" />
             <span>GeoAxis AI Assistant</span>
@@ -415,7 +415,7 @@ export default function GeoAxisChatbot() {
           }
           aria-expanded={isOpen}
           aria-controls="geoaxis-ai-chat-window"
-          className="relative w-[56px] h-[56px] rounded-full bg-[#E85D04] hover:bg-[#FF7A1A] text-white border-2 border-[#061522] shadow-[0_14px_34px_rgba(232,93,4,0.42)] flex items-center justify-center transition-colors duration-200 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#FF7A1A] cursor-pointer"
+          className="relative w-[56px] h-[56px] rounded-full bg-[#E85D04] hover:bg-[#FF7A1A] text-white border-2 border-white shadow-[0_14px_34px_rgba(232,93,4,0.42)] flex items-center justify-center transition-colors duration-200 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#FF7A1A] cursor-pointer"
         >
           {/* Subtle pulse ring when closed */}
           {!isOpen && !prefersReducedMotion && (
@@ -442,7 +442,7 @@ export default function GeoAxisChatbot() {
           {!isOpen && hasUserMessages && (
             <span
               aria-hidden="true"
-              className="absolute -top-[2px] -right-[2px] w-[13px] h-[13px] rounded-full bg-emerald-400 border-2 border-[#061522]"
+              className="absolute -top-[2px] -right-[2px] w-[13px] h-[13px] rounded-full bg-emerald-400 border-2 border-white"
             />
           )}
         </motion.button>
@@ -467,12 +467,12 @@ export default function GeoAxisChatbot() {
                 : { opacity: 0, y: 14, scale: 0.96 }
             }
             transition={{ duration: 0.22, ease: [0.22, 1, 0.36, 1] }}
-            className="fixed inset-[10px] bottom-[max(10px,env(safe-area-inset-bottom,0px))] sm:inset-auto sm:bottom-[88px] sm:right-[20px] sm:w-[404px] sm:max-w-[calc(100vw-40px)] sm:h-[min(620px,calc(100vh-112px))] z-50 flex flex-col rounded-[18px] bg-[#061522] border border-white/14 shadow-[0_24px_70px_rgba(0,0,0,0.72)] overflow-hidden"
+            className="fixed inset-[10px] bottom-[max(10px,env(safe-area-inset-bottom,0px))] sm:inset-auto sm:bottom-[88px] sm:right-[20px] sm:w-[404px] sm:max-w-[calc(100vw-40px)] sm:h-[min(620px,calc(100vh-112px))] z-50 flex flex-col rounded-[18px] bg-[#F6F5F2] border border-[#E7E3DC] shadow-[0_1px_2px_rgba(20,32,43,0.04),0_8px_24px_rgba(20,32,43,0.06)] overflow-hidden"
           >
             {/* Header */}
-            <header className="shrink-0 flex items-center justify-between gap-[10px] px-[16px] py-[13px] bg-[#0A1B2A] border-b border-white/12">
+            <header className="shrink-0 flex items-center justify-between gap-[10px] px-[16px] py-[13px] bg-[#EFEDE8] border-b border-[#E7E3DC]">
               <div className="flex items-center gap-[10px] min-w-0">
-                <div className="w-[38px] h-[38px] rounded-[10px] bg-[#061522] border border-white/12 flex items-center justify-center p-[5px] shrink-0">
+                <div className="w-[38px] h-[38px] rounded-[14px] bg-[#F6F5F2] border border-[#E7E3DC] flex items-center justify-center p-[5px] shrink-0">
                   <img
                     src={GEOAXIS_LOGO_SRC}
                     alt="GeoAxis Surveys"
@@ -480,12 +480,12 @@ export default function GeoAxisChatbot() {
                   />
                 </div>
                 <div className="min-w-0">
-                  <h2 className="font-heading text-[15px] font-semibold text-white leading-[1.2] truncate">
+                  <h2 className="font-heading text-[15px] font-semibold text-[#14202B] leading-[1.2] truncate">
                     GeoAxis AI Assistant
                   </h2>
                   <div className="flex items-center gap-[6px] mt-[3px]">
                     <span className="w-[7px] h-[7px] rounded-full bg-emerald-400 shrink-0" />
-                    <span className="text-[11.5px] text-[#8FA3B8] truncate">
+                    <span className="text-[11.5px] text-[#6B7480] truncate">
                       Online · Survey Support
                     </span>
                   </div>
@@ -500,7 +500,7 @@ export default function GeoAxisChatbot() {
                     disabled={isLoading}
                     title="Start new conversation"
                     aria-label="Start new conversation"
-                    className="w-[34px] h-[34px] rounded-[8px] text-[#8FA3B8] hover:text-white hover:bg-white/8 flex items-center justify-center transition-colors duration-150 disabled:opacity-40 cursor-pointer"
+                    className="w-[34px] h-[34px] rounded-[8px] text-[#6B7480] hover:text-[#14202B] hover:bg-[#F4F2EE] flex items-center justify-center transition-colors duration-150 disabled:opacity-40 cursor-pointer"
                   >
                     <RotateCcw className="w-[15px] h-[15px]" aria-hidden="true" />
                   </button>
@@ -510,7 +510,7 @@ export default function GeoAxisChatbot() {
                   onClick={() => setIsOpen(false)}
                   title="Minimize chat"
                   aria-label="Minimize chat"
-                  className="w-[34px] h-[34px] rounded-[8px] text-[#8FA3B8] hover:text-white hover:bg-white/8 flex items-center justify-center transition-colors duration-150 cursor-pointer"
+                  className="w-[34px] h-[34px] rounded-[8px] text-[#6B7480] hover:text-[#14202B] hover:bg-[#F4F2EE] flex items-center justify-center transition-colors duration-150 cursor-pointer"
                 >
                   <Minus className="w-[17px] h-[17px]" aria-hidden="true" />
                 </button>
@@ -519,7 +519,7 @@ export default function GeoAxisChatbot() {
                   onClick={() => setIsOpen(false)}
                   title="Close chat"
                   aria-label="Close chat"
-                  className="w-[34px] h-[34px] rounded-[8px] text-[#8FA3B8] hover:text-white hover:bg-white/8 flex items-center justify-center transition-colors duration-150 cursor-pointer"
+                  className="w-[34px] h-[34px] rounded-[8px] text-[#6B7480] hover:text-[#14202B] hover:bg-[#F4F2EE] flex items-center justify-center transition-colors duration-150 cursor-pointer"
                 >
                   <X className="w-[17px] h-[17px]" aria-hidden="true" />
                 </button>
@@ -528,7 +528,7 @@ export default function GeoAxisChatbot() {
 
             {/* Messages Container */}
             <div
-              className="flex-1 overflow-y-auto px-[14px] py-[16px] space-y-[14px] bg-gradient-to-b from-[#061522] to-[#081A2B]"
+              className="flex-1 overflow-y-auto px-[14px] py-[16px] space-y-[14px] bg-gradient-to-b from-[#FAF9F7] to-[#F4F2EE]"
               aria-live="polite"
             >
               {messages.map((msg) => {
@@ -544,10 +544,10 @@ export default function GeoAxisChatbot() {
                     }`}
                   >
                     <div
-                      className={`max-w-[88%] rounded-[14px] px-[14px] py-[10px] text-[13.5px] leading-[1.55] ${
+                      className={`max-w-[88%] rounded-[22px] px-[14px] py-[10px] text-[13.5px] leading-[1.55] ${
                         isUser
                           ? "bg-[#E85D04] text-white rounded-br-[4px] shadow-[0_6px_18px_rgba(232,93,4,0.22)]"
-                          : "bg-[#0D2235] text-[#E6EDF3] border border-white/10 rounded-bl-[4px]"
+                          : "bg-white text-[#3A4652] border border-[#E7E3DC] rounded-bl-[4px]"
                       }`}
                     >
                       {renderSafeMessageText(msg.text)}
@@ -560,12 +560,12 @@ export default function GeoAxisChatbot() {
 
                     {/* Structured Enquiry Confirmation Card */}
                     {!isUser && msg.readyForConfirmation && msg.leadSummary && (
-                      <div className="mt-[10px] w-full max-w-[94%] rounded-[14px] bg-[#0A1B2A] border border-[#E85D04]/45 p-[14px] shadow-[0_10px_28px_rgba(0,0,0,0.35)]">
-                        <div className="flex items-center justify-between gap-[8px] pb-[10px] border-b border-white/10">
-                          <span className="font-heading text-[13px] font-semibold text-white tracking-[-0.01em]">
+                      <div className="mt-[10px] w-full max-w-[94%] rounded-[22px] bg-[#EFEDE8] border border-[#E85D04]/45 p-[14px] shadow-[0_1px_2px_rgba(20,32,43,0.04),0_8px_24px_rgba(20,32,43,0.06)]">
+                        <div className="flex items-center justify-between gap-[8px] pb-[10px] border-b border-[#E7E3DC]">
+                          <span className="font-heading text-[13px] font-semibold text-[#14202B] tracking-[-0.01em]">
                             Confirm Enquiry Summary
                           </span>
-                          <span className="text-[11px] font-medium uppercase tracking-[0.06em] text-[#FF7A1A]">
+                          <span className="text-[11px] font-medium uppercase tracking-[0.06em] text-[#D9530A]">
                             Review Before Sending
                           </span>
                         </div>
@@ -573,58 +573,58 @@ export default function GeoAxisChatbot() {
                         <dl className="mt-[10px] space-y-[6px] text-[12.5px]">
                           {msg.leadSummary.name && (
                             <div className="flex justify-between gap-[12px]">
-                              <dt className="text-[#8FA3B8] shrink-0">Name</dt>
-                              <dd className="text-white text-right font-medium break-words">
+                              <dt className="text-[#6B7480] shrink-0">Name</dt>
+                              <dd className="text-[#14202B] text-right font-medium break-words">
                                 {msg.leadSummary.name}
                               </dd>
                             </div>
                           )}
                           {msg.leadSummary.phone && (
                             <div className="flex justify-between gap-[12px]">
-                              <dt className="text-[#8FA3B8] shrink-0">Phone</dt>
-                              <dd className="text-white text-right font-medium">
+                              <dt className="text-[#6B7480] shrink-0">Phone</dt>
+                              <dd className="text-[#14202B] text-right font-medium">
                                 {msg.leadSummary.phone}
                               </dd>
                             </div>
                           )}
                           {msg.leadSummary.email && (
                             <div className="flex justify-between gap-[12px]">
-                              <dt className="text-[#8FA3B8] shrink-0">Email</dt>
-                              <dd className="text-white text-right break-all">
+                              <dt className="text-[#6B7480] shrink-0">Email</dt>
+                              <dd className="text-[#14202B] text-right break-all">
                                 {msg.leadSummary.email}
                               </dd>
                             </div>
                           )}
                           {msg.leadSummary.service && (
                             <div className="flex justify-between gap-[12px]">
-                              <dt className="text-[#8FA3B8] shrink-0">Service</dt>
-                              <dd className="text-white text-right font-medium">
+                              <dt className="text-[#6B7480] shrink-0">Service</dt>
+                              <dd className="text-[#14202B] text-right font-medium">
                                 {msg.leadSummary.service}
                               </dd>
                             </div>
                           )}
                           {msg.leadSummary.location && (
                             <div className="flex justify-between gap-[12px]">
-                              <dt className="text-[#8FA3B8] shrink-0">Location</dt>
-                              <dd className="text-white text-right">
+                              <dt className="text-[#6B7480] shrink-0">Location</dt>
+                              <dd className="text-[#14202B] text-right">
                                 {msg.leadSummary.location}
                               </dd>
                             </div>
                           )}
                           {msg.leadSummary.landArea && (
                             <div className="flex justify-between gap-[12px]">
-                              <dt className="text-[#8FA3B8] shrink-0">Land Area</dt>
-                              <dd className="text-white text-right">
+                              <dt className="text-[#6B7480] shrink-0">Land Area</dt>
+                              <dd className="text-[#14202B] text-right">
                                 {msg.leadSummary.landArea}
                               </dd>
                             </div>
                           )}
                           {msg.leadSummary.requirements && (
-                            <div className="pt-[6px] border-t border-white/8">
-                              <dt className="text-[#8FA3B8] mb-[2px]">
+                            <div className="pt-[6px] border-t border-[#E7E3DC]">
+                              <dt className="text-[#6B7480] mb-[2px]">
                                 Project Notes
                               </dt>
-                              <dd className="text-[#C4D0DC] leading-[1.45]">
+                              <dd className="text-[#4B5663] leading-[1.45]">
                                 {msg.leadSummary.requirements}
                               </dd>
                             </div>
@@ -632,7 +632,7 @@ export default function GeoAxisChatbot() {
                         </dl>
 
                         {msg.enquiryStatus === "submitted" ? (
-                          <div className="mt-[12px] flex items-center gap-[8px] px-[10px] py-[8px] rounded-[10px] bg-emerald-500/12 border border-emerald-400/35 text-emerald-300 text-[12.5px] font-medium">
+                          <div className="mt-[12px] flex items-center gap-[8px] px-[10px] py-[8px] rounded-[14px] bg-emerald-500/12 border border-emerald-400/35 text-emerald-300 text-[12.5px] font-medium">
                             <CheckCircle2
                               className="w-[16px] h-[16px] shrink-0"
                               aria-hidden="true"
@@ -643,7 +643,7 @@ export default function GeoAxisChatbot() {
                           </div>
                         ) : (
                           <>
-                            <p className="mt-[10px] text-[11.5px] text-[#8FA3B8] leading-[1.45]">
+                            <p className="mt-[10px] text-[11.5px] text-[#6B7480] leading-[1.45]">
                               By clicking confirm, your contact and project details will
                               be sent to GeoAxis Surveys so our team can prepare your
                               quotation.
@@ -666,7 +666,7 @@ export default function GeoAxisChatbot() {
                                 onClick={() =>
                                   handleConfirmEnquiry(msg.id, msg.leadSummary!)
                                 }
-                                className="flex-1 min-w-[165px] inline-flex items-center justify-center gap-[6px] px-[12px] py-[9px] rounded-[10px] bg-[#E85D04] hover:bg-[#FF7A1A] text-white text-[12.5px] font-semibold transition-colors duration-200 disabled:opacity-60 cursor-pointer"
+                                className="flex-1 min-w-[165px] inline-flex items-center justify-center gap-[6px] px-[12px] py-[9px] rounded-[14px] bg-[#E85D04] hover:bg-[#FF7A1A] text-white text-[12.5px] font-semibold transition-colors duration-200 disabled:opacity-60 cursor-pointer"
                               >
                                 {msg.enquiryStatus === "submitting" ? (
                                   <>
@@ -689,7 +689,7 @@ export default function GeoAxisChatbot() {
                                     "I would like to update a few details in my enquiry summary."
                                   )
                                 }
-                                className="px-[12px] py-[9px] rounded-[10px] bg-[#102B42] hover:bg-[#173B59] text-[#C4D0DC] hover:text-white text-[12.5px] font-medium border border-white/12 transition-colors duration-200 disabled:opacity-50 cursor-pointer"
+                                className="px-[12px] py-[9px] rounded-[14px] bg-[#F4F2EE] hover:bg-[#ECE9E3] text-[#4B5663] hover:text-[#14202B] text-[12.5px] font-medium border border-[#E7E3DC] transition-colors duration-200 disabled:opacity-50 cursor-pointer"
                               >
                                 Edit Details
                               </button>
@@ -710,7 +710,7 @@ export default function GeoAxisChatbot() {
                   transition={{ duration: 0.25, delay: 0.08 }}
                   className="pt-[4px]"
                 >
-                  <p className="text-[11px] font-medium uppercase tracking-[0.08em] text-[#8FA3B8] mb-[8px]">
+                  <p className="text-[11px] font-medium uppercase tracking-[0.08em] text-[#6B7480] mb-[8px]">
                     Quick Questions
                   </p>
                   <div className="flex flex-wrap gap-[7px]">
@@ -721,7 +721,7 @@ export default function GeoAxisChatbot() {
                         whileHover={prefersReducedMotion ? undefined : { y: -1 }}
                         whileTap={prefersReducedMotion ? undefined : { scale: 0.98 }}
                         onClick={() => sendMessage(prompt)}
-                        className="text-left px-[11px] py-[7px] rounded-[10px] bg-[#0D2235] hover:bg-[#102B42] text-[#C4D0DC] hover:text-white text-[12.5px] leading-[1.3] border border-white/12 hover:border-[#E85D04]/60 transition-colors duration-150 cursor-pointer"
+                        className="text-left px-[11px] py-[7px] rounded-[14px] bg-white hover:bg-[#F4F2EE] text-[#4B5663] hover:text-[#14202B] text-[12.5px] leading-[1.3] border border-[#E7E3DC] hover:border-[#E85D04]/60 transition-colors duration-150 cursor-pointer"
                       >
                         {prompt}
                       </motion.button>
@@ -737,9 +737,9 @@ export default function GeoAxisChatbot() {
                   role="status"
                   aria-label="GeoAxis AI Assistant is typing"
                 >
-                  <div className="px-[14px] py-[11px] rounded-[14px] rounded-bl-[4px] bg-[#0D2235] border border-white/10 inline-flex items-center gap-[6px]">
+                  <div className="px-[14px] py-[11px] rounded-[22px] rounded-bl-[4px] bg-white border border-[#E7E3DC] inline-flex items-center gap-[6px]">
                     {prefersReducedMotion ? (
-                      <span className="text-[12.5px] text-[#8FA3B8]">
+                      <span className="text-[12.5px] text-[#6B7480]">
                         GeoAxis AI Assistant is typing...
                       </span>
                     ) : (
@@ -765,7 +765,7 @@ export default function GeoAxisChatbot() {
               {apiError && (
                 <div
                   role="alert"
-                  className="rounded-[12px] bg-[#1E1318] border border-red-400/35 p-[12px] text-[12.5px] text-red-100 space-y-[8px]"
+                  className="rounded-[18px] bg-[#FFF4EC] border border-red-400/35 p-[12px] text-[12.5px] text-red-100 space-y-[8px]"
                 >
                   <div className="flex items-start gap-[8px]">
                     <AlertCircle
@@ -796,7 +796,7 @@ export default function GeoAxisChatbot() {
             </div>
 
             {/* Composer & Utility Footer */}
-            <div className="shrink-0 bg-[#0A1B2A] border-t border-white/12 px-[12px] pt-[10px] pb-[10px]">
+            <div className="shrink-0 bg-[#EFEDE8] border-t border-[#E7E3DC] px-[12px] pt-[10px] pb-[10px]">
               {/* Hidden spam honeypot */}
               <input
                 type="text"
@@ -826,7 +826,7 @@ export default function GeoAxisChatbot() {
                     disabled={isLoading}
                     placeholder="Ask about services, site requirements, or a quote..."
                     aria-label="Message GeoAxis AI Assistant"
-                    className="w-full resize-none rounded-[12px] bg-[#061522] text-white placeholder-[#8FA3B8] text-[13.5px] leading-[1.45] px-[12px] py-[10px] border border-white/14 focus:border-[#E85D04] focus:outline-none transition-colors duration-150 max-h-[108px] disabled:opacity-60"
+                    className="w-full resize-none rounded-[18px] bg-[#F6F5F2] text-[#14202B] placeholder-[#9AA1AA] text-[13.5px] leading-[1.45] px-[12px] py-[10px] border border-[#E7E3DC] focus:border-[#E85D04] focus:outline-none transition-colors duration-150 max-h-[108px] disabled:opacity-60"
                   />
                 </div>
 
@@ -844,24 +844,24 @@ export default function GeoAxisChatbot() {
                       : { scale: 0.95 }
                   }
                   aria-label="Send message"
-                  className="w-[42px] h-[42px] shrink-0 rounded-[12px] bg-[#E85D04] hover:bg-[#FF7A1A] text-white flex items-center justify-center transition-colors duration-150 disabled:opacity-40 disabled:cursor-not-allowed cursor-pointer"
+                  className="w-[42px] h-[42px] shrink-0 rounded-[18px] bg-[#E85D04] hover:bg-[#FF7A1A] text-white flex items-center justify-center transition-colors duration-150 disabled:opacity-40 disabled:cursor-not-allowed cursor-pointer"
                 >
                   <Send className="w-[17px] h-[17px]" aria-hidden="true" />
                 </motion.button>
               </form>
 
-              <div className="mt-[8px] flex items-center justify-between gap-[8px] text-[11px] text-[#8FA3B8] px-[2px]">
+              <div className="mt-[8px] flex items-center justify-between gap-[8px] text-[11px] text-[#6B7480] px-[2px]">
                 <span className="truncate">
                   English · ಕನ್ನಡ · हिन्दी · Hebbal, Bengaluru
                 </span>
                 <div className="flex items-center gap-[10px] shrink-0">
                   <a
                     href={BRAND_INFO.phoneHref}
-                    className="hover:text-[#FF7A1A] transition-colors"
+                    className="hover:text-[#9A3A08] transition-colors"
                   >
                     Call
                   </a>
-                  <span aria-hidden="true" className="text-white/20">
+                  <span aria-hidden="true" className="text-[#C9C4BB]">
                     |
                   </span>
                   <a
@@ -872,12 +872,12 @@ export default function GeoAxisChatbot() {
                   >
                     WhatsApp
                   </a>
-                  <span aria-hidden="true" className="text-white/20">
+                  <span aria-hidden="true" className="text-[#C9C4BB]">
                     |
                   </span>
                   <a
                     href={`mailto:${BRAND_INFO.email}`}
-                    className="hover:text-[#FF7A1A] transition-colors"
+                    className="hover:text-[#9A3A08] transition-colors"
                   >
                     Email
                   </a>
