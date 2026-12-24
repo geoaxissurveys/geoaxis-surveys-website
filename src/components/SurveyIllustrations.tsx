@@ -73,7 +73,7 @@ export function LeicaTotalStationIllustration() {
           <text x="284" y="97" fill="#FFFFFF" fontSize="11" fontWeight="600" fontFamily="Inter, sans-serif">
             Vertical Angle (α)
           </text>
-          <text x="328" y="128" fill="#FF7A1A" fontSize="11" fontWeight="600" fontFamily="Inter, sans-serif">
+          <text x="236" y="150" fill="#FF7A1A" fontSize="11" fontWeight="600" fontFamily="Inter, sans-serif">
             EDM Sight Line (Slope Distance)
           </text>
 

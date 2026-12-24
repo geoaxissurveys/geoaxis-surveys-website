@@ -12,7 +12,7 @@ export default function WhyGeoAxisSection() {
   return (
     <section
       aria-labelledby="why-heading"
-      className="relative py-[76px] sm:py-[92px] lg:py-[112px] bg-transparent border-b border-white/[0.11] overflow-x-clip"
+      className="relative py-[76px] sm:py-[92px] lg:py-[112px] bg-transparent border-b border-white/[0.06] overflow-x-clip"
     >
       {/* Subtle Ambient Background Texture */}
       <div

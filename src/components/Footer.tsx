@@ -18,7 +18,7 @@ export default function Footer() {
 
   return (
     <footer className="bg-transparent px-[10px] sm:px-[14px] pb-[10px] sm:pb-[14px]">
-      <div className="hk-glass text-white rounded-[28px] sm:rounded-[36px] overflow-hidden">
+      <div className="hk-glass-accent text-white rounded-[28px] sm:rounded-[36px] overflow-hidden">
       <div className="w-full max-w-[1400px] mx-auto px-[20px] sm:px-[28px] md:px-[32px] lg:px-[40px] xl:px-[48px] pt-[72px] pb-[36px]">
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-[36px] lg:gap-[40px] xl:gap-[52px] pb-[48px] border-b border-white/10">
           {/* Brand Column */}

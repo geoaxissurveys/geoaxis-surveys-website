@@ -88,7 +88,7 @@ export default function ServicesPage() {
       <SurveyingServicesSection />
 
       {/* Detailed Core Methodology & Deliverables Breakdown */}
-      <section className="py-[72px] sm:py-[88px] lg:py-[104px] bg-white/[0.02]">
+      <section className="py-[72px] sm:py-[88px] lg:py-[104px] bg-transparent">
         <div className="w-full max-w-[1400px] mx-auto px-[20px] sm:px-[28px] md:px-[32px] lg:px-[40px] xl:px-[48px]">
           <MotionReveal>
             <div className="mb-[48px]">

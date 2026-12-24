@@ -467,7 +467,7 @@ export default function GeoAxisChatbot() {
                 : { opacity: 0, y: 14, scale: 0.96 }
             }
             transition={{ duration: 0.22, ease: [0.22, 1, 0.36, 1] }}
-            className="fixed inset-[10px] bottom-[max(10px,env(safe-area-inset-bottom,0px))] sm:inset-auto sm:bottom-[88px] sm:right-[20px] sm:w-[404px] sm:max-w-[calc(100vw-40px)] sm:h-[min(620px,calc(100vh-112px))] z-50 flex flex-col rounded-[18px] bg-transparent border border-white/[0.11] shadow-[inset_0_1px_0_rgba(255,255,255,0.06),0_10px_30px_rgba(0,0,0,0.35)] overflow-hidden"
+            className="fixed inset-[10px] bottom-[max(10px,env(safe-area-inset-bottom,0px))] sm:inset-auto sm:bottom-[88px] sm:right-[20px] sm:w-[404px] sm:max-w-[calc(100vw-40px)] sm:h-[min(620px,calc(100vh-112px))] z-50 flex flex-col rounded-[22px] hk-panel overflow-hidden"
           >
             {/* Header */}
             <header className="shrink-0 flex items-center justify-between gap-[10px] px-[16px] py-[13px] bg-white/[0.02] border-b border-white/[0.11]">
@@ -824,9 +824,9 @@ export default function GeoAxisChatbot() {
                     onChange={(e) => setInputValue(e.target.value)}
                     onKeyDown={handleTextareaKeyDown}
                     disabled={isLoading}
-                    placeholder="Ask about services, site requirements, or a quote..."
+                    placeholder="Ask about services or a quote…"
                     aria-label="Message GeoAxis AI Assistant"
-                    className="w-full resize-none rounded-[18px] bg-transparent text-[#F5EFE9] placeholder-[#857A71] text-[13.5px] leading-[1.45] px-[12px] py-[10px] border border-white/[0.11] focus:border-[#E85D04] focus:outline-none transition-colors duration-150 max-h-[108px] disabled:opacity-60"
+                    className="w-full resize-none rounded-[18px] bg-white/[0.04] text-[#F5EFE9] placeholder-[#A89B90] text-[13.5px] leading-[1.45] px-[12px] py-[10px] border border-white/[0.11] focus:border-[#E85D04] focus:outline-none transition-colors duration-150 max-h-[108px] disabled:opacity-60"
                   />
                 </div>
 
@@ -861,7 +861,7 @@ export default function GeoAxisChatbot() {
                   >
                     Call
                   </a>
-                  <span aria-hidden="true" className="text-[#6E625A]">
+                  <span aria-hidden="true" className="text-[#8E8076]">
                     |
                   </span>
                   <a
@@ -872,7 +872,7 @@ export default function GeoAxisChatbot() {
                   >
                     WhatsApp
                   </a>
-                  <span aria-hidden="true" className="text-[#6E625A]">
+                  <span aria-hidden="true" className="text-[#8E8076]">
                     |
                   </span>
                   <a

@@ -333,7 +333,7 @@ export function CinematicPageHero({
   const prefersReducedMotion = Boolean(useReducedMotion());
 
   return (
-    <section className="relative overflow-hidden bg-transparent pt-[40px] pb-[56px] sm:pt-[56px] sm:pb-[72px] lg:pt-[72px] lg:pb-[88px]">
+    <section data-hero="" className="relative overflow-x-clip bg-transparent pt-[40px] pb-[56px] sm:pt-[56px] sm:pb-[72px] lg:pt-[72px] lg:pb-[88px]">
       <div aria-hidden="true" className="pointer-events-none absolute -top-[200px] right-[-10%] w-[760px] h-[560px] rounded-full bg-[radial-gradient(closest-side,rgba(232,93,4,0.28),transparent)] blur-[20px]" />
       <div className="relative z-10 w-full max-w-[1400px] mx-auto px-[20px] sm:px-[28px] md:px-[32px] lg:px-[40px] xl:px-[48px]">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-[32px] lg:gap-[48px] items-end">

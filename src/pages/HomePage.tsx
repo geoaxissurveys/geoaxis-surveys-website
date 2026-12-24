@@ -29,18 +29,9 @@ import SurveyingServicesSection from "../components/SurveyingServicesSection";
 import ProjectScopesSection from "../components/ProjectScopesSection";
 import WhyGeoAxisSection from "../components/WhyGeoAxisSection";
 import ContactFormSection from "../components/ContactFormSection";
+import HeroTotalStation from "../components/HeroTotalStation";
 
 const DELIVERABLE_ICONS = [FileCode2, FileText, Table2, MapPin];
-
-const TotalStation3D = React.lazy(() => import("../components/TotalStation3D"));
-
-function TotalStationPlaceholder() {
-  return (
-    <div className="absolute inset-0 flex items-center justify-center">
-      <div className="w-[38%] aspect-square rounded-full border border-white/[0.08] border-t-[#FF8A3D]/50 motion-safe:animate-spin [animation-duration:2.4s]" />
-    </div>
-  );
-}
 
 export default function HomePage() {
   const prefersReducedMotion = Boolean(useReducedMotion());
@@ -50,6 +41,7 @@ export default function HomePage() {
       {/* 1. Dark-glass portfolio hero: intro line, word-by-word headline, orbiting photo */}
       <section
         aria-labelledby="hero-heading"
+        data-hero=""
         className="relative overflow-x-clip pt-[36px] sm:pt-[56px] lg:pt-[64px] pb-[56px] sm:pb-[72px] lg:pb-[88px]"
       >
         <div
@@ -156,16 +148,14 @@ export default function HomePage() {
             >
               <div className="absolute inset-[8%_4%_18%] rounded-full bg-[radial-gradient(closest-side,rgba(232,93,4,0.46),rgba(232,93,4,0.12)_60%,transparent)] blur-[34px]" />
               <div className="absolute left-1/2 bottom-[10%] -translate-x-1/2 w-[58%] h-[9%] rounded-[50%] bg-[radial-gradient(closest-side,rgba(255,122,26,0.28),transparent)] blur-[10px]" />
-              <React.Suspense fallback={<TotalStationPlaceholder />}>
-                <TotalStation3D reducedMotion={prefersReducedMotion} />
-              </React.Suspense>
+              <HeroTotalStation reducedMotion={prefersReducedMotion} />
             </motion.div>
           </div>
         </div>
       </section>
 
       {/* Services marquee */}
-      <section aria-label="Surveying services we offer" className="hk-marquee-wrap bg-transparent py-[22px] sm:py-[28px] overflow-hidden border-y border-white/[0.11]">
+      <section aria-label="Surveying services we offer" className="hk-marquee-wrap bg-transparent py-[22px] sm:py-[28px] overflow-hidden border-y border-white/[0.06]">
         <div className="hk-marquee">
           {[0, 1].map((copy) => (
             <ul key={copy} aria-hidden={copy === 1} className="flex items-center list-none m-0 p-0 shrink-0">
@@ -197,7 +187,7 @@ export default function HomePage() {
       {/* 6. Survey Deliverables */}
       <section
         aria-labelledby="deliverables-heading"
-        className="py-[72px] sm:py-[88px] lg:py-[104px] bg-white/[0.02] border-b border-white/[0.11]"
+        className="py-[72px] sm:py-[88px] lg:py-[104px] bg-transparent border-b border-white/[0.06]"
       >
         <div className="w-full max-w-[1400px] mx-auto px-[20px] sm:px-[28px] md:px-[32px] lg:px-[40px] xl:px-[48px]">
           <MotionReveal>

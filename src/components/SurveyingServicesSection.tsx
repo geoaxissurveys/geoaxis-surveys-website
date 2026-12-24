@@ -132,7 +132,7 @@ export default function SurveyingServicesSection() {
     <section
       id="services"
       aria-labelledby="our-surveying-services-heading"
-      className="py-[76px] sm:py-[92px] lg:py-[110px] bg-transparent border-b border-white/[0.11] overflow-x-clip"
+      className="py-[76px] sm:py-[92px] lg:py-[110px] bg-transparent border-b border-white/[0.06] overflow-x-clip"
     >
       <div className="w-full max-w-[1400px] mx-auto px-[20px] sm:px-[28px] md:px-[32px] lg:px-[40px] xl:px-[48px]">
         {/* Section Heading */}
@@ -271,7 +271,7 @@ export default function SurveyingServicesSection() {
             exit={prefersReducedMotion ? undefined : { opacity: 0 }}
             transition={{ duration: 0.2 }}
             onClick={() => setActiveService(null)}
-            className="fixed inset-0 z-50 bg-black/60 backdrop-blur-[4px] flex items-center justify-center p-[16px] sm:p-[24px]"
+            className="fixed inset-0 z-50 bg-[#0D0907]/70 backdrop-blur-[6px] flex items-center justify-center p-[16px] sm:p-[24px]"
           >
             <motion.div
               role="dialog"
@@ -282,7 +282,7 @@ export default function SurveyingServicesSection() {
               exit={prefersReducedMotion ? undefined : { opacity: 0, scale: 0.96, y: 10 }}
               transition={{ duration: 0.25, ease: EASE_SMOOTH }}
               onClick={(e) => e.stopPropagation()}
-              className="w-full max-w-[680px] max-h-[90vh] overflow-y-auto bg-white/[0.05] backdrop-blur-xl rounded-[22px] border border-white/[0.11] shadow-[inset_0_1px_0_rgba(255,255,255,0.06),0_10px_30px_rgba(0,0,0,0.35)]"
+              className="w-full max-w-[680px] max-h-[90vh] overflow-y-auto hk-panel rounded-[22px]"
             >
               {/* Modal Top Image */}
               <div className="relative aspect-[16/9] w-full overflow-hidden bg-transparent">
@@ -300,7 +300,7 @@ export default function SurveyingServicesSection() {
                   type="button"
                   onClick={() => setActiveService(null)}
                   aria-label="Close service details"
-                  className="absolute top-[14px] right-[14px] w-[40px] h-[40px] rounded-[var(--radius-full)] bg-transparent text-[#F5EFE9] border border-white/15 flex items-center justify-center hover:bg-[#E85D04] hover:border-[#FF7A1A] transition-colors duration-200 cursor-pointer"
+                  className="absolute top-[14px] right-[14px] w-[40px] h-[40px] rounded-[var(--radius-full)] bg-[#0D0907]/65 backdrop-blur-md text-[#F5EFE9] border border-white/25 shadow-[0_4px_14px_rgba(0,0,0,0.45)] flex items-center justify-center hover:bg-[#E85D04] hover:border-[#FF7A1A] transition-colors duration-200 cursor-pointer"
                 >
                   <X className="w-[18px] h-[18px]" aria-hidden="true" />
                 </button>

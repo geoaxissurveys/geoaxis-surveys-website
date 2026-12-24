@@ -53,7 +53,7 @@ export default function AboutPage() {
       <AboutCompanySection showCta={false} />
 
       {/* Practice Overview & Corporate Profile Details */}
-      <section className="py-[72px] sm:py-[88px] lg:py-[100px] bg-transparent border-b border-white/[0.11]">
+      <section className="py-[72px] sm:py-[88px] lg:py-[100px] bg-transparent border-b border-white/[0.06]">
         <div className="w-full max-w-[1400px] mx-auto px-[20px] sm:px-[28px] md:px-[32px] lg:px-[40px] xl:px-[48px]">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-[36px] lg:gap-[48px] xl:gap-[56px] items-start">
             <MotionReveal className="lg:col-span-7 flex flex-col gap-[18px]">
@@ -124,7 +124,7 @@ export default function AboutPage() {
       {/* Quality Workflow */}
       <section
         id="methodology"
-        className="scroll-mt-[84px] py-[72px] sm:py-[88px] lg:py-[100px] bg-white/[0.02] border-b border-white/[0.11]"
+        className="scroll-mt-[84px] py-[72px] sm:py-[88px] lg:py-[100px] bg-transparent border-b border-white/[0.06]"
       >
         <div className="w-full max-w-[1400px] mx-auto px-[20px] sm:px-[28px] md:px-[32px] lg:px-[40px] xl:px-[48px]">
           <MotionReveal>

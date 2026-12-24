@@ -11,9 +11,20 @@ import { buildTotalStation, setupStudio } from "./ts07/buildTS07";
  * - prefers-reduced-motion: renders one static, nicely angled pose.
  */
 
-type Props = { className?: string; reducedMotion?: boolean };
+type Props = {
+  className?: string;
+  reducedMotion?: boolean;
+  /** Fires once the first frame has been drawn to the canvas. */
+  onReady?: () => void;
+  /** Fires when WebGL could not be started (the caller keeps its static poster). */
+  onFailed?: () => void;
+};
 
-export default function TotalStation3D({ className = "", reducedMotion = false }: Props) {
+export default function TotalStation3D({ className = "", reducedMotion = false, onReady, onFailed }: Props) {
+  const onReadyRef = useRef(onReady);
+  const onFailedRef = useRef(onFailed);
+  onReadyRef.current = onReady;
+  onFailedRef.current = onFailed;
   const wrapRef = useRef<HTMLDivElement>(null);
   const [ready, setReady] = useState(false);
   const [failed, setFailed] = useState(false);
@@ -27,6 +38,7 @@ export default function TotalStation3D({ className = "", reducedMotion = false }
       renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true, powerPreference: "high-performance" });
     } catch {
       setFailed(true);
+      onFailedRef.current?.();
       return;
     }
     renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
@@ -105,6 +117,7 @@ export default function TotalStation3D({ className = "", reducedMotion = false }
       if (firstFrame) {
         firstFrame = false;
         setReady(true);
+        onReadyRef.current?.();
       }
       raf = requestAnimationFrame(frame);
     };
@@ -124,6 +137,7 @@ export default function TotalStation3D({ className = "", reducedMotion = false }
       pose(BASE_ANGLE, -0.06, 0);
       renderer.render(scene, camera);
       setReady(true);
+      onReadyRef.current?.();
     }
 
     const io = new IntersectionObserver(
@@ -141,6 +155,8 @@ export default function TotalStation3D({ className = "", reducedMotion = false }
     const onLost = (e: Event) => {
       e.preventDefault();
       stop();
+      setReady(false);
+      onFailedRef.current?.();
     };
     renderer.domElement.addEventListener("webglcontextlost", onLost);
 
@@ -161,10 +177,6 @@ export default function TotalStation3D({ className = "", reducedMotion = false }
     <div
       ref={wrapRef}
       className={`absolute inset-0 transition-opacity duration-700 ${ready ? "opacity-100" : "opacity-0"} ${className}`}
-      style={{
-        WebkitMaskImage: "linear-gradient(to bottom, #000 62%, transparent 96%)",
-        maskImage: "linear-gradient(to bottom, #000 62%, transparent 96%)",
-      }}
       data-ts-ready={ready ? "1" : "0"}
       data-ts-failed={failed ? "1" : "0"}
     />

@@ -69,7 +69,7 @@ export default function ProjectScopesSection() {
     <section
       id="project-scopes"
       aria-labelledby="project-scopes-heading"
-      className="relative bg-transparent text-[#F5EFE9] border-y border-white/[0.11] overflow-x-clip"
+      className="relative bg-transparent text-[#F5EFE9] border-y border-white/[0.06] overflow-x-clip"
     >
       {/* Main Content Container */}
       <div className="relative z-10 w-full max-w-[1400px] mx-auto px-[20px] sm:px-[28px] md:px-[32px] lg:px-[40px] xl:px-[48px] py-[80px] sm:py-[96px] lg:py-[112px]">

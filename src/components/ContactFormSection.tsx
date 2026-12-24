@@ -134,7 +134,7 @@ export default function ContactFormSection({
     <section
       id="contact-form"
       aria-labelledby="contact-section-heading"
-      className="py-[72px] sm:py-[88px] lg:py-[104px] bg-white/[0.02] border-t border-white/[0.11]"
+      className="py-[72px] sm:py-[88px] lg:py-[104px] bg-transparent border-t border-white/[0.06]"
     >
       <div className="w-full max-w-[1400px] mx-auto px-[20px] sm:px-[28px] md:px-[32px] lg:px-[40px] xl:px-[48px]">
         {!compactHeader && (

@@ -34,7 +34,7 @@ export default function AboutCompanySection({ showCta = true }: AboutCompanySect
   return (
     <section
       aria-labelledby="about-company-heading"
-      className="py-[76px] sm:py-[92px] lg:py-[110px] bg-white/[0.02] border-b border-white/[0.11] overflow-x-clip"
+      className="py-[76px] sm:py-[92px] lg:py-[110px] bg-transparent border-b border-white/[0.06] overflow-x-clip"
     >
       <div className="w-full max-w-[1400px] mx-auto px-[20px] sm:px-[28px] md:px-[32px] lg:px-[40px] xl:px-[48px]">
         <div className="grid grid-cols-1 md:grid-cols-12 gap-[48px] md:gap-[36px] lg:gap-[56px] xl:gap-[72px] items-center">
