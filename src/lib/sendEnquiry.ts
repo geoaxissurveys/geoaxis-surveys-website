@@ -6,7 +6,7 @@
  */
 import { BRAND_INFO } from "../data/siteData";
 
-export const FORMSUBMIT_ENDPOINT = `https://formsubmit.co/ajax/${BRAND_INFO.email}`;
+export const FORMSUBMIT_ENDPOINT = `https://formsubmit.co/ajax/e28d7727c801f94b2663b09f8e927a30`;
 
 export type EnquirySource = "Website Chatbot" | "Website Contact Form";
 

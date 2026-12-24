@@ -319,7 +319,7 @@ export async function handleContact(rawBody: unknown, clientIp: string): Promise
     };
     if (cleanLandArea) emailPayload.land_area = cleanLandArea;
 
-    const emailResponse = await fetch(`https://formsubmit.co/ajax/${TARGET_EMAIL}`, {
+    const emailResponse = await fetch(`https://formsubmit.co/ajax/e28d7727c801f94b2663b09f8e927a30`, {
       method: "POST",
       headers: {
         "Content-Type": "application/json",
