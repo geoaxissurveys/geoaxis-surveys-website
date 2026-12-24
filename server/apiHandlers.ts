@@ -241,7 +241,9 @@ export async function handleChat(rawBody: unknown, clientIp: string): Promise<Ap
 }
 
 /* ------------------------------------------------------------------ */
-/* POST /api/contact                                                   */
+/* POST /api/contact  (legacy fallback, not called by the site: FormSubmit
+   blocks server-side requests via Cloudflare, so the browser posts directly
+   in src/lib/sendEnquiry.ts)                                          */
 /* ------------------------------------------------------------------ */
 
 const SOURCE_LABELS: Record<string, string> = {

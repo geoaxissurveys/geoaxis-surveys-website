@@ -14,6 +14,7 @@ import {
   X,
 } from "lucide-react";
 import { GEOAXIS_LOGO_SRC } from "./GeoAxisLogo";
+import { sendEnquiry } from "../lib/sendEnquiry";
 import { BRAND_INFO, buildWhatsAppUrl } from "../data/siteData";
 import {
   advanceLead,
@@ -350,13 +351,19 @@ export default function GeoAxisChatbot() {
     );
     let ok = false;
     try {
-      const response = await fetch("/api/contact", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(leadContactPayload(data, honeypot)),
+      const p = leadContactPayload(data, honeypot);
+      const result = await sendEnquiry({
+        name: p.name,
+        phone: p.phone,
+        email: p.email,
+        service: p.service,
+        location: p.location,
+        landArea: p.landArea,
+        message: p.message,
+        source: "Website Chatbot",
+        honeypot: p._hp,
       });
-      const result = (await response.json().catch(() => null)) as { success?: boolean } | null;
-      ok = response.ok && Boolean(result?.success);
+      ok = result.ok;
     } catch {
       ok = false;
     }

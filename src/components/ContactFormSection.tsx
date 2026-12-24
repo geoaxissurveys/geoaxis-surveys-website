@@ -3,6 +3,7 @@ import { Send, Loader2, CheckCircle2, AlertCircle, Phone, Mail, MessageCircle, M
 import { BRAND_INFO, CORE_SERVICES_CATALOG, SURVEY_SERVICES, buildWhatsAppUrl } from "../data/siteData";
 import { Button, ButtonLink, SectionHeading, MotionReveal } from "./ui/Primitives";
 import SocialLinks from "./SocialLinks";
+import { sendEnquiry } from "../lib/sendEnquiry";
 
 interface ContactFormSectionProps {
   initialService?: string;
@@ -35,6 +36,7 @@ export default function ContactFormSection({
 
   const [fieldErrors, setFieldErrors] = useState<Record<string, string>>({});
   const [submissionError, setSubmissionError] = useState("");
+  const [honeypot, setHoneypot] = useState("");
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [submitted, setSubmitted] = useState(false);
 
@@ -91,22 +93,19 @@ export default function ContactFormSection({
     setIsSubmitting(true);
 
     try {
-      const response = await fetch("/api/contact", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({
-          name: name.trim(),
-          phone: phone.trim(),
-          email: email.trim(),
-          service: selectedServiceName,
-          location: location.trim(),
-          message: message.trim(),
-        }),
+      const result = await sendEnquiry({
+        name,
+        phone,
+        email,
+        service: selectedServiceName,
+        location,
+        message,
+        source: "Website Contact Form",
+        honeypot,
       });
 
-      if (!response.ok) {
-        const data = await response.json().catch(() => null);
-        throw new Error(data?.error || "Unable to send your request.");
+      if (!result.ok) {
+        throw new Error(result.error);
       }
 
       setSubmitted(true);
@@ -120,7 +119,7 @@ export default function ContactFormSection({
       setSubmissionError(
         err instanceof Error && err.message
           ? err.message
-          : "Unable to send your request. Please try again or contact us directly."
+          : "Unable to send your request. Please try again, or reach us on WhatsApp."
       );
     } finally {
       setIsSubmitting(false);
@@ -193,6 +192,17 @@ export default function ContactFormSection({
                 </div>
               ) : (
                 <form onSubmit={handleSubmit} noValidate className="flex flex-col gap-[20px]">
+                  {/* Hidden spam honeypot */}
+                  <input
+                    type="text"
+                    name="_honey"
+                    tabIndex={-1}
+                    autoComplete="off"
+                    aria-hidden="true"
+                    value={honeypot}
+                    onChange={(e) => setHoneypot(e.target.value)}
+                    className="hidden"
+                  />
                   <div>
                     <h3 className="type-subsection-title text-[#F5EFE9] m-0">
                       Quotation Request Form

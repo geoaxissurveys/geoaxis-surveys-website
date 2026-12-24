@@ -521,7 +521,7 @@ export function leadWhatsAppUrl(data: ChatLeadSummary): string {
   return `https://wa.me/${BRAND_INFO.whatsappNumber}?text=${encodeURIComponent(leadSummaryText(data))}`;
 }
 
-/** Body for POST /api/contact. */
+/** Lead fields for sendEnquiry (also matches the legacy /api/contact body). */
 export function leadContactPayload(data: ChatLeadSummary, hp = "") {
   return {
     name: data.name ?? "",
