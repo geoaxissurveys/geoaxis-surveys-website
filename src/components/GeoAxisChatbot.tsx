@@ -7,7 +7,6 @@ import {
   Mail,
   MessageCircle,
   MessageSquare,
-  Minus,
   Phone,
   RefreshCw,
   RotateCcw,
@@ -16,49 +15,108 @@ import {
 } from "lucide-react";
 import { GEOAXIS_LOGO_SRC } from "./GeoAxisLogo";
 import { BRAND_INFO, buildWhatsAppUrl } from "../data/siteData";
-
-interface LeadSummary {
-  name?: string;
-  phone?: string;
-  email?: string;
-  location?: string;
-  landArea?: string;
-  service?: string;
-  requirements?: string;
-}
+import {
+  advanceLead,
+  answerFaq,
+  detectLanguage,
+  leadContactPayload,
+  leadWhatsAppUrl,
+  matchService,
+  resolveReplyLanguage,
+  startLead,
+  type ChatLang,
+  type ChatLeadSummary,
+  type LeadState,
+} from "../lib/chatKnowledge";
 
 interface ChatMessage {
   id: string;
   role: "user" | "model";
   text: string;
-  readyForConfirmation?: boolean;
+  /** Part of the step-by-step lead capture (never sent to the AI). */
+  lead?: boolean;
+  options?: string[];
   offerDirectContact?: boolean;
-  leadSummary?: LeadSummary;
-  enquiryStatus?: "idle" | "submitting" | "submitted" | "error";
-  enquiryError?: string;
+  leadCard?: ChatLeadSummary;
+  leadStatus?: "sending" | "sent" | "error";
 }
 
-const WELCOME_MESSAGE =
-  "Hello! Welcome to GeoAxis Surveys. I'm your virtual survey assistant. I can help you explore our surveying services, understand project requirements and connect with our team.";
+const WELCOME: Record<ChatLang, string> = {
+  en: "Hello! Welcome to GeoAxis Surveys. Ask me about our survey services, deliverables or service area, or get a quote in a few quick steps.",
+  kn: "ನಮಸ್ಕಾರ! GeoAxis Surveys ಗೆ ಸ್ವಾಗತ. ನಮ್ಮ ಸರ್ವೆ ಸೇವೆಗಳು, ಡ್ರಾಯಿಂಗ್‌ಗಳು ಅಥವಾ ಸೇವಾ ಪ್ರದೇಶದ ಬಗ್ಗೆ ಕೇಳಿ, ಅಥವಾ ಕೆಲವೇ ಹಂತಗಳಲ್ಲಿ ಕೊಟೇಶನ್ ಪಡೆಯಿರಿ.",
+};
 
-const SUGGESTED_PROMPTS = [
-  "What surveying services do you provide?",
-  "I need a topographical survey.",
-  "I need land boundary marking.",
-  "I need building layout marking.",
-  "How can I get a quotation?",
-  "Contact GeoAxis Surveys.",
-];
+const SUGGESTED_PROMPTS: Record<ChatLang, string[]> = {
+  en: [
+    "What surveying services do you provide?",
+    "I need a survey quote",
+    "What deliverables do I get?",
+    "Which areas do you cover?",
+    "How much does a survey cost?",
+    "Contact GeoAxis Surveys",
+  ],
+  kn: [
+    "ನಿಮ್ಮ ಸರ್ವೆ ಸೇವೆಗಳು ಯಾವುವು?",
+    "ಸರ್ವೆ ಕೊಟೇಶನ್ ಬೇಕು",
+    "ಡ್ರಾಯಿಂಗ್ ಏನೇನು ಸಿಗುತ್ತದೆ?",
+    "ನೀವು ಎಲ್ಲಿ ಸರ್ವೆ ಮಾಡುತ್ತೀರಿ?",
+    "ಸರ್ವೆಗೆ ಎಷ್ಟು ಖರ್ಚು?",
+    "ನಿಮ್ಮ ಫೋನ್ ನಂಬರ್ ಕೊಡಿ",
+  ],
+};
+
+const UI_TEXT: Record<ChatLang, Record<string, string>> = {
+  en: {
+    quick: "Quick Questions",
+    placeholder: "Ask about services or a quote…",
+    status: "Online · Survey Support",
+    summaryTitle: "Survey Request Summary",
+    name: "Name",
+    phone: "Phone",
+    location: "Site location",
+    service: "Survey type",
+    land: "Land size",
+    notSpecified: "Not specified",
+    sendWa: "Send on WhatsApp",
+    edit: "Edit details",
+    sending: "Sending details to GeoAxis team…",
+    sent: "Details also sent to the GeoAxis team by email.",
+    sendError: "Couldn't email the team. Please use WhatsApp.",
+    retry: "Retry",
+    cancelled: "No problem, I've stopped collecting details. Ask me anything else.",
+  },
+  kn: {
+    quick: "ತ್ವರಿತ ಪ್ರಶ್ನೆಗಳು",
+    placeholder: "ಸೇವೆ ಅಥವಾ ಕೊಟೇಶನ್ ಬಗ್ಗೆ ಕೇಳಿ…",
+    status: "ಆನ್‌ಲೈನ್ · ಸರ್ವೆ ಸಹಾಯ",
+    summaryTitle: "ಸರ್ವೆ ವಿನಂತಿ ಸಾರಾಂಶ",
+    name: "ಹೆಸರು",
+    phone: "ಫೋನ್",
+    location: "ಸೈಟ್ ಸ್ಥಳ",
+    service: "ಸರ್ವೆ ಪ್ರಕಾರ",
+    land: "ಜಮೀನಿನ ಗಾತ್ರ",
+    notSpecified: "ನೀಡಿಲ್ಲ",
+    sendWa: "ವಾಟ್ಸಾಪ್‌ನಲ್ಲಿ ಕಳುಹಿಸಿ",
+    edit: "ವಿವರ ಬದಲಿಸಿ",
+    sending: "ವಿವರಗಳನ್ನು GeoAxis ತಂಡಕ್ಕೆ ಕಳುಹಿಸಲಾಗುತ್ತಿದೆ…",
+    sent: "ವಿವರಗಳನ್ನು ಇಮೇಲ್ ಮೂಲಕವೂ GeoAxis ತಂಡಕ್ಕೆ ಕಳುಹಿಸಲಾಗಿದೆ.",
+    sendError: "ಇಮೇಲ್ ಕಳುಹಿಸಲಾಗಲಿಲ್ಲ. ದಯವಿಟ್ಟು ವಾಟ್ಸಾಪ್ ಬಳಸಿ.",
+    retry: "ಮತ್ತೆ ಪ್ರಯತ್ನಿಸಿ",
+    cancelled: "ಸರಿ, ವಿವರ ತೆಗೆದುಕೊಳ್ಳುವುದನ್ನು ನಿಲ್ಲಿಸಿದ್ದೇನೆ. ಬೇರೆ ಏನಾದರೂ ಕೇಳಿ.",
+  },
+};
+
+const CANCEL_RE = /^(cancel|stop|exit|quit|beda|bedа|ಬೇಡ|ರದ್ದು)$/i;
 
 const MAX_INPUT_LENGTH = 1200;
 const MAX_HISTORY_TO_SEND = 14;
 
+function newId(prefix: string) {
+  return `${prefix}-${Date.now()}-${Math.random().toString(36).slice(2, 7)}`;
+}
+
 function createWelcomeMessage(): ChatMessage {
-  return {
-    id: "welcome-msg",
-    role: "model",
-    text: WELCOME_MESSAGE,
-  };
+  return { id: "welcome-msg", role: "model", text: "" };
 }
 
 function renderSafeMessageText(text: string): React.ReactNode {
@@ -140,6 +198,93 @@ function DirectContactActions({ compact = false }: { compact?: boolean }) {
   );
 }
 
+function LeadSummaryCard({
+  data,
+  status,
+  text,
+  onRetry,
+  onEdit,
+  disabled,
+}: {
+  data: ChatLeadSummary;
+  status?: ChatMessage["leadStatus"];
+  text: Record<string, string>;
+  onRetry: () => void;
+  onEdit: () => void;
+  disabled: boolean;
+}) {
+  const rows: [string, string][] = [
+    [text.name, data.name ?? ""],
+    [text.phone, data.phone ?? ""],
+    [text.location, data.location ?? ""],
+    [text.service, data.service ?? ""],
+    [text.land, data.landArea || text.notSpecified],
+  ];
+  return (
+    <div className="mt-[10px] w-full max-w-[94%] rounded-[22px] bg-white/[0.03] backdrop-blur-xl border border-[#E85D04]/45 p-[14px] shadow-[inset_0_1px_0_rgba(255,255,255,0.06),0_10px_30px_rgba(0,0,0,0.35)]">
+      <div className="flex items-center gap-[8px] pb-[10px] border-b border-white/[0.11]">
+        <CheckCircle2 className="w-[15px] h-[15px] text-[#FF8A3D] shrink-0" aria-hidden="true" />
+        <span className="font-heading text-[13px] font-semibold text-[#F5EFE9] tracking-[-0.01em]">
+          {text.summaryTitle}
+        </span>
+      </div>
+
+      <dl className="mt-[10px] space-y-[6px] text-[12.5px]">
+        {rows.map(([label, value]) => (
+          <div key={label} className="flex justify-between gap-[12px]">
+            <dt className="text-[#A89B90] shrink-0">{label}</dt>
+            <dd className="text-[#F5EFE9] text-right font-medium break-words min-w-0">{value}</dd>
+          </div>
+        ))}
+      </dl>
+
+      <div className="mt-[12px] flex flex-wrap items-center gap-[8px]">
+        <a
+          href={leadWhatsAppUrl(data)}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="flex-1 min-w-[170px] inline-flex items-center justify-center gap-[7px] px-[12px] py-[10px] rounded-[14px] bg-[#25D366] hover:bg-[#2EE577] text-[#061522] text-[13px] font-semibold transition-colors duration-200"
+        >
+          <MessageCircle className="w-[16px] h-[16px] shrink-0" aria-hidden="true" />
+          <span>{text.sendWa}</span>
+        </a>
+        <button
+          type="button"
+          disabled={disabled}
+          onClick={onEdit}
+          className="px-[12px] py-[10px] rounded-[14px] bg-white/[0.06] hover:bg-white/[0.08] text-[#C9BEB4] hover:text-[#F5EFE9] text-[12.5px] font-medium border border-white/[0.11] transition-colors duration-200 disabled:opacity-50 cursor-pointer"
+        >
+          {text.edit}
+        </button>
+      </div>
+
+      <div className="mt-[10px] text-[11.5px] leading-[1.45]" aria-live="polite">
+        {status === "sending" && (
+          <span className="inline-flex items-center gap-[6px] text-[#A89B90]">
+            <Loader2 className="w-[13px] h-[13px] animate-spin" aria-hidden="true" />
+            {text.sending}
+          </span>
+        )}
+        {status === "sent" && (
+          <span className="inline-flex items-center gap-[6px] text-emerald-300">
+            <CheckCircle2 className="w-[13px] h-[13px]" aria-hidden="true" />
+            {text.sent}
+          </span>
+        )}
+        {status === "error" && (
+          <span className="inline-flex flex-wrap items-center gap-[6px] text-red-200">
+            <AlertCircle className="w-[13px] h-[13px]" aria-hidden="true" />
+            {text.sendError}
+            <button type="button" onClick={onRetry} className="underline underline-offset-2 hover:text-white cursor-pointer">
+              {text.retry}
+            </button>
+          </span>
+        )}
+      </div>
+    </div>
+  );
+}
+
 export default function GeoAxisChatbot() {
   const prefersReducedMotion = useReducedMotion();
   const [isOpen, setIsOpen] = useState(false);
@@ -151,11 +296,14 @@ export default function GeoAxisChatbot() {
   const [isLoading, setIsLoading] = useState(false);
   const [apiError, setApiError] = useState<string | null>(null);
   const [lastFailedPrompt, setLastFailedPrompt] = useState<string | null>(null);
+  const [lang, setLang] = useState<ChatLang>("en");
+  const [lead, setLead] = useState<LeadState | null>(null);
 
   const messagesEndRef = useRef<HTMLDivElement | null>(null);
   const textareaRef = useRef<HTMLTextAreaElement | null>(null);
 
   const hasUserMessages = messages.some((m) => m.role === "user");
+  const t = UI_TEXT[lang];
 
   // Auto-scroll to latest message
   useEffect(() => {
@@ -196,6 +344,72 @@ export default function GeoAxisChatbot() {
     el.style.height = `${Math.min(el.scrollHeight, 108)}px`;
   }, [inputValue]);
 
+  async function submitLead(messageId: string, data: ChatLeadSummary) {
+    setMessages((prev) =>
+      prev.map((m) => (m.id === messageId ? { ...m, leadStatus: "sending" } : m))
+    );
+    let ok = false;
+    try {
+      const response = await fetch("/api/contact", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(leadContactPayload(data, honeypot)),
+      });
+      const result = (await response.json().catch(() => null)) as { success?: boolean } | null;
+      ok = response.ok && Boolean(result?.success);
+    } catch {
+      ok = false;
+    }
+    setMessages((prev) =>
+      prev.map((m) => (m.id === messageId ? { ...m, leadStatus: ok ? "sent" : "error" } : m))
+    );
+  }
+
+  function beginLead(replyLang: ChatLang, seedText: string, intro?: ChatMessage) {
+    const svc = matchService(seedText);
+    const turn = startLead(replyLang, svc ? { service: svc.name } : undefined);
+    setLead(turn.state);
+    setMessages((prev) => [
+      ...prev,
+      ...(intro ? [intro] : []),
+      { id: newId("lead"), role: "model", text: turn.reply, lead: true, options: turn.options },
+    ]);
+  }
+
+  function handleLeadAnswer(state: LeadState, text: string, replyLang: ChatLang) {
+    if (CANCEL_RE.test(text.trim())) {
+      setLead(null);
+      setMessages((prev) => [
+        ...prev,
+        { id: newId("lead"), role: "model", text: UI_TEXT[replyLang].cancelled, lead: true },
+      ]);
+      return;
+    }
+    const turn = advanceLead(state, text, replyLang);
+    if (turn.state.step === "done") {
+      setLead(null);
+      const cardId = newId("leadcard");
+      setMessages((prev) => [
+        ...prev,
+        {
+          id: cardId,
+          role: "model",
+          text: turn.reply,
+          lead: true,
+          leadCard: turn.state.data,
+          leadStatus: "sending",
+        },
+      ]);
+      void submitLead(cardId, turn.state.data);
+      return;
+    }
+    setLead(turn.state);
+    setMessages((prev) => [
+      ...prev,
+      { id: newId("lead"), role: "model", text: turn.reply, lead: true, options: turn.options },
+    ]);
+  }
+
   async function sendMessage(rawText: string, isRetry = false) {
     const trimmed = rawText.trim();
     if (!trimmed || isLoading) return;
@@ -204,173 +418,105 @@ export default function GeoAxisChatbot() {
     setApiError(null);
     setLastFailedPrompt(null);
 
-    let updatedMessages: ChatMessage[];
-    if (isRetry) {
-      updatedMessages = messages;
-    } else {
+    // The user's own writing switches the chat language (Kannada script or Kanglish → ಕನ್ನಡ).
+    const detected = detectLanguage(clipped);
+    if (detected && detected !== lang) setLang(detected);
+    const replyLang = resolveReplyLanguage(clipped, lang);
+
+    let updatedMessages: ChatMessage[] = messages;
+    if (!isRetry) {
       const userMsg: ChatMessage = {
-        id: `user-${Date.now()}-${Math.random().toString(36).slice(2, 7)}`,
+        id: newId("user"),
         role: "user",
         text: clipped,
+        lead: Boolean(lead),
       };
       updatedMessages = [...messages, userMsg];
       setMessages(updatedMessages);
       setInputValue("");
     }
 
+    // Step-by-step lead capture runs entirely in the browser.
+    if (lead) {
+      handleLeadAnswer(lead, clipped, replyLang);
+      return;
+    }
+
     setIsLoading(true);
 
+    const localFallback = () => {
+      const faq = answerFaq(clipped, replyLang);
+      const reply: ChatMessage = {
+        id: newId("model"),
+        role: "model",
+        text: faq.reply,
+        offerDirectContact: faq.offerDirectContact,
+      };
+      if (faq.startLead) beginLead(replyLang, clipped, reply);
+      else setMessages((prev) => [...prev, reply]);
+    };
+
     try {
-      // Build recent valid history excluding the static welcome greeting so conversation always starts cleanly
+      // Lead-capture turns (names, phone numbers) are never sent to the AI.
       const conversationTurns = updatedMessages
-        .filter((m) => m.id !== "welcome-msg")
+        .filter((m) => m.id !== "welcome-msg" && !m.lead && m.text)
         .slice(-MAX_HISTORY_TO_SEND)
-        .map((m) => ({
-          role: m.role,
-          text: m.text,
-        }));
+        .map((m) => ({ role: m.role, text: m.text }));
 
       const response = await fetch("/api/chat", {
         method: "POST",
-        headers: {
-          "Content-Type": "application/json",
-        },
+        headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
           messages: conversationTurns,
+          lang: replyLang,
           _hp: honeypot,
         }),
       });
 
       const data = (await response.json().catch(() => null)) as {
         reply?: string;
-        readyForConfirmation?: boolean;
+        startLead?: boolean;
         offerDirectContact?: boolean;
-        leadSummary?: LeadSummary;
         error?: string;
       } | null;
 
-      if (!response.ok || !data?.reply) {
-        const errMsg =
-          data?.error ||
-          "Unable to reach GeoAxis AI Assistant right now. Please try again or contact our team directly.";
-        setApiError(errMsg);
+      if (response.status === 429 && data?.error) {
+        setApiError(data.error);
         setLastFailedPrompt(clipped);
         return;
       }
 
+      if (!response.ok || !data?.reply) {
+        // API unreachable or misconfigured: answer from the built-in FAQ instead of failing.
+        localFallback();
+        return;
+      }
+
       const botMessage: ChatMessage = {
-        id: `model-${Date.now()}-${Math.random().toString(36).slice(2, 7)}`,
+        id: newId("model"),
         role: "model",
         text: data.reply,
-        readyForConfirmation: Boolean(data.readyForConfirmation),
         offerDirectContact: Boolean(data.offerDirectContact),
-        leadSummary: data.leadSummary,
-        enquiryStatus: "idle",
       };
 
-      setMessages((prev) => [...prev, botMessage]);
+      if (data.startLead) beginLead(replyLang, clipped, botMessage);
+      else setMessages((prev) => [...prev, botMessage]);
     } catch {
-      setApiError(
-        "Network connection issue. Please check your connection and retry, or contact GeoAxis Surveys directly."
-      );
-      setLastFailedPrompt(clipped);
+      localFallback();
     } finally {
       setIsLoading(false);
     }
   }
 
-  async function handleConfirmEnquiry(messageId: string, summary: LeadSummary) {
-    setMessages((prev) =>
-      prev.map((m) =>
-        m.id === messageId
-          ? { ...m, enquiryStatus: "submitting", enquiryError: undefined }
-          : m
-      )
-    );
-
-    const compiledDetails = [
-      summary.requirements
-        ? `Project Requirements: ${summary.requirements}`
-        : `Survey enquiry requested via GeoAxis AI Assistant for ${summary.service || "Land Surveying"}.`,
-      summary.landArea ? `Land Area: ${summary.landArea}` : null,
-      summary.location ? `Site Location: ${summary.location}` : null,
-    ]
-      .filter(Boolean)
-      .join("\n");
-
-    try {
-      const response = await fetch("/api/contact", {
-        method: "POST",
-        headers: {
-          "Content-Type": "application/json",
-        },
-        body: JSON.stringify({
-          name: summary.name || "",
-          phone: summary.phone || "",
-          email: summary.email || "",
-          service: summary.service || "Land Survey Enquiry",
-          location: summary.location || "",
-          landArea: summary.landArea || "",
-          message: compiledDetails,
-          source: "GeoAxis AI Assistant",
-          _hp: honeypot,
-        }),
-      });
-
-      const data = (await response.json().catch(() => null)) as {
-        success?: boolean;
-        error?: string;
-      } | null;
-
-      if (!response.ok || !data?.success) {
-        setMessages((prev) =>
-          prev.map((m) =>
-            m.id === messageId
-              ? {
-                  ...m,
-                  enquiryStatus: "error",
-                  enquiryError:
-                    data?.error ||
-                    "We could not submit your enquiry right now. Please try again or reach us directly.",
-                }
-              : m
-          )
-        );
-        return;
-      }
-
-      setMessages((prev) => [
-        ...prev.map((m) =>
-          m.id === messageId
-            ? { ...m, enquiryStatus: "submitted" as const, enquiryError: undefined }
-            : m
-        ),
-        {
-          id: `confirm-ack-${Date.now()}`,
-          role: "model",
-          text: "Thank you! Your survey enquiry has been submitted to GeoAxis Surveys. Our team will review your site details and get in touch with you shortly.",
-          offerDirectContact: true,
-        },
-      ]);
-    } catch {
-      setMessages((prev) =>
-        prev.map((m) =>
-          m.id === messageId
-            ? {
-                ...m,
-                enquiryStatus: "error",
-                enquiryError:
-                  "Network error while submitting your enquiry. Please try again or contact us directly.",
-              }
-            : m
-        )
-      );
-    }
+  function handleEditLead(data: ChatLeadSummary) {
+    if (isLoading) return;
+    beginLead(lang, data.service ?? "");
   }
 
   function handleResetConversation() {
     if (isLoading) return;
     setMessages([createWelcomeMessage()]);
+    setLead(null);
     setApiError(null);
     setLastFailedPrompt(null);
     setInputValue("");
@@ -486,7 +632,7 @@ export default function GeoAxisChatbot() {
                   <div className="flex items-center gap-[6px] mt-[3px]">
                     <span className="w-[7px] h-[7px] rounded-full bg-emerald-400 shrink-0" />
                     <span className="text-[11.5px] text-[#A89B90] truncate">
-                      Online · Survey Support
+                      {t.status}
                     </span>
                   </div>
                 </div>
@@ -505,15 +651,6 @@ export default function GeoAxisChatbot() {
                     <RotateCcw className="w-[15px] h-[15px]" aria-hidden="true" />
                   </button>
                 )}
-                <button
-                  type="button"
-                  onClick={() => setIsOpen(false)}
-                  title="Minimize chat"
-                  aria-label="Minimize chat"
-                  className="w-[34px] h-[34px] rounded-[8px] text-[#A89B90] hover:text-[#F5EFE9] hover:bg-white/[0.06] flex items-center justify-center transition-colors duration-150 cursor-pointer"
-                >
-                  <Minus className="w-[17px] h-[17px]" aria-hidden="true" />
-                </button>
                 <button
                   type="button"
                   onClick={() => setIsOpen(false)}
@@ -550,7 +687,7 @@ export default function GeoAxisChatbot() {
                           : "bg-white/[0.05] backdrop-blur-xl text-[#DDD3CA] border border-white/[0.11] rounded-bl-[4px]"
                       }`}
                     >
-                      {renderSafeMessageText(msg.text)}
+                      {renderSafeMessageText(msg.id === "welcome-msg" ? WELCOME[lang] : msg.text)}
 
                       {/* Direct Contact Quick Links when appropriate */}
                       {!isUser && msg.offerDirectContact && (
@@ -558,145 +695,33 @@ export default function GeoAxisChatbot() {
                       )}
                     </div>
 
-                    {/* Structured Enquiry Confirmation Card */}
-                    {!isUser && msg.readyForConfirmation && msg.leadSummary && (
-                      <div className="mt-[10px] w-full max-w-[94%] rounded-[22px] bg-white/[0.02] border border-[#E85D04]/45 p-[14px] shadow-[inset_0_1px_0_rgba(255,255,255,0.06),0_10px_30px_rgba(0,0,0,0.35)]">
-                        <div className="flex items-center justify-between gap-[8px] pb-[10px] border-b border-white/[0.11]">
-                          <span className="font-heading text-[13px] font-semibold text-[#F5EFE9] tracking-[-0.01em]">
-                            Confirm Enquiry Summary
-                          </span>
-                          <span className="text-[11px] font-medium uppercase tracking-[0.06em] text-[#FF8A3D]">
-                            Review Before Sending
-                          </span>
+                    {/* Quick-reply chips for the current lead step */}
+                    {!isUser && msg.options && msg.options.length > 0 && lead &&
+                      messages[messages.length - 1]?.id === msg.id && (
+                        <div className="mt-[8px] flex flex-wrap gap-[6px] max-w-[94%]">
+                          {msg.options.map((opt) => (
+                            <button
+                              key={opt}
+                              type="button"
+                              onClick={() => sendMessage(opt)}
+                              className="px-[10px] py-[6px] rounded-[12px] bg-white/[0.05] backdrop-blur-xl hover:bg-white/[0.08] text-[#C9BEB4] hover:text-[#F5EFE9] text-[12px] leading-[1.3] border border-white/[0.11] hover:border-[#E85D04]/60 transition-colors duration-150 cursor-pointer"
+                            >
+                              {opt}
+                            </button>
+                          ))}
                         </div>
+                      )}
 
-                        <dl className="mt-[10px] space-y-[6px] text-[12.5px]">
-                          {msg.leadSummary.name && (
-                            <div className="flex justify-between gap-[12px]">
-                              <dt className="text-[#A89B90] shrink-0">Name</dt>
-                              <dd className="text-[#F5EFE9] text-right font-medium break-words">
-                                {msg.leadSummary.name}
-                              </dd>
-                            </div>
-                          )}
-                          {msg.leadSummary.phone && (
-                            <div className="flex justify-between gap-[12px]">
-                              <dt className="text-[#A89B90] shrink-0">Phone</dt>
-                              <dd className="text-[#F5EFE9] text-right font-medium">
-                                {msg.leadSummary.phone}
-                              </dd>
-                            </div>
-                          )}
-                          {msg.leadSummary.email && (
-                            <div className="flex justify-between gap-[12px]">
-                              <dt className="text-[#A89B90] shrink-0">Email</dt>
-                              <dd className="text-[#F5EFE9] text-right break-all">
-                                {msg.leadSummary.email}
-                              </dd>
-                            </div>
-                          )}
-                          {msg.leadSummary.service && (
-                            <div className="flex justify-between gap-[12px]">
-                              <dt className="text-[#A89B90] shrink-0">Service</dt>
-                              <dd className="text-[#F5EFE9] text-right font-medium">
-                                {msg.leadSummary.service}
-                              </dd>
-                            </div>
-                          )}
-                          {msg.leadSummary.location && (
-                            <div className="flex justify-between gap-[12px]">
-                              <dt className="text-[#A89B90] shrink-0">Location</dt>
-                              <dd className="text-[#F5EFE9] text-right">
-                                {msg.leadSummary.location}
-                              </dd>
-                            </div>
-                          )}
-                          {msg.leadSummary.landArea && (
-                            <div className="flex justify-between gap-[12px]">
-                              <dt className="text-[#A89B90] shrink-0">Land Area</dt>
-                              <dd className="text-[#F5EFE9] text-right">
-                                {msg.leadSummary.landArea}
-                              </dd>
-                            </div>
-                          )}
-                          {msg.leadSummary.requirements && (
-                            <div className="pt-[6px] border-t border-white/[0.11]">
-                              <dt className="text-[#A89B90] mb-[2px]">
-                                Project Notes
-                              </dt>
-                              <dd className="text-[#C9BEB4] leading-[1.45]">
-                                {msg.leadSummary.requirements}
-                              </dd>
-                            </div>
-                          )}
-                        </dl>
-
-                        {msg.enquiryStatus === "submitted" ? (
-                          <div className="mt-[12px] flex items-center gap-[8px] px-[10px] py-[8px] rounded-[14px] bg-emerald-500/12 border border-emerald-400/35 text-emerald-300 text-[12.5px] font-medium">
-                            <CheckCircle2
-                              className="w-[16px] h-[16px] shrink-0"
-                              aria-hidden="true"
-                            />
-                            <span>
-                              Enquiry confirmed and sent to GeoAxis Surveys.
-                            </span>
-                          </div>
-                        ) : (
-                          <>
-                            <p className="mt-[10px] text-[11.5px] text-[#A89B90] leading-[1.45]">
-                              By clicking confirm, your contact and project details will
-                              be sent to GeoAxis Surveys so our team can prepare your
-                              quotation.
-                            </p>
-
-                            {msg.enquiryStatus === "error" && msg.enquiryError && (
-                              <div className="mt-[8px] flex items-start gap-[6px] p-[8px] rounded-[8px] bg-red-500/12 border border-red-400/35 text-red-200 text-[12px]">
-                                <AlertCircle
-                                  className="w-[14px] h-[14px] shrink-0 mt-[2px]"
-                                  aria-hidden="true"
-                                />
-                                <span>{msg.enquiryError}</span>
-                              </div>
-                            )}
-
-                            <div className="mt-[12px] flex flex-wrap items-center gap-[8px]">
-                              <button
-                                type="button"
-                                disabled={msg.enquiryStatus === "submitting"}
-                                onClick={() =>
-                                  handleConfirmEnquiry(msg.id, msg.leadSummary!)
-                                }
-                                className="flex-1 min-w-[165px] inline-flex items-center justify-center gap-[6px] px-[12px] py-[9px] rounded-[14px] bg-[#E85D04] hover:bg-[#FF7A1A] text-white text-[12.5px] font-semibold transition-colors duration-200 disabled:opacity-60 cursor-pointer"
-                              >
-                                {msg.enquiryStatus === "submitting" ? (
-                                  <>
-                                    <Loader2
-                                      className="w-[14px] h-[14px] animate-spin"
-                                      aria-hidden="true"
-                                    />
-                                    <span>Submitting...</span>
-                                  </>
-                                ) : (
-                                  <span>Confirm &amp; Submit Enquiry</span>
-                                )}
-                              </button>
-
-                              <button
-                                type="button"
-                                disabled={msg.enquiryStatus === "submitting" || isLoading}
-                                onClick={() =>
-                                  sendMessage(
-                                    "I would like to update a few details in my enquiry summary."
-                                  )
-                                }
-                                className="px-[12px] py-[9px] rounded-[14px] bg-white/[0.06] hover:bg-white/[0.08] text-[#C9BEB4] hover:text-[#F5EFE9] text-[12.5px] font-medium border border-white/[0.11] transition-colors duration-200 disabled:opacity-50 cursor-pointer"
-                              >
-                                Edit Details
-                              </button>
-                            </div>
-                          </>
-                        )}
-                      </div>
+                    {/* Lead summary card */}
+                    {!isUser && msg.leadCard && (
+                      <LeadSummaryCard
+                        data={msg.leadCard}
+                        status={msg.leadStatus}
+                        text={t}
+                        onRetry={() => submitLead(msg.id, msg.leadCard!)}
+                        onEdit={() => handleEditLead(msg.leadCard!)}
+                        disabled={isLoading || Boolean(lead)}
+                      />
                     )}
                   </motion.div>
                 );
@@ -711,10 +736,10 @@ export default function GeoAxisChatbot() {
                   className="pt-[4px]"
                 >
                   <p className="text-[11px] font-medium uppercase tracking-[0.08em] text-[#A89B90] mb-[8px]">
-                    Quick Questions
+                    {t.quick}
                   </p>
                   <div className="flex flex-wrap gap-[7px]">
-                    {SUGGESTED_PROMPTS.map((prompt) => (
+                    {SUGGESTED_PROMPTS[lang].map((prompt) => (
                       <motion.button
                         key={prompt}
                         type="button"
@@ -824,7 +849,7 @@ export default function GeoAxisChatbot() {
                     onChange={(e) => setInputValue(e.target.value)}
                     onKeyDown={handleTextareaKeyDown}
                     disabled={isLoading}
-                    placeholder="Ask about services or a quote…"
+                    placeholder={t.placeholder}
                     aria-label="Message GeoAxis AI Assistant"
                     className="w-full resize-none rounded-[18px] bg-white/[0.04] text-[#F5EFE9] placeholder-[#A89B90] text-[13.5px] leading-[1.45] px-[12px] py-[10px] border border-white/[0.11] focus:border-[#E85D04] focus:outline-none transition-colors duration-150 max-h-[108px] disabled:opacity-60"
                   />
@@ -851,9 +876,28 @@ export default function GeoAxisChatbot() {
               </form>
 
               <div className="mt-[8px] flex items-center justify-between gap-[8px] text-[11px] text-[#A89B90] px-[2px]">
-                <span className="truncate">
-                  English · ಕನ್ನಡ · हिन्दी · Hebbal, Bengaluru
-                </span>
+                <div
+                  role="group"
+                  aria-label="Chat language"
+                  className="flex items-center p-[2px] rounded-full bg-white/[0.04] border border-white/[0.11]"
+                >
+                  {(["en", "kn"] as const).map((code) => (
+                    <button
+                      key={code}
+                      type="button"
+                      onClick={() => setLang(code)}
+                      aria-pressed={lang === code}
+                      className={`inline-flex items-center justify-center leading-none px-[10px] h-[26px] rounded-full text-[11.5px] font-semibold transition-colors duration-150 cursor-pointer ${
+                        lang === code
+                          ? "bg-[#E85D04] text-white"
+                          : "text-[#A89B90] hover:text-[#F5EFE9]"
+                      }`}
+                    >
+                      {code === "en" ? "English" : "ಕನ್ನಡ"}
+                    </button>
+                  ))}
+                </div>
+
                 <div className="flex items-center gap-[10px] shrink-0">
                   <a
                     href={BRAND_INFO.phoneHref}
