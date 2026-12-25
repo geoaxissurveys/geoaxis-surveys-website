@@ -1,13 +1,13 @@
 // Vercel serverless function: POST /api/mithra
 // TS MITHRA Android app AI proxy. Keeps the Gemini key server-side (env GEMINI_API_KEY,
-// optional GEMINI_MODEL, default gemini-3.5-flash) and streams the reply as plain UTF-8 text.
+// optional GEMINI_MODEL, default gemini-3.5-flash-lite) and streams the reply as plain UTF-8 text.
 //
 // Request (JSON): { messages: [{ role: "user" | "assistant", content: string }],
 //                   projectContext?: string, image?: base64 string, imageMimeType?: string }
 // Header:         X-Mithra-Client: ts-mithra-android   (or env MITHRA_CLIENT_TOKEN when set)
 // Response:       200 text/plain chunks; errors as JSON { error: code } with
 //                 401 bad_client | 400 bad_request | 413 too_large | 429 rate_limited / quota |
-//                 422 blocked | 503 not_configured | 502 upstream
+//                 422 blocked | 503 not_configured | 502 upstream | 504 timeout
 import type { IncomingMessage, ServerResponse } from "node:http";
 
 type Req = IncomingMessage & { body?: unknown };
@@ -172,12 +172,16 @@ export default async function handler(req: Req, res: ServerResponse) {
     return { role: t.role === "assistant" ? "model" : "user", parts };
   });
 
-  const model = (process.env.GEMINI_MODEL || "gemini-3.5-flash").trim();
+  const model = (process.env.GEMINI_MODEL || "gemini-3.5-flash-lite").trim();
   const url = `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(model)}:streamGenerateContent?alt=sse`;
 
+  // Generous upstream timeout, kept under the function's 60 s maxDuration.
+  const controller = new AbortController();
+  const timer = setTimeout(() => controller.abort(), 55_000);
   let upstream: Response;
   try {
     upstream = await fetch(url, {
+      signal: controller.signal,
       method: "POST",
       headers: { "Content-Type": "application/json", "x-goog-api-key": apiKey },
       body: JSON.stringify({
@@ -193,7 +197,8 @@ export default async function handler(req: Req, res: ServerResponse) {
       }),
     });
   } catch {
-    sendJson(res, 502, { error: "upstream" });
+    clearTimeout(timer);
+    sendJson(res, 504, { error: "timeout" });
     return;
   }
 
@@ -204,6 +209,7 @@ export default async function handler(req: Req, res: ServerResponse) {
     else if (upstream.status === 400 && /API_KEY_INVALID|API key not valid/i.test(text)) sendJson(res, 503, { error: "not_configured" });
     else if (upstream.status === 403 || upstream.status === 404) sendJson(res, 503, { error: "not_configured" });
     else sendJson(res, 502, { error: "upstream" });
+    clearTimeout(timer);
     return;
   }
 
@@ -250,6 +256,8 @@ export default async function handler(req: Req, res: ServerResponse) {
     }
   } catch (e) {
     console.error("mithra stream error", e);
+  } finally {
+    clearTimeout(timer);
   }
   if (!started) {
     sendJson(res, blocked ? 422 : 502, { error: blocked ? "blocked" : "empty" });
